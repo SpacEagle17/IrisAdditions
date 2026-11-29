@@ -24,19 +24,19 @@ public abstract class IrisLodRenderProgramMixin {
     private int id;
 
     @Unique
-    private int irisAdditions$blockAtlasLocation;
+    private int irisAdditions$blockAtlasSlot;
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void irisAdditions$findBlockAtlas(CallbackInfo ci) {
-        irisAdditions$blockAtlasLocation = GL20C.glGetUniformLocation(id, "dhBlockAtlas");
+        irisAdditions$blockAtlasSlot = GL20C.glGetUniformLocation(id, "dhBlockAtlas") + 1;
     }
 
     @Inject(method = "bind", at = @At("TAIL"))
     private void irisAdditions$bindBlockAtlas(CallbackInfo ci) {
-        if (irisAdditions$blockAtlasLocation == -1) return;
+        if (irisAdditions$blockAtlasSlot == 0) return;
 
         // Texture unit 0, which Distant Horizons shaders in Iris do not use
-        GL20C.glUniform1i(irisAdditions$blockAtlasLocation, 0);
+        GL20C.glUniform1i(irisAdditions$blockAtlasSlot - 1, 0);
         DhApiResult<Integer> atlas = DhApi.Delayed.renderProxy.getDhBlockRatioAtlasTextureGlId();
         // Fails as long as textured LODs are turned off in Distant Horizons
         if (atlas.success) {
