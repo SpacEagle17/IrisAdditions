@@ -91,5 +91,14 @@ public final class Fixes {
             ;
     *///?}
 
+    // https://github.com/IrisShaders/Iris/pull/3382
+    public static final Feature AMD_VRAM_CHECK = GROUP.register("amdVramCheckFix",
+            "Fixes some shader packs not loading on AMD integrated graphics on Linux, because too little VRAM was detected. Changing this needs the shaders to be reloaded.",
+            false)
+            //? if >=26.3 {
+            .includedSince(Mods.IRIS, "1.11.7")
+            //?}
+            ;
+
     private Fixes() {}
 }

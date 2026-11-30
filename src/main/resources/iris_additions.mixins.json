@@ -22,6 +22,7 @@
     "features.realtimeSettings.ShaderPropertiesMixin",
     "features.realtimeSettings.SliderElementWidgetMixin",
     "features.realtimeSettings.StringElementWidgetMixin",
+    "fixes.amdVramCheckFix.IrisRenderSystemMixin",
     "fixes.atMidBlockHighCoordinatesFix.ExtendedDataHelperMixin",
     "fixes.hideGUIMenuJumpFix.ShaderPackScreenMixin",
     "fixes.idMapEmptyEntryFix.IdMapMixin",
