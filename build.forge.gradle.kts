@@ -53,6 +53,7 @@ dependencies {
     jarJar(implementation("io.github.llamalad7:mixinextras-forge:$mixinExtras")!!)
 
     modCompileOnly(modrinth("oculus", "deps.oculus"))
+    modCompileOnly(modrinth("embeddium", "deps.embeddium"))
     compileOnly(modrinth("distanthorizonsapi", "deps.dh_api"))
 
     modRuntimeOnly(modrinth("oculus", "deps.oculus"))

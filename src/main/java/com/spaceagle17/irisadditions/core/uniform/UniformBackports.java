@@ -5,15 +5,18 @@ import com.spaceagle17.irisadditions.core.Versions;
 import com.spaceagle17.irisadditions.core.feature.Features;
 import com.spaceagle17.irisadditions.core.log.Log;
 
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiConsumer;
 
 // Uniforms of newer Iris versions. H is the UniformHolder of Iris, which core/ must not know
 public final class UniformBackports<H> {
     private final Map<String, Backport<H>> byName = new LinkedHashMap<>();
+    private final Set<String> logged = new HashSet<>();
 
     private static void debugLog(String message) {
         Log.debug("[UniformBackports] " + message);
@@ -41,7 +44,7 @@ public final class UniformBackports<H> {
     public void addTo(H holder) {
         for (String name : neededNames()) {
             byName.get(name).adder().accept(holder, name);
-            debugLog("Added uniform " + name);
+            if (logged.add(name)) debugLog("Added uniform " + name);
         }
     }
 

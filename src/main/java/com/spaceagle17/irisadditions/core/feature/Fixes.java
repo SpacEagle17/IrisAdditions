@@ -71,5 +71,14 @@ public final class Fixes {
             //?}
     *///?}
 
+    // https://github.com/IrisShaders/Iris/pull/3403
+    //? if >=1.21 <1.21.2 {
+    /*public static final Feature SHADOW_BLOCK_ENTITIES = GROUP.register("shadowBlockEntitiesFix",
+            "Fixes block entities such as chests, signs and banners casting no shadows.",
+            false)
+            .requiresMod(Mods.IRIS, "1.8.13")
+            .includedSince(Mods.IRIS, "1.8.15");
+    *///?}
+
     private Fixes() {}
 }

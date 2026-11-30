@@ -16,6 +16,10 @@ public final class VersionedMixins {
         /*mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
         *///?}
 
+        //? if >=1.21 <1.21.2 {
+        /*mixins.add("fixes.shadowBlockEntitiesFix.ShadowRendererMixin");
+        *///?}
+
         //? if <=1.21.11 {
         /*mixins.add("features.moreColorBuffers.PackRenderTargetDirectivesMixin");
         mixins.add("features.moreStorageBuffers.ShaderPropertiesMixin");

@@ -36,6 +36,11 @@ dependencies {
 
     // Only into the jar, development already gets it with NeoForge
     jarJar("io.github.llamalad7:mixinextras-neoforge:${sc.properties["deps.mixin_extras"]}")
+
+    // Depending on the version, Sodium's classes are in its jar or in a mod jar nested inside of it
+    val sodium = configurations.detachedConfiguration(create(modrinth("sodium", "deps.sodium")))
+    compileOnly(files(sodium))
+    compileOnly(files({ zipTree(sodium.singleFile).matching { include("META-INF/jarjar/*-mod.jar") } }))
 }
 
 val prepareDevClient = tasks.register<Sync>("prepareDevClient") {

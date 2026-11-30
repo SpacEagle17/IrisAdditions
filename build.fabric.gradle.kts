@@ -29,6 +29,7 @@ dependencies {
     include("io.github.llamalad7:mixinextras-fabric:${sc.properties["deps.mixin_extras"]}")
 
     modCompileOnly(modrinth("iris", "deps.iris"))
+    modCompileOnly(modrinth("sodium", "deps.sodium"))
     compileOnly(modrinth("distanthorizonsapi", "deps.dh_api"))
     // Nested in the Iris jar, so it is not on the compile classpath by itself
     compileOnly("io.github.douira:glsl-transformer:${sc.properties["deps.glsl_transformer"]}")
