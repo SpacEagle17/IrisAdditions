@@ -28,6 +28,7 @@ public final class VersionedMixins {
         /*mixins.add("features.moreColorBuffers.PackRenderTargetDirectivesMixin");
         mixins.add("features.moreStorageBuffers.ShaderPropertiesMixin");
         mixins.add("features.shorterHoverTime.ShaderPackScreenMixin");
+        mixins.add("fixes.heldLightLevelFix.BlockItemMixin");
         mixins.add("uniforms.IrisMixin");
         mixins.add("uniforms.PBRTextureManagerMixin");
         mixins.add("uniforms.TextureStateAccessor");

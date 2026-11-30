@@ -30,12 +30,16 @@ public final class IrisAdditionsMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return irisPresent && FeatureGroups.allowsMixin(mixinClassName.substring(mixinPackage.length() + 1));
+        return isAllowed(mixinClassName.substring(mixinPackage.length() + 1));
     }
 
     @Override
     public List<String> getMixins() {
-        return VersionedMixins.list();
+        return VersionedMixins.list().stream().filter(this::isAllowed).toList();
+    }
+
+    private boolean isAllowed(String mixinName) {
+        return irisPresent && FeatureGroups.allowsMixin(mixinName);
     }
 
     @Override

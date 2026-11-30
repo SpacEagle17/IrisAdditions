@@ -37,7 +37,7 @@ public final class Fixes {
     public static final Feature ID_MAP_EMPTY_ENTRY = GROUP.register("idMapEmptyEntryFix",
             "Stops empty values in the properties files from counting as entries, which spams the log with duplicate warnings in debug mode. Changing this needs the shaders to be reloaded.",
             false)
-            .includedSince(Mods.IRIS, "1.12.0");
+            .includedSince(Mods.IRIS, "1.12.1");
 
     // 1.21.2-1.21.5 the button is draw late enough that it fades away
     //? if >=1.21.2 <1.21.6 {
@@ -99,6 +99,17 @@ public final class Fixes {
             .includedSince(Mods.IRIS, "1.11.7")
             //?}
             ;
+
+    // https://github.com/IrisShaders/Iris/pull/3059
+    //? if <=1.21.11 {
+    /*public static final Feature HELD_LIGHT_LEVEL = GROUP.register("heldLightLevelFix",
+            "Fixes held blocks with a lowered light level in the blockstate, such as light blocks, counting as full brightness in shaders.",
+            false)
+            //? if >=1.21 <1.21.2 {
+            /^.includedSince(Mods.IRIS, "1.8.14")
+            ^///?}
+            ;
+    *///?}
 
     private Fixes() {}
 }
