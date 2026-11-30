@@ -14,6 +14,7 @@ public final class VersionedMixins {
 
         //? if <1.20.5 {
         /*mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
+        mixins.add("fixes.blockAtlasMipmapsFix.CustomTextureManagerMixin");
         *///?}
 
         //? if >=1.21 <1.21.2 {

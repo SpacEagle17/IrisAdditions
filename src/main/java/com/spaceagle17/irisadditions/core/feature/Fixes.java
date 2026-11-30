@@ -111,5 +111,12 @@ public final class Fixes {
             ;
     *///?}
 
+    // https://github.com/IrisShaders/Iris/commit/9899fb9ba454c6141f96b919cdd6ecd770fff713
+    //? if <1.20.5 {
+    /*public static final Feature BLOCK_ATLAS_MIPMAPS = GROUP.register("blockAtlasMipmapsFix",
+            "Fixes holding a translucent block, such as stained glass, changing how shaders read the block textures.",
+            false);
+    *///?}
+
     private Fixes() {}
 }
