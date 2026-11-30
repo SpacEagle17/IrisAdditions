@@ -20,6 +20,10 @@ public final class VersionedMixins {
         /*mixins.add("fixes.shadowBlockEntitiesFix.ShadowRendererMixin");
         *///?}
 
+        //? if <=1.21.10 {
+        /*mixins.add("fixes.folderPackCheckFix.IrisMixin");
+        *///?}
+
         //? if <=1.21.11 {
         /*mixins.add("features.moreColorBuffers.PackRenderTargetDirectivesMixin");
         mixins.add("features.moreStorageBuffers.ShaderPropertiesMixin");

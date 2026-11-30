@@ -80,5 +80,16 @@ public final class Fixes {
             .includedSince(Mods.IRIS, "1.8.15");
     *///?}
 
+    // https://github.com/IrisShaders/Iris/pull/2857
+    //? if <=1.21.10 {
+    /*public static final Feature FOLDER_PACK_CHECK = GROUP.register("folderPackCheckFix",
+            "Checks folder shader packs for their shaders folder right away instead of searching all of their files, which is slow for large ones.",
+            false)
+            //? if >=1.21.9 {
+            .includedSince(Mods.IRIS, "1.9.7")
+            //?}
+            ;
+    *///?}
+
     private Fixes() {}
 }
