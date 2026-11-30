@@ -78,6 +78,10 @@ private fun Project.configureJava(node: ModNode) {
     extensions.configure<JavaPluginExtension> {
         toolchain.languageVersion.set(JavaLanguageVersion.of(node.javaVersion))
     }
+    dependencies {
+        // Nested in the Iris and Oculus jars, so it is not on the compile classpath by itself
+        "compileOnly"("org.anarres:jcpp:${node.property("deps.jcpp")}")
+    }
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
         options.release.set(node.javaVersion)

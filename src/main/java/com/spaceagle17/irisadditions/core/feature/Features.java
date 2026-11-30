@@ -62,6 +62,12 @@ public final class Features {
             .includedSince(Mods.IRIS, "1.10.5");
     *///?}
 
+    // https://github.com/IrisShaders/Iris/pull/3463
+    public static final Feature REALTIME_SETTINGS = GROUP.register("realtimeSettings",
+            "Lets the shader settings listed in the realtime.properties of a shaderpack change without reloading the shaders. Changing this needs the shaders to be reloaded.",
+            false)
+            .includedSince(Mods.IRIS, "1.12.0");
+
     // Which versions get a uniform is decided per uniform, see ShaderUniforms
     public static final Feature UNIFORM_BACKPORTS = GROUP.register("uniformBackports",
             "Adds shader uniforms of newer Iris versions. Changing this needs the shaders to be reloaded.", false);

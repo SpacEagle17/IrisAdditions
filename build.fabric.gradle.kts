@@ -41,7 +41,7 @@ dependencies {
         modRuntimeOnly("net.fabricmc.fabric-api:fabric-api:${sc.properties["deps.fabric_api"]}")
     }
     runtimeOnly("io.github.douira:glsl-transformer:${sc.properties["deps.glsl_transformer"]}")
-    runtimeOnly("org.anarres:jcpp:1.4.14")
+    runtimeOnly("org.anarres:jcpp:${sc.properties["deps.jcpp"]}")
     runtimeOnly("org.antlr:antlr4-runtime:4.13.1")
 
     productionMods(modrinth("iris", "deps.iris"))

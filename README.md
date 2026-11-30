@@ -1,4 +1,4 @@
-# <img src="https://cdn.modrinth.com/data/cached_images/35ed978665cb0469e0aa20d0c6667011358ad205.png" alt="IrisAdditions_logo" width="60" height="auto" /> &nbsp; IrisAdditions
+# <img src="https://cdn.modrinth.com/data/cached_images/35ed978665cb0469e0aa20d0c6667011358ad205.png" alt="IrisAdditions_logo" width="60" height="auto" /> &nbsp; Iris & Oculus Additions
 
 <center>
 <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; text-align: center;">
@@ -16,40 +16,45 @@
 <br>
 </center>
 
-## A mod that brings newer Iris features and bug fixes to older Minecraft versions, and adds some of its own.
+A quality-of-life mod that backports newer Iris shader features and bug fixes to older Iris and Oculus versions on older Minecraft releases, while adding brand-new improvements of its own.
 
 ## 🧩 Why use this mod?
-Staying on an older Minecraft version usually means staying on an older Iris, without its newer features and bug fixes. IrisAdditions is made to close that gap.
+Staying on an older Minecraft version usually means being stuck on an older **Iris** or **Oculus** release, missing out on newer shader features and critical bug fixes. **Iris & Oculus Additions** bridges that gap!
+
+A major highlight is **Realtime Shader Settings**, allowing you to change shaderpack settings instantly on shaders supporting the feature:
+
+![Realtime Settings!](https://cdn.modrinth.com/data/qsbL3JNI/images/a607c9db7fbeaa584b9c0333edb6a6b34cf39a05.gif)
 
 ## Features
-- **No Setup Needed:** Works out of the box.
-- **Loader Compatibility:** Available for Fabric, Forge, and NeoForge.
-- **Version Support:** Minecraft 1.20.1, 1.21 until latest
-- **Modular:** Every feature and bug fix can be turned off in `config/irisAdditionsSettings.toml`.
+- **Full Feature Breakdown:** View the complete list of additions in the [<ins>features list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/FEATURES.md).
+- **No Setup Needed:** Works completely out of the box with zero configuration required.
+- **Loader Compatibility:** Supports **Iris** on Fabric, NeoForge, and Quilt, as well as **Oculus** on Forge.
+- **Version Support:** Compatible from Minecraft **1.20.1+** up to the latest game version
+- **Modular Config:** Every backported feature and bug fix can be toggled individually in `config/irisAdditionsSettings.toml` (not sure why you would, but just in case!).
 
-All features can be found in the [<ins>features list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/FEATURES.md).
+> **⚠️ NOTE:** This mod requires either **Iris** or **Oculus** to be installed as a hard dependency. It will not function without one of them present.
+
 
 ## Bug Fixes
-All bug fixes can be found in the [<ins>bug fix list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/FIXES.md).
+All backported Iris and Oculus bug fixes can be found in the [<ins>bug fix list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/FIXES.md).
 
 ## For Shader Devs
-All shader defines can be found in the [<ins>define list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/DEFINES.md).
-
-All backported uniforms can be found in the [<ins>uniform list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/UNIFORMS.md).
-
-With IrisAdditions installed (`IS_IRIS_ADDITIONS`, see [<ins>defines</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/DEFINES.md)), older Iris versions also allow **32 colortex's** and **SSBOs up to 12**, like newer Iris.
+- **Shader Defines:** All added defines can be found in the [<ins>define list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/DEFINES.md).
+- **Backported Uniforms:** All backported shader uniforms can be found in the [<ins>uniform list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/UNIFORMS.md).
+- **Expanded Limits:** With **Iris & Oculus Additions** installed (`IS_IRIS_ADDITIONS`, see [<ins>defines</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/DEFINES.md)), older Iris and Oculus versions also support up to **32 colortex's** and **SSBOs up to 12**, matching modern Iris capabilities.
 
 ## Links
 * **Support SpacEagle17 on [<ins>Patreon or Kofi</ins>](https://www.euphoriapatches.com/support/)**
 * **Contact:** **https://euphoriapatches.com/contact**
 * **Discord:** **https://www.euphoriapatches.com/discord**
+* **Source code** of Iris & Oculus Additions on **[GitHub](https://github.com/SpacEagle17/IrisAdditions)**
 
 ## Sponsored by Ember Host
 Looking for an affordable and reliable Minecraft server host? Ember Host offers incredible value and top-tier support!
 
-Click the banner or use code **[EUPHORIA](https://www.euphoriapatches.com/ember-referral)** at checkout for **10%** off your first purchase. Plus, **70%** of your purchase supports Euphoria Patches!
+Click the banner or use code **[EUPHORIA](https://www.euphoriapatches.com/ember-referral)** at checkout for **10%** off your first purchase. Plus, **70%** of your purchase supports Iris & Oculus Additions!
 
-<a href="https://www.euphoriapatches.com/ember-referral"><img src=https://www.euphoriapatches.com/assets/img/other/ember_host_ep.png></a>
+<a href="https://www.euphoriapatches.com/ember-referral"><img src="https://www.euphoriapatches.com/assets/img/other/ember_host_ep.png" alt="Ember Host Banner"></a>
 
 ## For Developers
 
