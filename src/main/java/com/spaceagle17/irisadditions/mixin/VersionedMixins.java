@@ -14,6 +14,10 @@ public final class VersionedMixins {
 
         //? if <1.20.5 {
         /*mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
+        mixins.add("features.skyAndWeatherProperties.FeatureFlagsMixin");
+        mixins.add("features.skyAndWeatherProperties.IrisRenderingPipelineMixin");
+        mixins.add("features.skyAndWeatherProperties.LevelRendererMixin");
+        mixins.add("features.skyAndWeatherProperties.ShaderPackAccessor");
         mixins.add("fixes.blockAtlasMipmapsFix.CustomTextureManagerMixin");
         *///?}
 

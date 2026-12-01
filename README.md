@@ -25,6 +25,10 @@ A major highlight is **Realtime Shader Settings**, allowing you to change shader
 
 ![Realtime Settings!](https://cdn.modrinth.com/data/qsbL3JNI/images/a607c9db7fbeaa584b9c0333edb6a6b34cf39a05.gif)
 
+Another big one is the **Distant Horizons Textures** backport from newer Iris, letting shaders supporting the feature show block textures on far away Distant Horizons terrain:
+
+![Distant Horizons Textures!](https://cdn.modrinth.com/data/qsbL3JNI/images/56d55da2a121efe2936b9bcabfa5e8be446db2fa.webp)
+
 ## Features
 - **Full Feature Breakdown:** View the complete list of additions in the [<ins>features list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/FEATURES.md).
 - **No Setup Needed:** Works completely out of the box with zero configuration required.

@@ -184,6 +184,12 @@ class MixinTargetTest {
         if (matching(target, selector).isEmpty()) problems.add(where + "method " + selector + " is not in " + target.name);
     }
 
+    // A target may leave out the descriptor
+    private static boolean calls(MethodInsnNode call, String invoked) {
+        String member = "L" + call.owner + ";" + call.name;
+        return invoked.equals(member) || invoked.equals(member + call.desc);
+    }
+
     // An @At(INVOKE) target must be called in the method, or the injector silently does nothing
     private static void requireInvocations(ClassNode target, String selector, AnnotationNode injector, String where,
                                            List<String> problems) {
@@ -195,7 +201,7 @@ class MixinTargetTest {
                 boolean called = matching(target, selector).stream()
                         .flatMap(method -> Arrays.stream(method.instructions.toArray()))
                         .anyMatch(i -> i instanceof MethodInsnNode call
-                                && ("L" + call.owner + ";" + call.name + call.desc).equals(invoked));
+                                && calls(call, invoked.toString()));
                 if (!called) problems.add(where + selector + " no longer calls " + invoked);
             }
         }

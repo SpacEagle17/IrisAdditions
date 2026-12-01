@@ -29,6 +29,15 @@ public final class Features {
             "Lets F1 hide and show the GUI of the shader pack screen, like its button does.", false);
     *///?}
 
+    // https://github.com/IrisShaders/Iris/commit/b3d90097e2d78dfd0bd9c2094063bbf3881085c7
+    // https://github.com/IrisShaders/Iris/commit/6a7223b03cac0f9c3d65d9f0650cb02df99bf505
+    //? if <1.20.5 {
+    /*public static final Feature SKY_AND_WEATHER_PROPERTIES = GROUP.register("skyAndWeatherProperties",
+            "Lets shaders turn off the sky, stars, rain and snow, like in newer Iris",
+            false)
+            .shaderDefine("IRIS_FEATURE_CAN_DISABLE_WEATHER");
+    *///?}
+
     // https://github.com/IrisShaders/Iris/commit/67e291c518cd3bd7b6393bb9a00c60c8f64d6e42
     // Every Iris release for 26.1 and newer has it
     //? if <=1.21.11 {

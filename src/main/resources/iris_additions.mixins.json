@@ -27,6 +27,7 @@
     "fixes.hideGUIMenuJumpFix.ShaderPackScreenMixin",
     "fixes.idMapEmptyEntryFix.IdMapMixin",
     "fixes.selectedPackCenteredFix.ShaderPackSelectionListMixin",
+    "shaderProperties.ShaderPropertiesMixin",
     "startup.MainMixin",
     "uniforms.CommonUniformsMixin"
   ],
