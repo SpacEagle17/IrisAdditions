@@ -73,7 +73,19 @@ public abstract class ShaderPackMixin {
     private Function<AbsolutePackPath, String> irisAdditions$preprocessWithRealtimeSettings(
             Function<AbsolutePackPath, String> provider) {
         RealtimeSettings settings = RealtimePacks.of(shaderPackOptions);
-        return settings.isEmpty() ? provider
-                : path -> RealtimePacks.during(RealtimePacks.ACTIVE, settings, () -> provider.apply(path));
+        if (settings.isEmpty()) {
+            return provider;
+        }
+
+        return path -> {
+            String file = path.getPathString().substring(path.getPathString().lastIndexOf('/') + 1);
+
+            // Voxy declares its uniforms itself, and declarations in front of voxy.json break it
+            if (file.startsWith("voxy")) {
+                return settings.forVoxy(file, provider.apply(path));
+            }
+
+            return RealtimePacks.during(RealtimePacks.ACTIVE, settings, () -> provider.apply(path));
+        };
     }
 }
