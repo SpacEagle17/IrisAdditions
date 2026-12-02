@@ -25,7 +25,11 @@ A major highlight is **Realtime Shader Settings**, allowing you to change shader
 
 ![Realtime Settings!](https://cdn.modrinth.com/data/qsbL3JNI/images/a607c9db7fbeaa584b9c0333edb6a6b34cf39a05.gif)
 
-Another big one is the **Distant Horizons Textures** backport from newer Iris, letting shaders supporting the feature show block textures on far away Distant Horizons terrain:
+Another big one is a built-in backup for your shader settings: every screenshot **invisibly stores your active shader pack's settings**, at practically no extra file size. Drop it onto the shader pack screen to restore them, or send it to a friend to share:
+
+![Shader Settings in Screenshots!](https://cdn.modrinth.com/data/qsbL3JNI/images/488515c0d490537ad4139de65972fbad2d22e327.gif)
+
+And the **Distant Horizons Textures** backport from newer Iris, letting shaders supporting the feature show block textures on far away Distant Horizons terrain:
 
 ![Distant Horizons Textures!](https://cdn.modrinth.com/data/qsbL3JNI/images/56d55da2a121efe2936b9bcabfa5e8be446db2fa.webp)
 

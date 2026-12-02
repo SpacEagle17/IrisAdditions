@@ -2,6 +2,7 @@ package com.spaceagle17.irisadditions.mixin.features.dropSettingsInSelectionScre
 
 import com.spaceagle17.irisadditions.core.feature.Features;
 import com.spaceagle17.irisadditions.core.log.Log;
+import com.spaceagle17.irisadditions.steganography.ShaderSteganography;
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.gui.screen.ShaderPackScreen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,9 +28,11 @@ public abstract class ShaderPackScreenMixin {
         if (!Features.DROP_SETTINGS_IN_SELECTION_SCREEN.isEnabled() || paths.size() != 1) return;
 
         Path file = paths.get(0);
+        String name = file.toString().toLowerCase(Locale.ROOT);
+        boolean isSettings = name.endsWith(".txt") || (name.endsWith(".png")
+                && Features.SHADER_SETTINGS_IN_SCREENSHOTS.isEnabled() && ShaderSteganography.decodeFromPngFile(file) != null);
         // Without an active pack there is nothing to import into, so Iris can show its own error
-        if (!file.toString().toLowerCase(Locale.ROOT).endsWith(".txt") || !Files.isRegularFile(file)
-                || Iris.getCurrentPack().isEmpty()) {
+        if (!isSettings || !Files.isRegularFile(file) || Iris.getCurrentPack().isEmpty()) {
             return;
         }
 

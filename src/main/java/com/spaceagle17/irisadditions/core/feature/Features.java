@@ -23,6 +23,12 @@ public final class Features {
             true)
             .inEuphoriaPatcherSince("1.10.0");
 
+    // borrowed from EP mod as well :)
+    public static final Feature SHADER_SETTINGS_IN_SCREENSHOTS = GROUP.register("shaderSettingsInScreenshots",
+            "Invisibly saves the settings of the active shader pack in the screenshots you take. Dropping such a screenshot onto the shader pack screen imports them again.",
+            true)
+            .inEuphoriaPatcherSince("1.10.0");
+
     // Iris has this itself since Minecraft 1.20.5 and never backported it
     //? if <1.20.5 {
     /*public static final Feature HIDE_GUI_KEYBIND = GROUP.register("hideGUIKeybind",
