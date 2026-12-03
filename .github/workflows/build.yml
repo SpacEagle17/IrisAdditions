@@ -42,13 +42,15 @@ jobs:
       - name: Make the Gradle wrapper executable
         run: chmod +x gradlew
       - name: Build and test all versions
-        run: ./gradlew buildAll --console=plain
-      - name: Upload the test reports
+        shell: bash
+        run: ./gradlew buildAll --console=plain 2>&1 | tee build.log
+      - name: Upload the build log and test reports
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: test-reports-${{ github.sha }}
+          name: build-failure-${{ github.sha }}
           path: |
+            build.log
             versions/*/build/reports/tests/
             versions/*/build/test-results/
           if-no-files-found: ignore

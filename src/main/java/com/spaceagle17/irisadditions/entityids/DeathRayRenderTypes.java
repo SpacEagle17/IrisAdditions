@@ -34,7 +34,14 @@ public final class DeathRayRenderTypes {
         }
     };
     //?} else {
-    /*private static final RenderStateShard SHARD = new RenderStateShard(NAME, DeathRayRenderTypes::begin, DeathRayRenderTypes::end) {};
+    /*private static final RenderStateShard SHARD = new Shard();
+
+    // An anonymous class does not compile on CI, where the parameter names of Minecraft repeat
+    private static final class Shard extends RenderStateShard {
+        private Shard() {
+            super(NAME, DeathRayRenderTypes::begin, DeathRayRenderTypes::end);
+        }
+    }
     *///?}
 
     private DeathRayRenderTypes() {}
