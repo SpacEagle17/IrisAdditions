@@ -34,7 +34,7 @@ And the **Distant Horizons Textures** backport from newer Iris, letting shaders 
 ![Distant Horizons Textures!](https://cdn.modrinth.com/data/qsbL3JNI/images/56d55da2a121efe2936b9bcabfa5e8be446db2fa.webp)
 
 ## Features
-- **Full Feature Breakdown:** View the complete list of additions in the [<ins>features list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/FEATURES.md).
+- **Full Feature Breakdown:** View the complete list of additions in the [<ins>features list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/FEATURES.md).
 - **No Setup Needed:** Works completely out of the box with zero configuration required.
 - **Loader Compatibility:** Supports **Iris** on Fabric, NeoForge, and Quilt, as well as **Oculus** on Forge.
 - **Version Support:** Compatible from Minecraft **1.20.1+** up to the latest game version
@@ -44,12 +44,13 @@ And the **Distant Horizons Textures** backport from newer Iris, letting shaders 
 
 
 ## Bug Fixes
-All backported Iris and Oculus bug fixes can be found in the [<ins>bug fix list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/FIXES.md).
+All backported Iris and Oculus bug fixes can be found in the [<ins>bug fix list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/FIXES.md).
 
 ## For Shader Devs
-- **Shader Defines:** All added defines can be found in the [<ins>define list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/DEFINES.md).
-- **Backported Uniforms:** All backported shader uniforms can be found in the [<ins>uniform list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/UNIFORMS.md).
-- **Expanded Limits:** With **Iris & Oculus Additions** installed (`IS_IRIS_ADDITIONS`, see [<ins>defines</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/DEFINES.md)), older Iris and Oculus versions also support up to **32 colortex's** and **SSBOs up to 12**, matching modern Iris capabilities.
+- **Shader Defines:** All added defines can be found in the [<ins>define list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/DEFINES.md).
+- **Backported Uniforms:** All backported shader uniforms can be found in the [<ins>uniform list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/UNIFORMS.md).
+- **Entity IDs:** All added hardcoded entity IDs, such as `minecraft:dragon_death_rays`, can be found in the [<ins>entity ID list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/ENTITY_IDS.md).
+- **Expanded Limits:** With **Iris & Oculus Additions** installed (`IS_IRIS_ADDITIONS`, see [<ins>defines</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/DEFINES.md)), older Iris and Oculus versions also support up to **32 colortex's** and **SSBOs up to 12**, matching modern Iris capabilities.
 
 ## Links
 * **Support SpacEagle17 on [<ins>Patreon or Kofi</ins>](https://www.euphoriapatches.com/support/)**
@@ -85,9 +86,11 @@ This is mostly so I can remember XD
 - `core/` plain Java with most of the logic, no Minecraft, Iris or loader imports
 - `mixin/` hooks into Iris
 - `uniforms/` backported shader uniforms
+- `entityids/` backported hardcoded entity IDs
 - `fixes/` fix stuff, yes obvious XD
 - `loader/` Fabric, Forge and NeoForge code
 - `versions/` dependencies of each build
+- `docs/` lists of the features, fixes, defines, uniforms and entity IDs
 
 ### Version specific code
 Stonecutter switches code per version or loader with comments, so it can look weird:
@@ -103,10 +106,13 @@ newCall();
 ### Adding a feature or fix
 1. Declare it in `Features.java` or `Fixes.java`, the existing entries show the options
 2. Put its mixins in `mixin/features/<id>/` or `mixin/fixes/<id>/` and list them in `iris_additions.mixins.json` (version specific ones in `VersionedMixins.java`)
-3. Document it in `FEATURES.md` or `FIXES.md`, and shader defines in `DEFINES.md`
+3. Document it in `docs/FEATURES.md` or `docs/FIXES.md`, and shader defines in `docs/DEFINES.md`
 
 ### Adding a uniform
-Add it to a class in `uniforms/`, register that in `ShaderUniforms.java` and document it in `UNIFORMS.md`. The define comes by itself
+Add it to a class in `uniforms/`, register that in `ShaderUniforms.java` and document it in `docs/UNIFORMS.md`. The define comes by itself
+
+### Adding an entity ID
+Add it to `entityids/ShaderEntityIds.java` with the versions which need it, hook where it is drawn in `mixin/features/entityIdBackports/` and document it in `docs/ENTITY_IDS.md`
 
 ### Adding a Minecraft version
 Add it to `settings.gradle.kts` and `stonecutter.properties.toml`, copy a close folder in `versions/`, then run `./gradlew buildAll` to see what breaks

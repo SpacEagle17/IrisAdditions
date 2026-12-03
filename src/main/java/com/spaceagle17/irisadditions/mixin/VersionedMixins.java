@@ -13,7 +13,9 @@ public final class VersionedMixins {
         // One block per condition, ordered by version and then by loader
 
         //? if <1.20.5 {
-        /*mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
+        /*mixins.add("features.entityIdBackports.EntityRenderDispatcherMixin");
+        mixins.add("features.entityIdBackports.EntityRendererMixin");
+        mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
         mixins.add("features.skyAndWeatherProperties.FeatureFlagsMixin");
         mixins.add("features.skyAndWeatherProperties.IrisRenderingPipelineMixin");
         mixins.add("features.skyAndWeatherProperties.LevelRendererMixin");
@@ -51,9 +53,21 @@ public final class VersionedMixins {
         /*mixins.add("fixes.horizonPerformanceFix.HorizonRendererMixin");
         *///?}
 
+        //? if >=1.21.9 {
+        mixins.add("features.entityIdBackports.ShadowFeatureRendererMixin");
+        //?}
+
+        //? if >=1.21.9 <=1.21.11 {
+        /*mixins.add("features.entityIdBackports.NameTagFeatureRendererMixin");
+        *///?}
+
         //? if >=1.21.9 <=26.2 {
         /*mixins.add("features.clampedEndFlashAngle.EndFlashStateMixin");
         *///?}
+
+        //? if >=26.3 {
+        mixins.add("features.entityIdBackports.SubmitNodeCollectionMixin");
+        //?}
 
         //? if forge {
         /*mixins.add("uniforms.BiomeAmbientSoundsHandlerMixin");

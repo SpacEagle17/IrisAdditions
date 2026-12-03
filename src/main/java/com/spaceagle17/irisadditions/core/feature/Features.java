@@ -87,5 +87,11 @@ public final class Features {
     public static final Feature UNIFORM_BACKPORTS = GROUP.register("uniformBackports",
             "Adds shader uniforms of newer Iris versions. Changing this needs the shaders to be reloaded.", false);
 
+    // Which versions get an entity ID is decided per ID, see ShaderEntityIds
+    public static final Feature ENTITY_ID_BACKPORTS = GROUP.register("entityIdBackports",
+            "Lets shaders recognise more things, such as name tags or the death rays of the Ender Dragon. Changing this needs the shaders to be reloaded.",
+            false)
+            .shaderDefine("IRIS_ADDITIONS_ENTITY_ID_BACKPORTS");
+
     private Features() {}
 }

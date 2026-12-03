@@ -10,6 +10,7 @@
     "features.distantHorizonsTexturesSupport.DHTerrainTransformerMixin",
     "features.distantHorizonsTexturesSupport.IrisLodRenderProgramMixin",
     "features.dropSettingsInSelectionScreen.ShaderPackScreenMixin",
+    "features.entityIdBackports.EnderDragonRendererMixin",
     "features.realtimeSettings.IrisAccessor",
     "features.realtimeSettings.IrisRenderingPipelineMixin",
     "features.realtimeSettings.JcppProcessorMixin",
