@@ -8,6 +8,7 @@ import com.spaceagle17.irisadditions.realtime.RealtimeWidget;
 import net.irisshaders.iris.gui.element.widget.SliderElementWidget;
 import net.irisshaders.iris.gui.element.widget.StringElementWidget;
 import net.irisshaders.iris.shaderpack.option.menu.OptionMenuStringOptionElement;
+import net.minecraft.client.Minecraft;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -74,7 +75,7 @@ public abstract class SliderElementWidgetMixin extends StringElementWidget {
         if (!Features.REALTIME_SETTINGS.isEnabled()) return;
 
         RealtimeScreen realtimeScreen = (RealtimeScreen) screen;
-        if (((RealtimeWidget) this).irisAdditions$isRealtime()) {
+        if (((RealtimeWidget) this).irisAdditions$isRealtime() && Minecraft.getInstance().level != null) {
             realtimeScreen.irisAdditions$setDraggedButton(this);
         }
         realtimeScreen.irisAdditions$runOnNextMouseRelease(() -> {
