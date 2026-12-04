@@ -93,5 +93,14 @@ public final class Features {
             false)
             .shaderDefine("IRIS_ADDITIONS_ENTITY_ID_BACKPORTS");
 
+    // https://github.com/IrisShaders/Iris/commit/a595c7c4d666ed9793a3e8d257e17132ce0f24b6
+    //? if forge {
+    /*public static final Feature PROGRAM_BACKPORTS = GROUP.register("programBackports",
+            "Adds shader programs of newer Iris versions. Changing this needs the shaders to be reloaded.",
+            false)
+            .requiresMod(Mods.OCULUS, "1.8.0")
+            .shaderDefine("IRIS_ADDITIONS_PROGRAM_BACKPORTS");
+    *///?}
+
     private Features() {}
 }

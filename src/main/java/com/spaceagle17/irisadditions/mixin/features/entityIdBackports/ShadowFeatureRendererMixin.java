@@ -27,10 +27,10 @@ public abstract class ShadowFeatureRendererMixin {
     }
     //?} else {
     /*//? if >=26.1 {
-    /^@WrapMethod(method = "renderTranslucent")
-    ^///?} else {
-    @WrapMethod(method = "render")
-    //?}
+    @WrapMethod(method = "renderTranslucent")
+    //?} else {
+    /^@WrapMethod(method = "render")
+    ^///?}
     private void irisAdditions$setShadowId(SubmitNodeCollection nodes, MultiBufferSource.BufferSource buffers, Operation<Void> original) {
         ShaderEntityIds.ENTITY_SHADOW.begin();
         original.call(nodes, buffers);

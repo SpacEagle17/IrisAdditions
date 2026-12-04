@@ -50,6 +50,7 @@ All backported Iris and Oculus bug fixes can be found in the [<ins>bug fix list<
 - **Shader Defines:** All added defines can be found in the [<ins>define list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/DEFINES.md).
 - **Backported Uniforms:** All backported shader uniforms can be found in the [<ins>uniform list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/UNIFORMS.md).
 - **Entity IDs:** All added hardcoded entity IDs, such as `minecraft:dragon_death_rays`, can be found in the [<ins>entity ID list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/ENTITY_IDS.md).
+- **Shader Programs:** All backported programs, such as `gbuffers_lightning`, can be found in the [<ins>program list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/PROGRAMS.md).
 - **Expanded Limits:** With **Iris & Oculus Additions** installed (`IS_IRIS_ADDITIONS`, see [<ins>defines</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/DEFINES.md)), older Iris and Oculus versions also support up to **32 colortex's** and **SSBOs up to 12**, matching modern Iris capabilities.
 
 ## Links
@@ -90,7 +91,7 @@ This is mostly so I can remember XD
 - `fixes/` fix stuff, yes obvious XD
 - `loader/` Fabric, Forge and NeoForge code
 - `versions/` dependencies of each build
-- `docs/` lists of the features, fixes, defines, uniforms and entity IDs
+- `docs/` lists of the features, fixes, defines, uniforms, entity IDs and programs
 
 ### Version specific code
 Stonecutter switches code per version or loader with comments, so it can look weird:

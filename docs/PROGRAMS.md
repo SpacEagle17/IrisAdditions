@@ -1,0 +1,5 @@
+List of backported shader programs. If a shaderpack does not have one of them, its fallback is used, like in newer Iris. Shaders can check for the define [`IRIS_ADDITIONS_PROGRAM_BACKPORTS`](DEFINES.md).
+
+| Program                                                                                                  | What it draws                                   | Fallback          | Added by IrisAdditions on | Credit                                                                                                            |
+|----------------------------------------------------------------------------------------------------------|-------------------------------------------------|-------------------|---------------------------|-------------------------------------------------------------------------------------------------------------------|
+| `gbuffers_lightning` \| **[Iris Docs](https://shaders.properties/current/reference/programs/gbuffers/)** | Lightning bolts and the Ender Dragon death rays | gbuffers_entities | 1.20.1 Forge              | [Iris commit a595c7c](https://github.com/IrisShaders/Iris/commit/a595c7c4d666ed9793a3e8d257e17132ce0f24b6) by IMS |

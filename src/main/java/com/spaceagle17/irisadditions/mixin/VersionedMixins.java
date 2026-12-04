@@ -70,7 +70,10 @@ public final class VersionedMixins {
         //?}
 
         //? if forge {
-        /*mixins.add("uniforms.BiomeAmbientSoundsHandlerMixin");
+        /*mixins.add("features.programBackports.ProgramIdMixin");
+        mixins.add("features.programBackports.ProgramSetMixin");
+        mixins.add("features.programBackports.ShaderKeyMixin");
+        mixins.add("uniforms.BiomeAmbientSoundsHandlerMixin");
         mixins.add("uniforms.GameRendererInvoker");
         mixins.add("uniforms.LocalPlayerAccessor");
         *///?}
