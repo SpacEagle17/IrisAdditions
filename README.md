@@ -88,6 +88,7 @@ This is mostly so I can remember XD
 - `mixin/` hooks into Iris
 - `uniforms/` backported shader uniforms
 - `entityids/` backported hardcoded entity IDs
+- `programs/` backported shader programs
 - `fixes/` fix stuff, yes obvious XD
 - `loader/` Fabric, Forge and NeoForge code
 - `versions/` dependencies of each build

@@ -16,6 +16,12 @@ public final class VersionedMixins {
         /*mixins.add("features.entityIdBackports.EntityRenderDispatcherMixin");
         mixins.add("features.entityIdBackports.EntityRendererMixin");
         mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
+        mixins.add("features.programBackports.IrisChunkProgramOverridesMixin");
+        mixins.add("features.programBackports.IrisRenderingPipelineAccessor");
+        mixins.add("features.programBackports.ProgramIdMixin");
+        mixins.add("features.programBackports.ShaderKeyMixin");
+        mixins.add("features.programBackports.ShaderMapMixin");
+        mixins.add("features.programBackports.SodiumTerrainPipelineMixin");
         mixins.add("features.skyAndWeatherProperties.FeatureFlagsMixin");
         mixins.add("features.skyAndWeatherProperties.IrisRenderingPipelineMixin");
         mixins.add("features.skyAndWeatherProperties.LevelRendererMixin");
@@ -70,9 +76,7 @@ public final class VersionedMixins {
         //?}
 
         //? if forge {
-        /*mixins.add("features.programBackports.ProgramIdMixin");
-        mixins.add("features.programBackports.ProgramSetMixin");
-        mixins.add("features.programBackports.ShaderKeyMixin");
+        /*mixins.add("features.programBackports.ProgramSetMixin");
         mixins.add("uniforms.BiomeAmbientSoundsHandlerMixin");
         mixins.add("uniforms.GameRendererInvoker");
         mixins.add("uniforms.LocalPlayerAccessor");

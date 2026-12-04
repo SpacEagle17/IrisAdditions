@@ -94,11 +94,18 @@ public final class Features {
             .shaderDefine("IRIS_ADDITIONS_ENTITY_ID_BACKPORTS");
 
     // https://github.com/IrisShaders/Iris/commit/a595c7c4d666ed9793a3e8d257e17132ce0f24b6
-    //? if forge {
+    // https://github.com/IrisShaders/Iris/commit/e67ca5a310d936406d234289cd791a0be762f5c2
+    // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
+    // https://github.com/IrisShaders/Iris/commit/74aba8ae151b76ec2a5b7de7e9307f13e04d5667
+    //? if <1.20.5 {
     /*public static final Feature PROGRAM_BACKPORTS = GROUP.register("programBackports",
             "Adds shader programs of newer Iris versions. Changing this needs the shaders to be reloaded.",
             false)
-            .requiresMod(Mods.OCULUS, "1.8.0")
+            //? if forge {
+            /^.requiresMod(Mods.OCULUS, "1.8.0")
+            ^///?} else {
+            .requiresMod(Mods.IRIS, "1.7.2")
+            //?}
             .shaderDefine("IRIS_ADDITIONS_PROGRAM_BACKPORTS");
     *///?}
 
