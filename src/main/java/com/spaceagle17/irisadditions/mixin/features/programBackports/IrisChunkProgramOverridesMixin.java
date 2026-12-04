@@ -57,6 +57,7 @@ public abstract class IrisChunkProgramOverridesMixin {
         irisAdditions$shadowFramebuffers.clear();
     }
 
+    @SuppressWarnings("UnqualifiedMemberReference")
     @WrapOperation(method = "createShaders", at = @At(value = "INVOKE",
             target = "Lnet/irisshaders/iris/compat/sodium/impl/shader_overrides/IrisChunkProgramOverrides;createShader"))
     private GlProgram<IrisChunkShaderInterface> irisAdditions$buildShadowPrograms(IrisChunkProgramOverrides overrides, IrisTerrainPass pass,
@@ -84,7 +85,7 @@ public abstract class IrisChunkProgramOverridesMixin {
             irisAdditions$shadowFramebuffers.put(terrainPass, iris.irisAdditions$getShadowRenderTargets().createShadowFramebuffer(ImmutableSet.of(), drawBuffers));
         });
 
-        ShadowVariants.terrainSource = source;
+        ShadowVariants.terrainSource = source.orElse(null);
         try {
             pipeline.patchShaders(vertexType);
         } finally {

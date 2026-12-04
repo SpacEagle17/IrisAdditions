@@ -8,6 +8,7 @@ import net.irisshaders.iris.pipeline.programs.ShaderKey;
 import net.irisshaders.iris.shaderpack.loading.ProgramGroup;
 import net.irisshaders.iris.shaderpack.loading.ProgramId;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
@@ -16,6 +17,9 @@ import org.spongepowered.asm.mixin.injection.At;
 @SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderKey.class, remap = false)
 public abstract class ShaderKeyMixin {
+    @Shadow
+    public abstract ProgramId getProgram();
+
     @ModifyReturnValue(method = "getProgram", at = @At("RETURN"))
     private ProgramId irisAdditions$useBackportedProgram(ProgramId original) {
         if (!Features.PROGRAM_BACKPORTS.isEnabled()) return original;
@@ -37,7 +41,7 @@ public abstract class ShaderKeyMixin {
 
     @ModifyReturnValue(method = "isShadow", at = @At("RETURN"))
     private boolean irisAdditions$isShadow(boolean original) {
-        return original || Features.PROGRAM_BACKPORTS.isEnabled() && ((ShaderKey) (Object) this).getProgram().getGroup() == ProgramGroup.Shadow;
+        return original || Features.PROGRAM_BACKPORTS.isEnabled() && getProgram().getGroup() == ProgramGroup.Shadow;
     }
 }
 *///?}

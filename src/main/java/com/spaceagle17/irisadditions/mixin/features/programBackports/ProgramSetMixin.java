@@ -61,6 +61,7 @@ public abstract class ProgramSetMixin {
         original.call(programSet);
     }
 
+    @SuppressWarnings("UnqualifiedMemberReference")
     @Inject(method = "locateDirectives", at = @At(value = "INVOKE",
             target = "Lnet/irisshaders/iris/shaderpack/properties/PackDirectives;acceptDirectivesFrom"))
     private void irisAdditions$addDirectives(CallbackInfo ci, @Local(ordinal = 0) List<ProgramSource> programs) {

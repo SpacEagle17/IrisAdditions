@@ -26,13 +26,13 @@ public abstract class SodiumTerrainPipelineMixin {
     /^@ModifyExpressionValue(method = "patchShaders", at = @At(value = "INVOKE",
             target = "Lnet/irisshaders/iris/shaderpack/programs/ProgramSet;getShadow()Ljava/util/Optional;"))
     private Optional<ProgramSource> irisAdditions$useShadowSource(Optional<ProgramSource> original) {
-        return ShadowVariants.terrainSource != null ? ShadowVariants.terrainSource : original;
+        return ShadowVariants.terrainSource != null ? Optional.of(ShadowVariants.terrainSource) : original;
     }
     ^///?} else {
     @WrapOperation(method = "patchShaders", at = @At(value = "INVOKE",
             target = "Lnet/irisshaders/iris/shaderpack/programs/ProgramFallbackResolver;resolve(Lnet/irisshaders/iris/shaderpack/loading/ProgramId;)Ljava/util/Optional;"))
     private Optional<ProgramSource> irisAdditions$useShadowSource(ProgramFallbackResolver resolver, ProgramId id, Operation<Optional<ProgramSource>> original) {
-        return id == ProgramId.Shadow && ShadowVariants.terrainSource != null ? ShadowVariants.terrainSource : original.call(resolver, id);
+        return id == ProgramId.Shadow && ShadowVariants.terrainSource != null ? Optional.of(ShadowVariants.terrainSource) : original.call(resolver, id);
     }
     //?}
 }
