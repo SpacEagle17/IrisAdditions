@@ -84,7 +84,10 @@ public final class VersionedMixins {
         //?}
 
         //? if forge {
-        /*mixins.add("features.programBackports.ProgramSetMixin");
+        /*mixins.add("features.blockTagSupport.BlockMaterialMappingMixin");
+        mixins.add("features.blockTagSupport.IdMapMixin");
+        mixins.add("features.blockTagSupport.IrisRenderingPipelineMixin");
+        mixins.add("features.programBackports.ProgramSetMixin");
         mixins.add("uniforms.BiomeAmbientSoundsHandlerMixin");
         mixins.add("uniforms.GameRendererInvoker");
         mixins.add("uniforms.LocalPlayerAccessor");

@@ -77,6 +77,18 @@ public final class Features {
             .includedSince(Mods.IRIS, "1.10.5");
     *///?}
 
+    // https://github.com/IrisShaders/Iris/commit/01bce9566cf7a4a10b4828a0998b67f58c1f3598
+    // https://github.com/IrisShaders/Iris/commit/f067d7c315058518021aff3ae577cc3601d0dd77
+    // https://github.com/IrisShaders/Iris/commit/c56c41e7df8d9a52f2cfed7e534af999fb03ba4d
+    // Only Oculus
+    //? if forge {
+    /*public static final Feature BLOCK_TAG_SUPPORT = GROUP.register("blockTagSupport",
+            "Lets shaders refer to whole groups of blocks, such as all leaves, like in newer Iris. Changing this needs the shaders to be reloaded.",
+            false)
+            .requiresMod(Mods.OCULUS, "1.8.0")
+            .shaderDefine("IRIS_TAG_SUPPORT", "2");
+    *///?}
+
     // https://github.com/IrisShaders/Iris/pull/3463
     public static final Feature REALTIME_SETTINGS = GROUP.register("realtimeSettings",
             "Lets the shader settings listed in the realtime.properties of a shaderpack change without reloading the shaders. Changing this needs the shaders to be reloaded.",
