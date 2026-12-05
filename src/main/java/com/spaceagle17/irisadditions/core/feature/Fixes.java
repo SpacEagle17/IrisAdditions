@@ -55,6 +55,13 @@ public final class Fixes {
             .shaderDefine("IRIS_ADDITIONS_SKY_RENDER_STAGE_FIX");
     *///?}
 
+    //? if >=1.21.4 <=1.21.11 {
+    /*public static final Feature RAIN_RENDER_STAGE = GROUP.register("rainRenderStageFix",
+            "Fixes the rain and snow renderstage being wrongly assigned to the world border one.",
+            false)
+            .shaderDefine("IRIS_ADDITIONS_RAIN_RENDER_STAGE_FIX");
+    *///?}
+
     // https://github.com/IrisShaders/Iris/pull/2941
     // Only wrong since Minecraft 1.21.5, and every Iris release for 26.1 and newer has the fix
     //? if >=1.21.5 <=1.21.11 {
