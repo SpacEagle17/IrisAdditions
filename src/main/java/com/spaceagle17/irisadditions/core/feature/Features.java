@@ -97,7 +97,8 @@ public final class Features {
     // https://github.com/IrisShaders/Iris/commit/e67ca5a310d936406d234289cd791a0be762f5c2
     // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
     // https://github.com/IrisShaders/Iris/commit/74aba8ae151b76ec2a5b7de7e9307f13e04d5667
-    //? if <1.20.5 {
+    // https://github.com/IrisShaders/Iris/commit/058d8326852f68420951425eb1946dd32135df4d
+    //? if <1.20.5 || >=1.21.2 <=1.21.11 {
     /*public static final Feature PROGRAM_BACKPORTS = GROUP.register("programBackports",
             "Adds shader programs of newer Iris versions. Changing this needs the shaders to be reloaded.",
             false)

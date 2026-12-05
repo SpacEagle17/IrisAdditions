@@ -47,6 +47,10 @@ public final class VersionedMixins {
         mixins.add("uniforms.TextureStateAccessor");
         *///?}
 
+        //? if >=1.21.2 <=1.21.11 {
+        /*mixins.add("features.programBackports.BlockTranslucentMixin");
+        *///?}
+
         //? if >=1.21.2 <1.21.6 {
         /*mixins.add("fixes.hideGUIButtonFadeFix.ShaderPackOptionListMixin");
         *///?}

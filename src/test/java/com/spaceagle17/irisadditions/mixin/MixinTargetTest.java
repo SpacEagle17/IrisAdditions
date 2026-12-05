@@ -169,6 +169,8 @@ class MixinTargetTest {
                     String invoked = memberName(annotation, method.name, "invoke", "call", "new", "create");
                     require(target, invoked, where, problems);
                 } else {
+                    // Methods which another mod's mixin adds to a Minecraft class cannot be checked
+                    if (values(annotation, "remap").contains(false) && target.name.startsWith("net/minecraft/")) continue;
                     // Every injector annotation names its targets in "method"
                     for (Object selector : values(annotation, "method")) {
                         require(target, selector.toString(), where, problems);
