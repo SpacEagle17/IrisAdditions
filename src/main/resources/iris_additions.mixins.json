@@ -6,6 +6,9 @@
   "compatibilityLevel": "JAVA_17",
   "client": [
     "defineInjection.StandardMacrosMixin",
+    "features.distantHorizonsModelsSupport.DHTerrainTransformerMixin",
+    "features.distantHorizonsModelsSupport.GlDhRenderApiDefinitionMixin",
+    "features.distantHorizonsModelsSupport.IrisLodRenderProgramMixin",
     "features.distantHorizonsTexturesSupport.DHGenericTransformerMixin",
     "features.distantHorizonsTexturesSupport.DHTerrainTransformerMixin",
     "features.distantHorizonsTexturesSupport.IrisLodRenderProgramMixin",

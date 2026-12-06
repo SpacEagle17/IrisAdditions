@@ -17,6 +17,15 @@ public final class Features {
             // The define of newer Iris, so shaders which check it just work
             .shaderDefine("DISTANT_HORIZONS_TEXTURES");
 
+    // https://github.com/IrisShaders/Iris/commit/e2e55d6c004afa29d3504b47102dd7a3d361dc72
+    // https://github.com/IrisShaders/Iris/commit/6244c84e2afaac5d321dcc0ede3793a2e37f61fb
+    // https://github.com/IrisShaders/Iris/commit/40ce065d3791c50ba14cafcab99ffa84a14da720
+    public static final Feature DISTANT_HORIZONS_MODELS = GROUP.register("distantHorizonsModelsSupport",
+            "Lets Distant Horizons show the real shapes of blocks such as plants and fences, with shaders which use its block textures. Needs Distant Horizons 3.4.0 or newer.",
+            false)
+            .includedSince(Mods.IRIS, "1.12.1")
+            .requiresMod(Mods.DISTANT_HORIZONS, "3.4.0");
+
     // borrowed from EP mod lol
     public static final Feature DROP_SETTINGS_IN_SELECTION_SCREEN = GROUP.register("dropSettingsInSelectionScreen",
             "Lets you drop a shader settings file onto the shader pack list, to import it into the active shader pack.",

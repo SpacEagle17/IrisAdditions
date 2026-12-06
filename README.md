@@ -29,9 +29,9 @@ Another big one is a built-in backup for your shader settings: every screenshot 
 
 ![Shader Settings in Screenshots!](https://cdn.modrinth.com/data/qsbL3JNI/images/488515c0d490537ad4139de65972fbad2d22e327.gif)
 
-And the **Distant Horizons Textures** backport from newer Iris, letting shaders supporting the feature show block textures on far away Distant Horizons terrain:
+And the **Distant Horizons Textures and Custom Models** backport from newer Iris, letting shaders supporting the feature show block textures on far away Distant Horizons terrain:
 
-![Distant Horizons Textures!](https://cdn.modrinth.com/data/qsbL3JNI/images/56d55da2a121efe2936b9bcabfa5e8be446db2fa.webp)
+![Distant Horizons Textures and Models!](https://cdn.modrinth.com/data/qsbL3JNI/images/da5723f8f281211140cb17b2dc97ebbff896cd01.webp)
 
 ## Features
 - **Full Feature Breakdown:** View the complete list of additions in the [<ins>features list</ins>](https://github.com/SpacEagle17/IrisAdditions/blob/main/docs/FEATURES.md).
