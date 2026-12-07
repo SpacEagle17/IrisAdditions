@@ -32,7 +32,10 @@ private data class ModrinthVersion(
     val loaders: List<String>,
     val minecraft: List<String>,
     val changelog: String,
+    val sodiumId: String?,
 )
+
+private const val SODIUM_PROJECT_ID = "AANobbMI"
 
 private const val MAX_CHANGELOG_LENGTH = 3000
 
@@ -110,6 +113,7 @@ abstract class CheckIrisUpdates : DefaultTask() {
             }
         }
         if (found.isEmpty() && missing.isEmpty()) return null
+        val sodium by lazy { fetchVersions("sodium").associateBy { it.id } }
 
         return buildString {
             appendLine("## Newer builds")
@@ -126,6 +130,10 @@ abstract class CheckIrisUpdates : DefaultTask() {
                 appendLine("- Minecraft: ${version.minecraft.joinToString()}")
                 appendLine("- Version ID: `${version.id}`")
                 appendLine("- ${link(mod, version)}")
+                version.sodiumId?.let { id ->
+                    val number = sodium[id]?.number ?: "unknown version"
+                    appendLine("- Needs Sodium: $number, version ID `$id`, https://modrinth.com/mod/sodium/version/$id")
+                }
                 if (version.changelog.isNotBlank()) {
                     appendLine()
                     val changelog = version.changelog.trim()
@@ -137,7 +145,7 @@ abstract class CheckIrisUpdates : DefaultTask() {
             appendLine()
             appendLine("## What to do")
             appendLine()
-            appendLine("1. Put the new version ID in `versions/<build>/stonecutter.properties.toml` and run `./gradlew \":<build>:build\"`")
+            appendLine("1. Put the new version ID in `versions/<build>/stonecutter.properties.toml`, together with the Sodium one if `deps.sodium` is older, and run `./gradlew \":<build>:build\"`")
             appendLine("2. Check the Iris commits for backported fixes and features, a changelog may not name them, and update `includedSince` in `Fixes.java` and `Features.java`")
         }
     }
@@ -203,6 +211,8 @@ abstract class CheckIrisUpdates : DefaultTask() {
             loaders = it["loaders"] as List<String>,
             minecraft = it["game_versions"] as List<String>,
             changelog = it["changelog"] as String? ?: "",
+            sodiumId = (it["dependencies"] as List<Map<String, Any?>>)
+                .find { dependency -> dependency["project_id"] == SODIUM_PROJECT_ID }?.get("version_id") as String?,
         )
     }
 }

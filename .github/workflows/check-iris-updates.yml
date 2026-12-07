@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - ".github/workflows/check-iris-updates.yml"
+      - "buildSrc/src/main/kotlin/CheckIrisUpdates.kt"
   workflow_dispatch:
 
 permissions:
