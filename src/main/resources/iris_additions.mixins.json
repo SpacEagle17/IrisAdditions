@@ -8,6 +8,7 @@
     "defineInjection.StandardMacrosMixin",
     "features.dropSettingsInSelectionScreen.ShaderPackScreenMixin",
     "features.entityIdBackports.EnderDragonRendererMixin",
+    "features.scrollingPackNames.ShaderPackEntryMixin",
     "features.shaderSettingsInScreenshots.NativeImageMixin",
     "features.shaderSettingsInScreenshots.ScreenshotMixin",
     "features.shaderSettingsInScreenshots.ShaderPackScreenMixin",

@@ -41,6 +41,9 @@ public final class Features {
             true)
             .inEuphoriaPatcherSince("1.10.0");
 
+    public static final Feature SCROLLING_PACK_NAMES = GROUP.register("scrollingPackNames",
+            "Scrolls shaderpack names which are too long for the list, instead of cutting them off.", false);
+
     // Iris has this itself since Minecraft 1.20.5 and never backported it
     //? if <1.20.5 {
     /*public static final Feature HIDE_GUI_KEYBIND = GROUP.register("hideGUIKeybind",
