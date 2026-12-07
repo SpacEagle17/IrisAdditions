@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.distantHorizonsModelsSupport;
 
-import com.spaceagle17.irisadditions.core.feature.Features;
+//? if <=26.2 {
+/*import com.spaceagle17.irisadditions.core.feature.Features;
 import io.github.douira.glsl_transformer.ast.node.TranslationUnit;
 import io.github.douira.glsl_transformer.ast.query.Root;
 import io.github.douira.glsl_transformer.ast.transform.ASTInjectionPoint;
@@ -18,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 // https://github.com/IrisShaders/Iris/commit/6244c84e2afaac5d321dcc0ede3793a2e37f61fb
 // https://github.com/IrisShaders/Iris/commit/40ce065d3791c50ba14cafcab99ffa84a14da720
 // Applied after the texture mixin, whose dh_sampleTexture() this extends
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = DHTerrainTransformer.class, remap = false, priority = 1100)
 public abstract class DHTerrainTransformerMixin {
     @Inject(method = "transform", at = @At("TAIL"))
@@ -69,3 +71,4 @@ public abstract class DHTerrainTransformerMixin {
         }
     }
 }
+*///?}

@@ -6,7 +6,9 @@ import com.spaceagle17.irisadditions.core.Mods;
 public final class Features {
     public static final FeatureGroup GROUP = new FeatureGroup("features");
 
-    // https://github.com/IrisShaders/Iris/commit/5b89e916bf228b202e8b8b26df6742149be3b954
+    // Every Iris release for 26.3 has the textures, and Distant Horizons 3.4.0 there goes with Iris 1.12 which has the models
+    //? if <=26.2 {
+    /*// https://github.com/IrisShaders/Iris/commit/5b89e916bf228b202e8b8b26df6742149be3b954
     // Distant Horizons has textures since 3.2.0, but only gives access to them since 3.3.0
     public static final Feature DISTANT_HORIZONS_TEXTURES = GROUP.register("distantHorizonsTexturesSupport",
             "Lets shaders use block textures on Distant Horizons terrain. Needs Distant Horizons 3.3.0 or newer. Changing this needs the shaders to be reloaded.",
@@ -25,6 +27,7 @@ public final class Features {
             false)
             .includedSince(Mods.IRIS, "1.12.1")
             .requiresMod(Mods.DISTANT_HORIZONS, "3.4.0");
+    *///?}
 
     // borrowed from EP mod lol
     public static final Feature DROP_SETTINGS_IN_SELECTION_SCREEN = GROUP.register("dropSettingsInSelectionScreen",
@@ -98,11 +101,13 @@ public final class Features {
             .shaderDefine("IRIS_TAG_SUPPORT", "2");
     *///?}
 
-    // https://github.com/IrisShaders/Iris/pull/3463
+    //? if <=26.2 {
+    /*// https://github.com/IrisShaders/Iris/pull/3463
     public static final Feature REALTIME_SETTINGS = GROUP.register("realtimeSettings",
             "Lets the shader settings listed in the realtime.properties of a shaderpack change without reloading the shaders. Changing this needs the shaders to be reloaded.",
             false)
             .includedSince(Mods.IRIS, "1.12.1");
+    *///?}
 
     // Which versions get a uniform is decided per uniform, see ShaderUniforms
     public static final Feature UNIFORM_BACKPORTS = GROUP.register("uniformBackports",

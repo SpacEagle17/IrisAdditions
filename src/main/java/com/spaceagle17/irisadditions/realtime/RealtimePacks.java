@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.realtime;
 
-import com.spaceagle17.irisadditions.mixin.features.realtimeSettings.IrisAccessor;
+//? if <=26.2 {
+/*import com.spaceagle17.irisadditions.mixin.features.realtimeSettings.IrisAccessor;
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.shaderpack.option.ShaderPackOptions;
 import net.irisshaders.iris.shaderpack.option.values.MutableOptionValues;
@@ -48,3 +49,4 @@ public final class RealtimePacks {
         });
     }
 }
+*///?}

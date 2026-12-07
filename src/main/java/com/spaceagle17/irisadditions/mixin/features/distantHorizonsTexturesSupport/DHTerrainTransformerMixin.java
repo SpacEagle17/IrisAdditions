@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.distantHorizonsTexturesSupport;
 
-import com.spaceagle17.irisadditions.core.feature.Features;
+//? if <=26.2 {
+/*import com.spaceagle17.irisadditions.core.feature.Features;
 import io.github.douira.glsl_transformer.ast.node.TranslationUnit;
 import io.github.douira.glsl_transformer.ast.query.Root;
 import io.github.douira.glsl_transformer.ast.transform.ASTInjectionPoint;
@@ -16,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/5b89e916bf228b202e8b8b26df6742149be3b954
 // Passes on the texture of each Distant Horizons vertex and adds the functions to sample it
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = DHTerrainTransformer.class, remap = false)
 public abstract class DHTerrainTransformerMixin {
     @Inject(method = "transform", at = @At("TAIL"))
@@ -62,3 +64,4 @@ public abstract class DHTerrainTransformerMixin {
         }
     }
 }
+*///?}

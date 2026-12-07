@@ -47,6 +47,27 @@ public final class VersionedMixins {
         mixins.add("uniforms.TextureStateAccessor");
         *///?}
 
+        //? if <=26.2 {
+        /*mixins.add("features.distantHorizonsModelsSupport.DHTerrainTransformerMixin");
+        mixins.add("features.distantHorizonsModelsSupport.GlDhRenderApiDefinitionMixin");
+        mixins.add("features.distantHorizonsModelsSupport.IrisLodRenderProgramMixin");
+        mixins.add("features.distantHorizonsTexturesSupport.DHGenericTransformerMixin");
+        mixins.add("features.distantHorizonsTexturesSupport.DHTerrainTransformerMixin");
+        mixins.add("features.distantHorizonsTexturesSupport.IrisLodRenderProgramMixin");
+        mixins.add("features.realtimeSettings.IrisAccessor");
+        mixins.add("features.realtimeSettings.IrisRenderingPipelineMixin");
+        mixins.add("features.realtimeSettings.JcppProcessorMixin");
+        mixins.add("features.realtimeSettings.OptionAnnotatedSourceMixin");
+        mixins.add("features.realtimeSettings.PropertiesPreprocessorMixin");
+        mixins.add("features.realtimeSettings.ShaderPackMixin");
+        mixins.add("features.realtimeSettings.ShaderPackOptionListMixin");
+        mixins.add("features.realtimeSettings.ShaderPackOptionsMixin");
+        mixins.add("features.realtimeSettings.ShaderPackScreenMixin");
+        mixins.add("features.realtimeSettings.ShaderPropertiesMixin");
+        mixins.add("features.realtimeSettings.SliderElementWidgetMixin");
+        mixins.add("features.realtimeSettings.StringElementWidgetMixin");
+        *///?}
+
         //? if >=1.21.2 <=1.21.11 {
         /*mixins.add("features.programBackports.BlockTranslucentMixin");
         *///?}

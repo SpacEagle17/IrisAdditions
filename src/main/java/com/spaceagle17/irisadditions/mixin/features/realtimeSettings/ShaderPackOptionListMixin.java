@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.spaceagle17.irisadditions.core.feature.Features;
+//? if <=26.2 {
+/*import com.spaceagle17.irisadditions.core.feature.Features;
 import net.irisshaders.iris.gui.element.ShaderPackOptionList;
 import net.irisshaders.iris.gui.element.widget.AbstractElementWidget;
 import org.spongepowered.asm.mixin.Final;
@@ -13,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 // https://github.com/IrisShaders/Iris/commit/acebce7b997c844bb3ea2ce1c471d355a97ff358
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackOptionList.class, remap = false)
 public abstract class ShaderPackOptionListMixin {
     @Shadow
@@ -26,3 +28,4 @@ public abstract class ShaderPackOptionListMixin {
         }
     }
 }
+*///?}

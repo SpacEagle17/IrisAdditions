@@ -1,12 +1,14 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import net.irisshaders.iris.Iris;
+//? if <=26.2 {
+/*import net.irisshaders.iris.Iris;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
 import java.nio.file.Path;
 import java.util.Properties;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = Iris.class, remap = false)
 public interface IrisAccessor {
     @Invoker("tryUpdateConfigPropertiesFile")
@@ -14,3 +16,4 @@ public interface IrisAccessor {
         throw new AssertionError();
     }
 }
+*///?}

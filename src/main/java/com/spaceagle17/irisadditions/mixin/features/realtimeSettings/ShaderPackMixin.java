@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.google.common.collect.ImmutableList;
+//? if <=26.2 {
+/*import com.google.common.collect.ImmutableList;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -26,6 +27,7 @@ import java.util.Optional;
 import java.util.Properties;
 import java.util.function.Function;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPack.class, remap = false)
 public abstract class ShaderPackMixin {
     @Shadow
@@ -89,3 +91,4 @@ public abstract class ShaderPackMixin {
         };
     }
 }
+*///?}

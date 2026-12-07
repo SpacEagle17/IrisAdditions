@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.spaceagle17.irisadditions.core.feature.Features;
 import com.spaceagle17.irisadditions.realtime.RealtimeScreen;
@@ -18,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = SliderElementWidget.class, remap = false)
 public abstract class SliderElementWidgetMixin extends StringElementWidget {
     @Shadow
@@ -60,8 +62,8 @@ public abstract class SliderElementWidgetMixin extends StringElementWidget {
             //? if >=1.21.9 {
             method = "mouseClicked(Lnet/minecraft/client/input/MouseButtonEvent;Z)Z",
             //?} else {
-            /*method = "mouseClicked(DDI)Z",
-            *///?}
+            /^method = "mouseClicked(DDI)Z",
+            ^///?}
             at = @At(
                     value = "FIELD",
                     target = "Lnet/irisshaders/iris/gui/element/widget/SliderElementWidget;mouseDown:Z",
@@ -101,8 +103,8 @@ public abstract class SliderElementWidgetMixin extends StringElementWidget {
             //? if >=1.21.9 {
             method = "keyPressed(Lnet/minecraft/client/input/KeyEvent;)Z",
             //?} else {
-            /*method = "keyPressed(III)Z",
-            *///?}
+            /^method = "keyPressed(III)Z",
+            ^///?}
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/irisshaders/iris/gui/element/widget/SliderElementWidget;updateLabels()V",
@@ -120,8 +122,8 @@ public abstract class SliderElementWidgetMixin extends StringElementWidget {
             //? if >=1.21.9 {
             method = "mouseReleased(Lnet/minecraft/client/input/MouseButtonEvent;)Z",
             //?} else {
-            /*method = "mouseReleased(DDI)Z",
-            *///?}
+            /^method = "mouseReleased(DDI)Z",
+            ^///?}
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/irisshaders/iris/gui/element/widget/SliderElementWidget;onReleased()V",
@@ -138,3 +140,4 @@ public abstract class SliderElementWidgetMixin extends StringElementWidget {
         return mouseDown && !usedKeyboard;
     }
 }
+*///?}

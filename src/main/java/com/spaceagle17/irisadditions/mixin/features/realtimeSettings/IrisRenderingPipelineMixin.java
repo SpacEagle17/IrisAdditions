@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.spaceagle17.irisadditions.realtime.RealtimePacks;
@@ -15,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.function.Consumer;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisRenderingPipeline.class, remap = false)
 public abstract class IrisRenderingPipelineMixin {
     @WrapOperation(
@@ -33,3 +35,4 @@ public abstract class IrisRenderingPipelineMixin {
         return original.call(builder, ArrayUtils.add(uniforms, settings::registerUniforms));
     }
 }
+*///?}

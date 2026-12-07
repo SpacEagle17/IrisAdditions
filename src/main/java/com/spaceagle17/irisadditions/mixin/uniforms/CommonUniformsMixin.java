@@ -21,9 +21,12 @@ public abstract class CommonUniformsMixin {
         ShaderUniforms.addUniforms(uniforms);
     }
 
-    @Inject(method = "addDynamicUniforms", at = @At("TAIL"))
+    // Iris 1.12 removed the method
+    //? if <=26.2 {
+    /*@Inject(method = "addDynamicUniforms", at = @At("TAIL"))
     private static void irisAdditions$addDynamicUniforms(DynamicUniformHolder uniforms, FogMode fogMode,
                                                          CallbackInfo ci) {
         ShaderUniforms.addDynamicUniforms(uniforms);
     }
+    *///?}
 }

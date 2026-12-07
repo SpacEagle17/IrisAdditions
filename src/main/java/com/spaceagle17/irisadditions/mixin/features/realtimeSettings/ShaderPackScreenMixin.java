@@ -1,13 +1,14 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.spaceagle17.irisadditions.realtime.RealtimeScreen;
+//? if <=26.2 {
+/*import com.spaceagle17.irisadditions.realtime.RealtimeScreen;
 import net.irisshaders.iris.gui.element.widget.AbstractElementWidget;
 import net.irisshaders.iris.gui.screen.ShaderPackScreen;
 //? if >=26.1 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
-/*import net.minecraft.client.gui.GuiGraphics;
-*///?}
+/^import net.minecraft.client.gui.GuiGraphics;
+^///?}
 import net.minecraft.client.gui.screens.Screen;
 //? if >=1.21.9 {
 import net.minecraft.client.input.MouseButtonEvent;
@@ -19,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackScreen.class, remap = false)
 public abstract class ShaderPackScreenMixin extends Screen implements RealtimeScreen {
     @Unique
@@ -42,7 +44,7 @@ public abstract class ShaderPackScreenMixin extends Screen implements RealtimeSc
         }
     }
     //?} else {
-    /*@Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("HEAD"), cancellable = true, remap = true)
+    /^@Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("HEAD"), cancellable = true, remap = true)
     private void irisAdditions$renderOnlyDraggedButton(GuiGraphics guiGraphics, int mouseX, int mouseY,
                                                        float delta, CallbackInfo ci) {
         if (irisAdditions$draggedButton != null) {
@@ -50,7 +52,7 @@ public abstract class ShaderPackScreenMixin extends Screen implements RealtimeSc
             ci.cancel();
         }
     }
-    *///?}
+    ^///?}
 
     // remove the darkening background
     //? if >=26.1 {
@@ -61,13 +63,13 @@ public abstract class ShaderPackScreenMixin extends Screen implements RealtimeSc
         }
     }
     //?} else if >=1.21.6 {
-    /*@Override
+    /^@Override
     public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float delta) {
         if (irisAdditions$draggedButton == null) {
             super.renderBackground(guiGraphics, mouseX, mouseY, delta);
         }
     }
-    *///?}
+    ^///?}
 
     //? if >=1.21.9 {
     @Override
@@ -77,13 +79,13 @@ public abstract class ShaderPackScreenMixin extends Screen implements RealtimeSc
         return released;
     }
     //?} else {
-    /*@Override
+    /^@Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         boolean released = super.mouseReleased(mouseX, mouseY, button);
         irisAdditions$afterMouseRelease();
         return released;
     }
-    *///?}
+    ^///?}
 
     @Unique
     private void irisAdditions$afterMouseRelease() {
@@ -106,3 +108,4 @@ public abstract class ShaderPackScreenMixin extends Screen implements RealtimeSc
         irisAdditions$mouseReleaseAction = action;
     }
 }
+*///?}

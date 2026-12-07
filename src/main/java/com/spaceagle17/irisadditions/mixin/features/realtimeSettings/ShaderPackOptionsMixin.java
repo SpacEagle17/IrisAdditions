@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.spaceagle17.irisadditions.realtime.RealtimeHolder;
 import com.spaceagle17.irisadditions.realtime.RealtimePacks;
@@ -20,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.function.Function;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackOptions.class, remap = false)
 public abstract class ShaderPackOptionsMixin implements RealtimeHolder {
     @Shadow
@@ -56,3 +58,4 @@ public abstract class ShaderPackOptionsMixin implements RealtimeHolder {
         return irisAdditions$realtimeSettings == null ? RealtimeSettings.NONE : irisAdditions$realtimeSettings;
     }
 }
+*///?}

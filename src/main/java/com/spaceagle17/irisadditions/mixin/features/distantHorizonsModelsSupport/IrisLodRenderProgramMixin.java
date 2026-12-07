@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.distantHorizonsModelsSupport;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.spaceagle17.irisadditions.distanthorizons.DHModelProgram;
 import net.irisshaders.iris.compat.dh.IrisLodRenderProgram;
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/e2e55d6c004afa29d3504b47102dd7a3d361dc72
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisLodRenderProgram.class, remap = false)
 public abstract class IrisLodRenderProgramMixin implements DHModelProgram {
     @Shadow
@@ -59,3 +61,4 @@ public abstract class IrisLodRenderProgramMixin implements DHModelProgram {
         return irisAdditions$drawsModels;
     }
 }
+*///?}

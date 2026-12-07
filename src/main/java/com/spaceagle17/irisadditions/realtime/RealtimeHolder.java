@@ -1,5 +1,7 @@
 package com.spaceagle17.irisadditions.realtime;
 
-public interface RealtimeHolder {
+//? if <=26.2 {
+/*public interface RealtimeHolder {
     RealtimeSettings irisAdditions$getRealtimeSettings();
 }
+*///?}

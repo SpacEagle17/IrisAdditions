@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.spaceagle17.irisadditions.core.log.Log;
 import com.spaceagle17.irisadditions.realtime.RealtimePacks;
@@ -15,6 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = StringElementWidget.class, remap = false)
 public abstract class StringElementWidgetMixin extends BaseOptionElementWidget<OptionMenuStringOptionElement>
         implements RealtimeWidget {
@@ -70,3 +72,4 @@ public abstract class StringElementWidgetMixin extends BaseOptionElementWidget<O
         Log.debug("[StringElementWidgetMixin] " + message);
     }
 }
+*///?}

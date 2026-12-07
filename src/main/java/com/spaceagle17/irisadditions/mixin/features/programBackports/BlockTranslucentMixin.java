@@ -4,8 +4,8 @@ package com.spaceagle17.irisadditions.mixin.features.programBackports;
 /*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.spaceagle17.irisadditions.core.feature.Features;
 //? if >=1.21.5 {
-/^import net.irisshaders.iris.pipeline.IrisPipelines;
-^///?}
+import net.irisshaders.iris.pipeline.IrisPipelines;
+//?}
 import net.irisshaders.iris.pipeline.programs.ShaderKey;
 //? if <1.21.5 {
 /^import net.minecraft.client.renderer.ShaderManager;

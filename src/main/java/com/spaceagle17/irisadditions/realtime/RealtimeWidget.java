@@ -1,7 +1,9 @@
 package com.spaceagle17.irisadditions.realtime;
 
-public interface RealtimeWidget {
+//? if <=26.2 {
+/*public interface RealtimeWidget {
     boolean irisAdditions$isRealtime();
 
     boolean irisAdditions$applyRealtime(boolean save);
 }
+*///?}

@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.spaceagle17.irisadditions.realtime.RealtimePacks;
 import com.spaceagle17.irisadditions.realtime.RealtimeSettings;
 import net.irisshaders.iris.shaderpack.preprocessor.PropertiesPreprocessor;
@@ -10,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.Map;
 import java.util.Objects;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = PropertiesPreprocessor.class, remap = false)
 public abstract class PropertiesPreprocessorMixin {
     @ModifyReturnValue(method = "getStringValues", at = @At("RETURN"))
@@ -19,3 +21,4 @@ public abstract class PropertiesPreprocessorMixin {
         return stringValues;
     }
 }
+*///?}

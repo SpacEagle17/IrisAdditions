@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.spaceagle17.irisadditions.core.log.Log;
@@ -19,6 +20,7 @@ import java.io.StringReader;
 import java.util.Properties;
 import java.util.function.BiConsumer;
 
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderProperties.class, remap = false)
 public abstract class ShaderPropertiesMixin {
     // https://github.com/IrisShaders/Iris/commit/b125ed3a12ee55f32b8669a2e1561725c6c7bbea
@@ -47,3 +49,4 @@ public abstract class ShaderPropertiesMixin {
         original.call(preprocessed, parser);
     }
 }
+*///?}

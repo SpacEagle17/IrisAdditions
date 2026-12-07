@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.realtime;
 
-import com.spaceagle17.irisadditions.core.log.Log;
+//? if <=26.2 {
+/*import com.spaceagle17.irisadditions.core.log.Log;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;
 import net.irisshaders.iris.Iris;
@@ -31,14 +32,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-/**
+/^*
  * This is pretty much 1:1 copied from https://github.com/IrisShaders/Iris/blob/26.3-new/common/src/main/java/net/irisshaders/iris/shaderpack/option/RealtimeSettings.java lol
  * Options listed in realtime.properties are delivered to the shaders as frame uniforms instead of being
  * written into the source, so they can be changed without reloading the pack.
  * <p>
  * An int option that the pack compares with numbers in preprocessor conditions stays realtime as long as a
  * change does not change the result of any of those comparisons. Otherwise the pack reloads.
- */
+ ^/
 public class RealtimeSettings {
     public static final String FILE_NAME = "realtime.properties";
     public static final RealtimeSettings NONE = new RealtimeSettings(Map.of(), Map.of(), null);
@@ -200,10 +201,10 @@ public class RealtimeSettings {
         return true;
     }
 
-    /**
+    /^*
      * What the #define of the option is written as, or null if it is written normally. Conditions need a number, so a
      * compared option is (value at load + uniform) and the uniform holds the difference, which conditions read as 0.
-     */
+     ^/
     @Nullable
     public String sourceValue(String name) {
         if (compared.containsKey(name)) {
@@ -315,9 +316,9 @@ public class RealtimeSettings {
         }
     }
 
-    /**
+    /^*
      * Use the preprocessor since that handles macros, line connections and comments
-     */
+     ^/
     private static class DirectiveScan {
         private static final Set<Integer> OPERATORS = Set.of(Token.EQ, Token.NE, Token.LE, Token.GE, (int) '<', (int) '>');
         private static final Set<Integer> SEPARATORS = Set.of(-1, Token.LAND, Token.LOR, (int) '(', (int) ')');
@@ -448,3 +449,4 @@ public class RealtimeSettings {
         }
     }
 }
+*///?}

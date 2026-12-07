@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.features.distantHorizonsModelsSupport;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+//? if <=26.2 {
+/*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.seibel.distanthorizons.api.enums.rendering.EDhApiTerrainVertexFormat;
 import com.spaceagle17.irisadditions.core.feature.Features;
 import com.spaceagle17.irisadditions.distanthorizons.DHModelProgram;
@@ -17,14 +18,15 @@ import org.spongepowered.asm.mixin.injection.At;
 // DH uses its old vertex format with shaders. We need to force the new one on as DH assumes that no iris supports it.
 // Up to 1.21.11 the DH jar has a second copy of this class for Forge and NeoForge
 @Pseudo
+@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(targets = {
         "com.seibel.distanthorizons.common.render.openGl.GlDhRenderApiDefinition",
         //? if forge {
-        /*"com.seibel.distanthorizons.common.render.openGl.GlDhRenderApiDefinition_forge",
-        *///?}
+        /^"com.seibel.distanthorizons.common.render.openGl.GlDhRenderApiDefinition_forge",
+        ^///?}
         //? if neoforge && <26.1 {
-        /*"com.seibel.distanthorizons.common.render.openGl.GlDhRenderApiDefinition_neoforge",
-        *///?}
+        /^"com.seibel.distanthorizons.common.render.openGl.GlDhRenderApiDefinition_neoforge",
+        ^///?}
 }, remap = false)
 public abstract class GlDhRenderApiDefinitionMixin {
     @ModifyReturnValue(method = "getTerrainVertexFormat", at = @At("RETURN"))
@@ -43,3 +45,4 @@ public abstract class GlDhRenderApiDefinitionMixin {
                 && (Object) internal.getSolidShader() instanceof DHModelProgram program && program.irisAdditions$drawsModels();
     }
 }
+*///?}
