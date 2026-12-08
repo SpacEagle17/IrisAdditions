@@ -48,6 +48,10 @@ public final class VersionedMixins {
         mixins.add("uniforms.TextureStateAccessor");
         *///?}
 
+        //? if <26.2 {
+        /*mixins.add("fixes.atMidBlockLightLevelFix.IrisVertexFormatsMixin");
+        *///?}
+
         //? if <=26.2 {
         /*mixins.add("features.distantHorizonsModelsSupport.DHTerrainTransformerMixin");
         mixins.add("features.distantHorizonsModelsSupport.GlDhRenderApiDefinitionMixin");

@@ -22,6 +22,18 @@ public final class Fixes {
             // Complementary already checks this one. Left out of the docs on purpose, shaders should use ours
             .shaderDefine("EUPHORIA_PATCHES_AT_MIDBLOCK_FIX");
 
+    // https://github.com/IrisShaders/Iris/pull/3329
+    // Every Iris release for 26.2 and newer has it
+    //? if <26.2 {
+    /*public static final Feature AT_MID_BLOCK_LIGHT_LEVEL = GROUP.register("atMidBlockLightLevelFix",
+            "Fixes blocks drawn outside of chunks, such as ones from mods, having a light level of 1 in at_midBlock.w. Changing this needs the game to be restarted.",
+            false)
+            //? if >=26.1 {
+            /^.includedSince(Mods.IRIS, "1.11.4")
+            ^///?}
+            .needsRestart();
+    *///?}
+
     // https://github.com/IrisShaders/Iris/commit/17f4ba6ca7f637b6313f56fb3c42b21aae13bf38
     public static final Feature SELECTED_PACK_CENTERED = GROUP.register("selectedPackCenteredFix",
             "Shows the selected shader pack in the middle of the shader pack list when opening it.",
