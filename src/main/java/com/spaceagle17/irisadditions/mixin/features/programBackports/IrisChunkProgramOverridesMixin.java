@@ -13,7 +13,6 @@ import me.jellysquid.mods.sodium.client.gl.shader.GlProgram;
 import me.jellysquid.mods.sodium.client.render.chunk.terrain.DefaultTerrainRenderPasses;
 import me.jellysquid.mods.sodium.client.render.chunk.terrain.TerrainRenderPass;
 import me.jellysquid.mods.sodium.client.render.chunk.vertex.format.ChunkVertexType;
-import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.compat.sodium.impl.shader_overrides.IrisChunkProgramOverrides;
 import net.irisshaders.iris.compat.sodium.impl.shader_overrides.IrisChunkShaderInterface;
 import net.irisshaders.iris.compat.sodium.impl.shader_overrides.IrisTerrainPass;
@@ -40,20 +39,25 @@ import java.util.Optional;
 @Mixin(value = IrisChunkProgramOverrides.class, remap = false)
 public abstract class IrisChunkProgramOverridesMixin {
     @Unique
-    private final Map<TerrainRenderPass, GlFramebuffer> irisAdditions$shadowFramebuffers = new HashMap<>();
+    private final Map<SodiumTerrainPipeline, Map<TerrainRenderPass, GlFramebuffer>> irisAdditions$shadowFramebuffers = new HashMap<>();
 
     @Unique
-    private GlProgram<IrisChunkShaderInterface> irisAdditions$shadowWater;
+    private final Map<SodiumTerrainPipeline, GlProgram<IrisChunkShaderInterface>> irisAdditions$shadowWater = new HashMap<>();
+
+    @Shadow
+    private SodiumTerrainPipeline getSodiumTerrainPipeline() {
+        throw new AssertionError();
+    }
 
     @Shadow
     private GlProgram<IrisChunkShaderInterface> createShader(IrisTerrainPass pass, SodiumTerrainPipeline pipeline, ChunkVertexType vertexType) {
         throw new AssertionError();
     }
 
-    @Inject(method = {"createShaders", "deleteShaders"}, at = @At("HEAD"))
+    @Inject(method = "deleteShaders", at = @At("HEAD"))
     private void irisAdditions$clearShadowPrograms(CallbackInfo ci) {
-        if (irisAdditions$shadowWater != null) irisAdditions$shadowWater.delete();
-        irisAdditions$shadowWater = null;
+        irisAdditions$shadowWater.values().forEach(GlProgram::delete);
+        irisAdditions$shadowWater.clear();
         irisAdditions$shadowFramebuffers.clear();
     }
 
@@ -69,8 +73,8 @@ public abstract class IrisChunkProgramOverridesMixin {
             return irisAdditions$buildShadowProgram(ProgramId.ShadowCutout, pass.toTerrainPass(), pass, pipeline, vertexType);
         }
         // Iris has no shadow pass for water, so it is built along with solid
-        irisAdditions$shadowWater = irisAdditions$buildShadowProgram(ProgramId.valueOf("ShadowWater"),
-                DefaultTerrainRenderPasses.TRANSLUCENT, pass, pipeline, vertexType);
+        irisAdditions$shadowWater.computeIfAbsent(pipeline, key -> irisAdditions$buildShadowProgram(ProgramId.valueOf("ShadowWater"),
+                DefaultTerrainRenderPasses.TRANSLUCENT, pass, key, vertexType));
         return irisAdditions$buildShadowProgram(ProgramId.ShadowSolid, pass.toTerrainPass(), pass, pipeline, vertexType);
     }
 
@@ -78,11 +82,13 @@ public abstract class IrisChunkProgramOverridesMixin {
     @Unique
     private GlProgram<IrisChunkShaderInterface> irisAdditions$buildShadowProgram(ProgramId id, TerrainRenderPass terrainPass, IrisTerrainPass pass,
                                                                                  SodiumTerrainPipeline pipeline, ChunkVertexType vertexType) {
-        IrisRenderingPipelineAccessor iris = (IrisRenderingPipelineAccessor) Iris.getPipelineManager().getPipelineNullable();
+        // The pipeline being built for is not always the active one
+        IrisRenderingPipelineAccessor iris = (IrisRenderingPipelineAccessor) ((SodiumTerrainPipelineAccessor) pipeline).irisAdditions$getParent();
         Optional<ProgramSource> source = iris.irisAdditions$getResolver().resolve(id);
         source.ifPresent(program -> {
             int[] drawBuffers = program.getDirectives().hasUnknownDrawBuffers() ? new int[]{0, 1} : program.getDirectives().getDrawBuffers();
-            irisAdditions$shadowFramebuffers.put(terrainPass, iris.irisAdditions$getShadowRenderTargets().createShadowFramebuffer(ImmutableSet.of(), drawBuffers));
+            irisAdditions$shadowFramebuffers.computeIfAbsent(pipeline, key -> new HashMap<>())
+                    .put(terrainPass, iris.irisAdditions$getShadowRenderTargets().createShadowFramebuffer(ImmutableSet.of(), drawBuffers));
         });
 
         ShadowVariants.terrainSource = source.orElse(null);
@@ -98,13 +104,13 @@ public abstract class IrisChunkProgramOverridesMixin {
     private GlProgram<IrisChunkShaderInterface> irisAdditions$useShadowWater(GlProgram<IrisChunkShaderInterface> original,
                                                                              TerrainRenderPass pass, ChunkVertexType vertexType) {
         boolean drawsShadowWater = pass.isReverseOrder() && ShadowRenderingState.areShadowsCurrentlyBeingRendered();
-        return drawsShadowWater && irisAdditions$shadowWater != null ? irisAdditions$shadowWater : original;
+        return drawsShadowWater ? irisAdditions$shadowWater.getOrDefault(getSodiumTerrainPipeline(), original) : original;
     }
 
     @ModifyExpressionValue(method = "bindFramebuffer", at = @At(value = "INVOKE",
             target = "Lnet/irisshaders/iris/pipeline/SodiumTerrainPipeline;getShadowFramebuffer()Lnet/irisshaders/iris/gl/framebuffer/GlFramebuffer;"))
     private GlFramebuffer irisAdditions$useShadowFramebuffer(GlFramebuffer original, @Local(argsOnly = true) TerrainRenderPass pass) {
-        return irisAdditions$shadowFramebuffers.getOrDefault(pass, original);
+        return irisAdditions$shadowFramebuffers.getOrDefault(getSodiumTerrainPipeline(), Map.of()).getOrDefault(pass, original);
     }
 }
 *///?}

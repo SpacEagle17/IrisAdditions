@@ -21,6 +21,7 @@ public final class VersionedMixins {
         mixins.add("features.programBackports.ProgramIdMixin");
         mixins.add("features.programBackports.ShaderKeyMixin");
         mixins.add("features.programBackports.ShaderMapMixin");
+        mixins.add("features.programBackports.SodiumTerrainPipelineAccessor");
         mixins.add("features.programBackports.SodiumTerrainPipelineMixin");
         mixins.add("features.skyAndWeatherProperties.FeatureFlagsMixin");
         mixins.add("features.skyAndWeatherProperties.IrisRenderingPipelineMixin");

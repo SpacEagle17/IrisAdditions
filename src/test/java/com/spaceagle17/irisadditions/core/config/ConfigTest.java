@@ -156,6 +156,22 @@ class ConfigTest {
     }
 
     @Test
+    void movesTheOldFileWithoutOverwritingANewOne() throws IOException {
+        Path old = directory.resolve("old.toml");
+        Files.writeString(old, "first");
+        ConfigHandler.moveOldConfig(old, file);
+
+        assertFalse(Files.exists(old));
+        assertEquals("first", Files.readString(file));
+
+        Files.writeString(old, "second");
+        ConfigHandler.moveOldConfig(old, file);
+
+        assertFalse(Files.exists(old));
+        assertEquals("first", Files.readString(file));
+    }
+
+    @Test
     void handlerGivesEveryFixItsOwnSetting() throws IOException {
         Mods.setPlatform(new FakePlatform("iris"));
         write("[fixes]", "\thideGUIMenuJumpFix = false");

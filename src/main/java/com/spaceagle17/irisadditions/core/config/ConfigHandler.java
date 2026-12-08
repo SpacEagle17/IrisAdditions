@@ -5,6 +5,8 @@ import com.spaceagle17.irisadditions.core.feature.FeatureGroup;
 import com.spaceagle17.irisadditions.core.feature.FeatureGroups;
 import com.spaceagle17.irisadditions.core.log.Log;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
 
@@ -13,6 +15,22 @@ public final class ConfigHandler {
     public static volatile boolean doDebugLogging = false;
 
     private ConfigHandler() {}
+
+    public static void moveOldConfig(Path oldFile, Path newFile) {
+        if (!Files.exists(oldFile)) return;
+        try {
+            if (Files.exists(newFile)) {
+                Files.delete(oldFile);
+                Log.info("Deleted the unused old config file " + oldFile);
+                return;
+            }
+            Files.createDirectories(newFile.toAbsolutePath().getParent());
+            Files.move(oldFile, newFile);
+            Log.info("Moved the config file to " + newFile);
+        } catch (IOException e) {
+            Log.error("Error moving the old config file: " + e.getMessage());
+        }
+    }
 
     public static void load(Path configFile, String modVersion) {
         Config.initialize(configFile, modVersion);

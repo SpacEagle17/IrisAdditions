@@ -38,7 +38,7 @@ And the **Distant Horizons Textures and Custom Models** backport from newer Iris
 - **No Setup Needed:** Works completely out of the box with zero configuration required.
 - **Loader Compatibility:** Supports **Iris** on Fabric, NeoForge, and Quilt, as well as **Oculus** on Forge.
 - **Version Support:** Compatible from Minecraft **1.20.1+** up to the latest game version
-- **Modular Config:** Every backported feature and bug fix can be toggled individually in `config/irisAdditionsSettings.toml` (not sure why you would, but just in case!).
+- **Modular Config:** Every backported feature and bug fix can be toggled individually in `config/irisAdditions/settings.toml` (not sure why you would, but just in case!).
 
 > **⚠️ NOTE:** This mod requires either **Iris** or **Oculus** to be installed as a hard dependency. It will not function without one of them present.
 

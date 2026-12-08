@@ -8,9 +8,13 @@ import com.spaceagle17.irisadditions.core.feature.FeatureGroups;
 import com.spaceagle17.irisadditions.core.log.Log;
 import com.spaceagle17.irisadditions.core.platform.Platform;
 
+import java.nio.file.Path;
+
 public final class IrisAdditions {
     public static final String MOD_ID = "iris_additions";
-    public static final String CONFIG_FILE_NAME = "irisAdditionsSettings.toml";
+    public static final String CONFIG_FOLDER_NAME = "irisAdditions";
+    public static final String CONFIG_FILE_NAME = "settings.toml";
+    private static final String OLD_CONFIG_FILE_NAME = "irisAdditionsSettings.toml";
 
     private static boolean initialized;
 
@@ -31,7 +35,10 @@ public final class IrisAdditions {
         }
 
         String version = Mods.getModVersion(MOD_ID).orElse("unknown");
-        ConfigHandler.load(platform.configDirectory().resolve(CONFIG_FILE_NAME), version);
+        Path configDirectory = platform.configDirectory();
+        Path configFile = configDirectory.resolve(CONFIG_FOLDER_NAME).resolve(CONFIG_FILE_NAME);
+        ConfigHandler.moveOldConfig(configDirectory.resolve(OLD_CONFIG_FILE_NAME), configFile);
+        ConfigHandler.load(configFile, version);
         Runtime.getRuntime().addShutdownHook(new Thread(Config::stopConfigWatcher));
 
         for (FeatureGroup group : FeatureGroups.all()) {
