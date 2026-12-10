@@ -59,6 +59,7 @@ public final class VersionedMixins {
         mixins.add("features.distantHorizonsTexturesSupport.DHGenericTransformerMixin");
         mixins.add("features.distantHorizonsTexturesSupport.DHTerrainTransformerMixin");
         mixins.add("features.distantHorizonsTexturesSupport.IrisLodRenderProgramMixin");
+        mixins.add("features.realtimeSettings.CustomUniformsAccessor");
         mixins.add("features.realtimeSettings.IrisAccessor");
         mixins.add("features.realtimeSettings.IrisRenderingPipelineMixin");
         mixins.add("features.realtimeSettings.JcppProcessorMixin");

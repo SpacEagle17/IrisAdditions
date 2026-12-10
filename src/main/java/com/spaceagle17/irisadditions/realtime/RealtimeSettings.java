@@ -56,6 +56,7 @@ public class RealtimeSettings {
     private final Object2DoubleMap<String> values = new Object2DoubleOpenHashMap<>();
     private final MutableOptionValues optionValues;
     private final Map<String, Compared> compared = new HashMap<>();
+    private int changeCount;
 
     private RealtimeSettings(Map<String, Type> types, Map<String, String> macros, MutableOptionValues optionValues) {
         this.types = types;
@@ -171,6 +172,14 @@ public class RealtimeSettings {
         return types.isEmpty();
     }
 
+    public int changeCount() {
+        return changeCount;
+    }
+
+    public List<String> uniformNames() {
+        return types.keySet().stream().map(RealtimeSettings::uniformName).toList();
+    }
+
     public boolean isRealtime(String name) {
         return types.containsKey(name);
     }
@@ -195,7 +204,10 @@ public class RealtimeSettings {
             return false;
         }
 
-        values.put(name, parsed);
+        if (values.put(name, parsed) != parsed) {
+            changeCount++;
+        }
+
         optionValues.addAll(Map.of(name, value));
 
         return true;
