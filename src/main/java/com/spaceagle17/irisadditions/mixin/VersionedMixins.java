@@ -72,6 +72,7 @@ public final class VersionedMixins {
         mixins.add("features.realtimeSettings.ShaderPropertiesMixin");
         mixins.add("features.realtimeSettings.SliderElementWidgetMixin");
         mixins.add("features.realtimeSettings.StringElementWidgetMixin");
+        mixins.add("fixes.dhWaterCullingFix.LodRendererEventsMixin");
         *///?}
 
         //? if >=1.21.2 <=1.21.11 {

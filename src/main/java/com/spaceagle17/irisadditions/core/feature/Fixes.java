@@ -124,6 +124,14 @@ public final class Fixes {
             //?}
             ;
 
+    // https://github.com/IrisShaders/Iris/pull/3394
+    //? if <=26.2 {
+    /*public static final Feature DH_WATER_CULLING = GROUP.register("dhWaterCullingFix",
+            "Fixes water having weird occasional different shaded squares with Distant Horizons and Shaders",
+            false)
+            .requiresMod(Mods.DISTANT_HORIZONS, "2.0.0");
+    *///?}
+
     // https://github.com/IrisShaders/Iris/pull/3059
     //? if <=1.21.11 {
     /*public static final Feature HELD_LIGHT_LEVEL = GROUP.register("heldLightLevelFix",
