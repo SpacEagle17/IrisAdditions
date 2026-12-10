@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 
 import java.util.function.Consumer;
 
-https://github.com/IrisShaders/Iris/pull/3536
+// https://github.com/IrisShaders/Iris/pull/3536
 @SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisRenderingPipeline.class, remap = false)
 public abstract class IrisRenderingPipelineMixin {
