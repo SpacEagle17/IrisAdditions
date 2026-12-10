@@ -57,6 +57,11 @@ public final class Fixes {
             "Stops the hide GUI button from fading away in the shader settings screen.", false);
     *///?}
 
+    //? if >=1.21.6 {
+    public static final Feature HIDE_GUI_BACKGROUND = GROUP.register("hideGUIBackgroundFix",
+            "Removes the dark background which stays when hiding the GUI in the shader settings screen.", false);
+    //?}
+
     // https://github.com/IrisShaders/Iris/commit/c00471baff637f81e3eb0f5f028da19ab2cc3ef3
     // Minecraft 1.21.9 draws the sun and moon right away again, like before 1.21.4
     //? if >=1.21.4 <=1.21.8 {

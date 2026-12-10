@@ -93,6 +93,10 @@ public final class VersionedMixins {
         /*mixins.add("fixes.horizonPerformanceFix.HorizonRendererMixin");
         *///?}
 
+        //? if >=1.21.6 {
+        mixins.add("fixes.hideGUIBackgroundFix.ShaderPackScreenMixin");
+        //?}
+
         //? if >=1.21.9 {
         mixins.add("features.entityIdBackports.ShadowFeatureRendererMixin");
         //?}
