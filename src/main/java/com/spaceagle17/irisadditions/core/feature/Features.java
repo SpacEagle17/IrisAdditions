@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.core.feature;
 
 import com.spaceagle17.irisadditions.core.Mods;
+import com.spaceagle17.irisadditions.core.uniform.BackportedUniforms;
 
 // New and backported features
 public final class Features {
@@ -112,9 +113,10 @@ public final class Features {
             .includedSince(Mods.IRIS, "1.12.1");
     *///?}
 
-    // Which versions get a uniform is decided per uniform, see ShaderUniforms
+    // Which versions get a uniform is decided per uniform, see BackportedUniforms
     public static final Feature UNIFORM_BACKPORTS = GROUP.register("uniformBackports",
-            "Adds shader uniforms of newer Iris versions. Changing this needs the shaders to be reloaded.", false);
+            "Adds shader uniforms of newer Iris versions. Changing this needs the shaders to be reloaded.", false)
+            .includedWhen(BackportedUniforms::allInIris);
 
     // Which versions get an entity ID is decided per ID, see ShaderEntityIds
     public static final Feature ENTITY_ID_BACKPORTS = GROUP.register("entityIdBackports",

@@ -17,5 +17,7 @@ public final class DummyFeatures {
             .definesOnlyWith("TEST_IRIS_DEFINE")
             .shaderDefine("TEST_DEPENDENT");
 
+    public static final Feature UNIFORMS = GROUP.register("uniforms", "Adds uniforms", false);
+
     private DummyFeatures() {}
 }

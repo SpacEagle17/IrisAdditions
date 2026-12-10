@@ -46,6 +46,7 @@ public final class ConfigHandler {
 
         for (FeatureGroup group : FeatureGroups.all()) {
             for (Feature feature : group.all()) {
+                if (feature.isAlreadyIncluded() || feature.isSuppressedByEuphoria()) continue;
                 boolean needsRestart = feature.setEnabledInConfig(Config.readWriteConfig(group.id(), feature.id(), true,
                         feature.description() + "\nDefault = true"));
                 if (needsRestart && !feature.isSuppressed()) {

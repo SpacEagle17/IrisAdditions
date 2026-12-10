@@ -3,6 +3,7 @@ package com.spaceagle17.irisadditions.core.config;
 import com.spaceagle17.irisadditions.core.FakePlatform;
 import com.spaceagle17.irisadditions.core.Mods;
 import com.spaceagle17.irisadditions.core.feature.Feature;
+import com.spaceagle17.irisadditions.core.feature.Features;
 import com.spaceagle17.irisadditions.core.feature.Fixes;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -189,7 +190,54 @@ class ConfigTest {
     }
 
     @Test
+    void handlerLeavesOutFixesTheInstalledIrisHas() throws IOException {
+        Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, "1.12.1"));
+        write("[fixes]", "\thideGUIMenuJumpFix = false");
+        restart();
+        ConfigHandler.configStuff();
+
+        assertFalse(Files.readString(file).contains("hideGUIMenuJumpFix"));
+
+        // An older Iris needs it again and gets the default
+        Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, "1.12.0"));
+        restart();
+        ConfigHandler.configStuff();
+
+        assertTrue(Files.readString(file).contains("\thideGUIMenuJumpFix = true"));
+        assertTrue(Fixes.HIDE_GUI_MENU_JUMP.isEnabled());
+        Mods.setPlatform(null);
+    }
+
+    @Test
+    void handlerLeavesOutWhatEuphoriaPatcherHas() throws IOException {
+        Mods.setPlatform(new FakePlatform("iris").withMod(Mods.EUPHORIA_PATCHER, "1.10.0"));
+        restart();
+        ConfigHandler.configStuff();
+
+        String text = Files.readString(file);
+        assertFalse(text.contains("atMidBlockHighCoordinatesFix"));
+        assertFalse(text.contains("shaderSettingsInScreenshots"));
+        // Kept without the mod it needs, the description says which version to get
+        for (Feature feature : Features.GROUP.all()) {
+            if (feature.isMissingRequirement() && !feature.isAlreadyIncluded()) {
+                assertTrue(text.contains("\t" + feature.id() + " = "));
+            }
+        }
+
+        // An older Euphoria Patcher does not have them yet
+        Mods.setPlatform(new FakePlatform("iris").withMod(Mods.EUPHORIA_PATCHER, "1.9.0"));
+        restart();
+        ConfigHandler.configStuff();
+
+        text = Files.readString(file);
+        assertTrue(text.contains("\tatMidBlockHighCoordinatesFix = true"));
+        assertTrue(text.contains("\tshaderSettingsInScreenshots = true"));
+        Mods.setPlatform(null);
+    }
+
+    @Test
     void handlerWritesAndAppliesTheModOptions() throws IOException {
+        Mods.setPlatform(new FakePlatform("iris"));
         write("[debug]", "\tdoDebugLogging = true");
         restart();
         ConfigHandler.configStuff();
@@ -198,5 +246,6 @@ class ConfigTest {
         assertTrue(Files.readString(file).contains("doDebugLogging = true"));
         ConfigHandler.doDebugLogging = false;
         com.spaceagle17.irisadditions.core.log.Log.setDebugEnabled(false);
+        Mods.setPlatform(null);
     }
 }

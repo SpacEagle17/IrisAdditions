@@ -25,23 +25,21 @@ final class PlayerAndVehicleUniforms {
     private PlayerAndVehicleUniforms() {}
 
     static void register(UniformBackports<UniformHolder> backports) {
-        String since = "1.10.4";
-
-        backports.add("feetInWater", since, (uniforms, name) ->
+        backports.add("feetInWater", (uniforms, name) ->
                 uniforms.uniform1b(PER_TICK, name, () -> isInShallowWater(player())));
-        backports.add("inSwimmingAnimation", since, (uniforms, name) ->
+        backports.add("inSwimmingAnimation", (uniforms, name) ->
                 uniforms.uniform1b(PER_TICK, name, () -> player() != null && player().isSwimming()));
-        backports.add("isElytraFlying", since, (uniforms, name) ->
+        backports.add("isElytraFlying", (uniforms, name) ->
                 uniforms.uniform1b(PER_TICK, name, () -> player() != null && player().isFallFlying()));
-        backports.add("isRiding", since, (uniforms, name) ->
+        backports.add("isRiding", (uniforms, name) ->
                 uniforms.uniform1b(PER_TICK, name, () -> player() != null && player().isPassenger()));
-        backports.add("vehicleInWater", since, (uniforms, name) ->
+        backports.add("vehicleInWater", (uniforms, name) ->
                 uniforms.uniform1b(PER_TICK, name, () -> isInShallowWater(vehicle())));
-        backports.add("vehicleId", since, (uniforms, name) ->
+        backports.add("vehicleId", (uniforms, name) ->
                 uniforms.uniform1i(PER_TICK, name, PlayerAndVehicleUniforms::vehicleId));
-        backports.add("vehicleLookVector", since, (uniforms, name) ->
+        backports.add("vehicleLookVector", (uniforms, name) ->
                 uniforms.uniform3d(PER_FRAME, name, PlayerAndVehicleUniforms::vehicleLookVector));
-        backports.add("relativeVehiclePosition", since, (uniforms, name) ->
+        backports.add("relativeVehiclePosition", (uniforms, name) ->
                 uniforms.uniform3d(PER_FRAME, name, PlayerAndVehicleUniforms::relativeVehiclePosition));
     }
 

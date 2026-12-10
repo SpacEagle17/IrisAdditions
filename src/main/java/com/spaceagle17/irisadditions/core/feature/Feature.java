@@ -11,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 
 public final class Feature {
     private final String id;
@@ -18,6 +19,8 @@ public final class Feature {
     private final boolean alsoInEuphoriaPatcher;
     // Mod id to the first version which has this itself
     private final Map<String, String> includedSince = new HashMap<>();
+    // For settings which are decided per item, such as uniforms
+    private BooleanSupplier includedWhen = () -> false;
     // Mod id to the first version this works with, the mod also has to be installed
     private final Map<String, String> requiredMods = new HashMap<>();
     // Null if every Euphoria Patcher version has it
@@ -41,6 +44,11 @@ public final class Feature {
 
     Feature includedSince(String modId, String version) {
         includedSince.put(modId, requireVersion(version));
+        return this;
+    }
+
+    Feature includedWhen(BooleanSupplier check) {
+        includedWhen = check;
         return this;
     }
 
@@ -114,7 +122,7 @@ public final class Feature {
     }
 
     public boolean isAlreadyIncluded() {
-        return includedSince.entrySet().stream().anyMatch(entry -> Mods.isModAtLeast(entry.getKey(), entry.getValue()));
+        return includedWhen.getAsBoolean() || includedSince.entrySet().stream().anyMatch(entry -> Mods.isModAtLeast(entry.getKey(), entry.getValue()));
     }
 
     public boolean isMissingRequirement() {

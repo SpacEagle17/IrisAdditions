@@ -2,12 +2,15 @@ package com.spaceagle17.irisadditions.core.uniform;
 
 import com.spaceagle17.irisadditions.core.FakePlatform;
 import com.spaceagle17.irisadditions.core.Mods;
-import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.core.feature.DummyFeatures;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.BiConsumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -19,13 +22,16 @@ class UniformBackportsTest {
     @AfterEach
     void reset() {
         Mods.setPlatform(null);
-        Features.UNIFORM_BACKPORTS.setEnabledInConfig(true);
+        DummyFeatures.UNIFORMS.setEnabledInConfig(true);
     }
 
     private static UniformBackports<List<String>> backports() {
-        UniformBackports<List<String>> backports = new UniformBackports<>();
+        Map<String, String> declared = new LinkedHashMap<>();
+        declared.put("heavyFog", null);
+        declared.put("randomUniformName", "1.10.4");
+        UniformBackports<List<String>> backports = new UniformBackports<>(DummyFeatures.UNIFORMS, declared);
         backports.add("heavyFog", ADDER);
-        backports.add("randomUniformName", "1.10.4", ADDER);
+        backports.add("randomUniformName", ADDER);
         return backports;
     }
 
@@ -55,7 +61,7 @@ class UniformBackportsTest {
     @Test
     void addsNothingWhenTurnedOff() {
         Mods.setPlatform(new FakePlatform());
-        Features.UNIFORM_BACKPORTS.setEnabledInConfig(false);
+        DummyFeatures.UNIFORMS.setEnabledInConfig(false);
 
         assertEquals(List.of(), added(backports()));
         assertEquals(List.of(), backports().defines());
@@ -64,6 +70,21 @@ class UniformBackportsTest {
     @Test
     void keepsUnderscoresInDefines() {
         assertEquals("IRIS_ADDITIONS_UNIFORM_IS_SNEAKING", UniformBackports.define("is_sneaking"));
+    }
+
+    @Test
+    void rejectsAnUndeclaredUniform() {
+        assertThrows(IllegalStateException.class, () -> backports().add("undeclared", ADDER));
+    }
+
+    @Test
+    void settingIsHiddenOnlyIfIrisHasEveryDeclaredUniform() {
+        boolean noneWithoutVersion = BackportedUniforms.all().values().stream().allMatch(Objects::nonNull);
+
+        Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, "99.0.0"));
+        assertEquals(noneWithoutVersion, BackportedUniforms.allInIris());
+        Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, "0.0.1"));
+        assertEquals(BackportedUniforms.all().isEmpty(), BackportedUniforms.allInIris());
     }
 
     @Test

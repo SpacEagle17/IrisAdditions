@@ -18,6 +18,8 @@ class FeatureConstraintsTest {
     private static final Feature OWN = Features.GROUP.register("testOwn", "Only in this mod", false);
     private static final Feature BACKPORT = Features.GROUP.register("testBackport", "In newer Iris", false)
             .includedSince(Mods.IRIS, "1.12.1");
+    private static final Feature EVERY_IRIS = Features.GROUP.register("testEveryIris", "Decided elsewhere", false)
+            .includedWhen(() -> true);
     private static final Feature SHARED_SINCE = Features.GROUP.register("testSharedSince", "In newer Euphoria Patcher", true)
             .inEuphoriaPatcherSince("1.10.0");
     private static final Feature DEPENDENT = Features.GROUP.register("testDependent", "Needs another mod", false)
@@ -60,6 +62,16 @@ class FeatureConstraintsTest {
 
             assertTrue(BACKPORT.isEnabled(), version);
             assertTrue(FeatureGroups.allowsMixin("features.testBackport.SomeMixin"), version);
+        }
+    }
+
+    @Test
+    void skipsWhatItsCheckSaysIsIncluded() {
+        for (String version : List.of("1.7.6+mc1.20.1", "1.12.3+mc26.3", "unknown")) {
+            Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, version));
+
+            assertTrue(EVERY_IRIS.isAlreadyIncluded(), version);
+            assertFalse(EVERY_IRIS.isEnabled(), version);
         }
     }
 

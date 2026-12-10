@@ -14,7 +14,7 @@ final class SeaLevelUniform {
 
     // Older Minecraft versions do not tell the client the sea level, it always says 63 there
     static void register(UniformBackports<UniformHolder> backports) {
-        backports.add("seaLevel", "1.9.4", (uniforms, name) ->
+        backports.add("seaLevel", (uniforms, name) ->
                 uniforms.uniform1i(PER_FRAME, name, SeaLevelUniform::seaLevel));
     }
 

@@ -1,7 +1,6 @@
 package com.spaceagle17.irisadditions.core.uniform;
 
-import com.spaceagle17.irisadditions.core.Mods;
-import com.spaceagle17.irisadditions.core.Versions;
+import com.spaceagle17.irisadditions.core.feature.Feature;
 import com.spaceagle17.irisadditions.core.feature.Features;
 import com.spaceagle17.irisadditions.core.log.Log;
 
@@ -17,22 +16,33 @@ import java.util.function.BiConsumer;
 public final class UniformBackports<H> {
     private final Map<String, Backport<H>> byName = new LinkedHashMap<>();
     private final Set<String> logged = new HashSet<>();
+    private final Feature setting;
+    private final Map<String, String> declared;
+
+    public UniformBackports() {
+        this(Features.UNIFORM_BACKPORTS, BackportedUniforms.all());
+    }
+
+    // For tests, the real setting and list depend on the Minecraft version
+    UniformBackports(Feature setting, Map<String, String> declared) {
+        this.setting = setting;
+        this.declared = declared;
+    }
 
     private static void debugLog(String message) {
         Log.debug("[UniformBackports] " + message);
     }
 
-    // For uniforms which no Iris for this Minecraft version has
+    // The adder gets the name, so that it always matches the define
     public void add(String name, BiConsumer<H, String> adder) {
-        register(name, new Backport<>(null, adder));
+        if (!declared.containsKey(name)) {
+            throw new IllegalStateException("Uniform missing in BackportedUniforms: " + name);
+        }
+        register(name, new Backport<>(declared.get(name), adder));
     }
 
-    // The adder gets the name, so that it always matches the define
-    public void add(String name, String includedSinceIris, BiConsumer<H, String> adder) {
-        if (Versions.toNumber(includedSinceIris).isEmpty()) {
-            throw new IllegalArgumentException("Not a version for " + name + ": " + includedSinceIris);
-        }
-        register(name, new Backport<>(includedSinceIris, adder));
+    public Set<String> names() {
+        return byName.keySet();
     }
 
     private void register(String name, Backport<H> backport) {
@@ -53,7 +63,7 @@ public final class UniformBackports<H> {
     }
 
     private List<String> neededNames() {
-        if (!Features.UNIFORM_BACKPORTS.isEnabled()) return List.of();
+        if (!setting.isEnabled()) return List.of();
         return byName.keySet().stream().filter(name -> !byName.get(name).isInIris()).toList();
     }
 
@@ -63,7 +73,7 @@ public final class UniformBackports<H> {
 
     private record Backport<H>(String includedSinceIris, BiConsumer<H, String> adder) {
         boolean isInIris() {
-            return includedSinceIris != null && Mods.isModAtLeast(Mods.IRIS, includedSinceIris);
+            return BackportedUniforms.isInIris(includedSinceIris);
         }
     }
 }

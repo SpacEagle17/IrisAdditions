@@ -22,11 +22,9 @@ public final class TextureUniforms {
     }
 
     static void register(UniformBackports<DynamicUniformHolder> backports) {
-        String since = "1.10.7";
-
-        backports.add("textureReloadCount", since, (uniforms, name) ->
+        backports.add("textureReloadCount", (uniforms, name) ->
                 uniforms.uniform1i(name, () -> reloadCount, listener -> {}));
-        backports.add("gtextureId", since, (uniforms, name) ->
+        backports.add("gtextureId", (uniforms, name) ->
                 uniforms.uniform1i(name, TextureUniforms::boundTextureId, listener -> {}));
     }
 
