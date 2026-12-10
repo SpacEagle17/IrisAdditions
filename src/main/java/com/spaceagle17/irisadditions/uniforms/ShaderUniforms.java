@@ -1,12 +1,10 @@
 package com.spaceagle17.irisadditions.uniforms;
 
-import com.spaceagle17.irisadditions.core.uniform.BackportedUniforms;
 import com.spaceagle17.irisadditions.core.uniform.UniformBackports;
 import net.irisshaders.iris.gl.uniform.DynamicUniformHolder;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class ShaderUniforms {
@@ -37,9 +35,6 @@ public final class ShaderUniforms {
         /*ConstantMoodUniform.register(BACKPORTS);
         SelectedBlockUniforms.register(BACKPORTS);
         *///?}
-
-        BackportedUniforms.checkAllAdded(Stream.concat(BACKPORTS.names().stream(), DYNAMIC_BACKPORTS.names().stream())
-                .collect(Collectors.toSet()));
     }
 
     private ShaderUniforms() {}

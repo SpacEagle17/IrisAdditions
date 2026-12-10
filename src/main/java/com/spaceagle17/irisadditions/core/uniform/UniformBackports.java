@@ -41,10 +41,6 @@ public final class UniformBackports<H> {
         register(name, new Backport<>(declared.get(name), adder));
     }
 
-    public Set<String> names() {
-        return byName.keySet();
-    }
-
     private void register(String name, Backport<H> backport) {
         if (byName.putIfAbsent(name, backport) != null) {
             throw new IllegalStateException("Duplicate uniform: " + name);

@@ -6,7 +6,6 @@ import com.spaceagle17.irisadditions.core.Versions;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
 
 // Kept apart from the uniforms, which use Iris classes, so that the config can check them without Iris
 public final class BackportedUniforms {
@@ -70,11 +69,5 @@ public final class BackportedUniforms {
     // Also true if there are none on this Minecraft version
     public static boolean allInIris() {
         return SINCE.values().stream().allMatch(BackportedUniforms::isInIris);
-    }
-
-    public static void checkAllAdded(Set<String> added) {
-        if (!added.equals(SINCE.keySet())) {
-            throw new IllegalStateException("Uniforms added " + added + " do not match the declared " + SINCE.keySet());
-        }
     }
 }
