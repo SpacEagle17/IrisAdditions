@@ -2,9 +2,9 @@ package com.spaceagle17.irisadditions.mixin.features.blockTagSupport;
 
 //? if forge {
 /*import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.core.log.Log;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.shaderpack.materialmap.BlockEntry;
 import net.irisshaders.iris.shaderpack.materialmap.BlockMaterialMapping;
 import net.irisshaders.iris.shaderpack.materialmap.BlockRenderType;
@@ -60,7 +60,7 @@ public abstract class BlockMaterialMappingMixin {
         Map<NamespacedId, BlockRenderType> blocks = new HashMap<>(blockTypes);
         for (NamespacedId id : blockTypes.keySet()) {
             if (!irisAdditions$isTag(id)) continue;
-            Iris.logger.fatal("Cannot use a tag in the render type map: " + id.getNamespace() + ":" + id.getName());
+            Log.irisLogger.error("Cannot use a tag in the render type map: " + id.getNamespace() + ":" + id.getName());
             blocks.remove(id);
         }
         return blocks;
@@ -79,7 +79,7 @@ public abstract class BlockMaterialMappingMixin {
                 .findFirst();
 
         if (tag.isEmpty()) {
-            Iris.logger.warn("Failed to find the tag " + name);
+            Log.irisLogger.warn("Failed to find the tag " + name);
             return;
         }
 

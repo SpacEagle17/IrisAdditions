@@ -7,6 +7,7 @@ import com.spaceagle17.irisadditions.core.feature.FeatureGroup;
 import com.spaceagle17.irisadditions.core.feature.FeatureGroups;
 import com.spaceagle17.irisadditions.core.log.Log;
 import com.spaceagle17.irisadditions.core.platform.Platform;
+import org.apache.logging.log4j.LogManager;
 
 import java.nio.file.Path;
 
@@ -29,6 +30,7 @@ public final class IrisAdditions {
         initialized = true;
 
         Mods.setPlatform(platform);
+        if (platform.isModLoaded(Mods.OCULUS)) Log.irisLogger = LogManager.getLogger("Oculus");
         if (platform.isDedicatedServer()) {
             Log.warn("Server detected. Disabling client-only features.");
             return;

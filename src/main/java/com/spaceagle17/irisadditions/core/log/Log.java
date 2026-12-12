@@ -12,6 +12,8 @@ public final class Log {
     private static final int SPAM_PROTECTION_QUEUE_SIZE = 100;
     private static final LogMessageQueue RECENT = new LogMessageQueue(SPAM_PROTECTION_QUEUE_SIZE);
 
+    public static volatile Logger irisLogger = LogManager.getLogger("Iris");
+
     private static volatile boolean debugEnabled;
 
     private Log() {}

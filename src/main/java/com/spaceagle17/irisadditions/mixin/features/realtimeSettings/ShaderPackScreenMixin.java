@@ -104,6 +104,11 @@ public abstract class ShaderPackScreenMixin extends Screen implements RealtimeSc
     }
 
     @Override
+    public boolean irisAdditions$isDraggingRealtimeSlider() {
+        return irisAdditions$draggedButton != null;
+    }
+
+    @Override
     public void irisAdditions$runOnNextMouseRelease(Runnable action) {
         irisAdditions$mouseReleaseAction = action;
     }

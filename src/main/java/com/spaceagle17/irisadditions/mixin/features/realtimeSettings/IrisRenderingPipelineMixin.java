@@ -4,41 +4,31 @@ package com.spaceagle17.irisadditions.mixin.features.realtimeSettings;
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.spaceagle17.irisadditions.core.log.Log;
 import com.spaceagle17.irisadditions.realtime.RealtimePacks;
 import com.spaceagle17.irisadditions.realtime.RealtimeSettings;
-import net.irisshaders.iris.gl.program.ComputeProgram;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.irisshaders.iris.pipeline.IrisRenderingPipeline;
 import net.irisshaders.iris.shaderpack.ShaderPack;
+import net.irisshaders.iris.shaderpack.programs.ComputeSource;
 import net.irisshaders.iris.shaderpack.programs.ProgramSet;
 import net.irisshaders.iris.uniforms.custom.CustomUniforms;
-import net.irisshaders.iris.uniforms.custom.cached.CachedUniform;
 import org.apache.commons.lang3.ArrayUtils;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.Slice;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.function.Consumer;
 
-// https://github.com/IrisShaders/Iris/pull/3536
 @SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisRenderingPipeline.class, remap = false)
 public abstract class IrisRenderingPipelineMixin {
     @Shadow
     @Final
     private ShaderPack pack;
-
-    @Shadow
-    @Final
-    private CustomUniforms customUniforms;
-
-    @Unique
-    private int irisAdditions$setupChangeCount;
 
     @WrapOperation(
             method = "<init>",
@@ -56,53 +46,18 @@ public abstract class IrisRenderingPipelineMixin {
         return original.call(builder, ArrayUtils.add(uniforms, settings::registerUniforms));
     }
 
-    @WrapOperation(
-            method = "<init>",
-            at = @At(value = "INVOKE", target = "Lnet/irisshaders/iris/uniforms/custom/CustomUniforms;optimise()V")
-    )
-    private void irisAdditions$updateRealtimeForSetup(CustomUniforms uniforms, Operation<Void> original) {
-        original.call(uniforms);
+    // https://github.com/IrisShaders/Iris/pull/3536
+    @Inject(method = "createSetupComputes", at = @At("HEAD"))
+    private void irisAdditions$logRealtimeInSetup(CallbackInfoReturnable<?> cir, @Local(argsOnly = true) ComputeSource[] compute) {
+        for (ComputeSource source : compute) {
+            if (source == null || source.getSource().isEmpty()) continue;
 
-        RealtimeSettings realtime = RealtimePacks.of(pack.getShaderPackOptions());
-        for (String name : realtime.uniformNames()) {
-            CachedUniform uniform = ((CustomUniformsAccessor) customUniforms).irisAdditions$getInputHolder().getUniform(name);
+            String realtime = RealtimePacks.of(pack.getShaderPackOptions()).declarationsFor(source.getSource().get());
 
-            if (uniform != null) {
-                uniform.update();
+            if (!realtime.isEmpty()) {
+                Log.irisLogger.error(source.getName() + ".csh can not use realtime settings, remove these from it or from realtime.properties:");
+                realtime.lines().forEach(line -> Log.irisLogger.error("Setting: " + line.split("settingsUniform_")[1].replace(";", "")));
             }
-        }
-        irisAdditions$setupChangeCount = realtime.changeCount();
-    }
-
-    @ModifyVariable(
-            method = "beginLevelRendering",
-            at = @At("LOAD"),
-            ordinal = 0,
-            slice = @Slice(
-                    from = @At(value = "FIELD", target = "Lnet/irisshaders/iris/pipeline/IrisRenderingPipeline;isMainBound:Z", opcode = Opcodes.PUTFIELD)
-            )
-    )
-    private boolean irisAdditions$rerunSetup(boolean changed) {
-        int changeCount = RealtimePacks.of(pack.getShaderPackOptions()).changeCount();
-
-        if (changed || changeCount != irisAdditions$setupChangeCount) {
-            irisAdditions$setupChangeCount = changeCount;
-            return true;
-        }
-
-        return false;
-    }
-
-    // Iris before 26.3 does not push custom uniforms to setup programs
-    @WrapOperation(
-            method = {"<init>", "beginLevelRendering"},
-            at = @At(value = "INVOKE", target = "Lnet/irisshaders/iris/gl/program/ComputeProgram;use()V")
-    )
-    private void irisAdditions$pushRealtimeToSetup(ComputeProgram program, Operation<Void> original) {
-        original.call(program);
-
-        if (!RealtimePacks.of(pack.getShaderPackOptions()).isEmpty()) {
-            customUniforms.push(program);
         }
     }
 }

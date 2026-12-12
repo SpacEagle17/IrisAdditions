@@ -59,7 +59,6 @@ public final class VersionedMixins {
         mixins.add("features.distantHorizonsTexturesSupport.DHGenericTransformerMixin");
         mixins.add("features.distantHorizonsTexturesSupport.DHTerrainTransformerMixin");
         mixins.add("features.distantHorizonsTexturesSupport.IrisLodRenderProgramMixin");
-        mixins.add("features.realtimeSettings.CustomUniformsAccessor");
         mixins.add("features.realtimeSettings.IrisAccessor");
         mixins.add("features.realtimeSettings.IrisRenderingPipelineMixin");
         mixins.add("features.realtimeSettings.JcppProcessorMixin");
@@ -113,6 +112,8 @@ public final class VersionedMixins {
 
         //? if >=26.3 {
         mixins.add("features.entityIdBackports.SubmitNodeCollectionMixin");
+        mixins.add("uniforms.RealtimeSettingsMixin");
+        mixins.add("uniforms.ShaderPackScreenAccessor");
         //?}
 
         //? if forge {

@@ -2,6 +2,7 @@ package com.spaceagle17.irisadditions.realtime;
 
 //? if <=26.2 {
 /*import com.spaceagle17.irisadditions.core.log.Log;
+import com.spaceagle17.irisadditions.uniforms.AdjustingRealtimeSettingUniform;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;
 import net.irisshaders.iris.Iris;
@@ -56,7 +57,6 @@ public class RealtimeSettings {
     private final Object2DoubleMap<String> values = new Object2DoubleOpenHashMap<>();
     private final MutableOptionValues optionValues;
     private final Map<String, Compared> compared = new HashMap<>();
-    private int changeCount;
 
     private RealtimeSettings(Map<String, Type> types, Map<String, String> macros, MutableOptionValues optionValues) {
         this.types = types;
@@ -118,6 +118,7 @@ public class RealtimeSettings {
             }
         }
 
+        AdjustingRealtimeSettingUniform.setChanged(false);
         settings.logOptions();
         return settings;
     }
@@ -172,14 +173,6 @@ public class RealtimeSettings {
         return types.isEmpty();
     }
 
-    public int changeCount() {
-        return changeCount;
-    }
-
-    public List<String> uniformNames() {
-        return types.keySet().stream().map(RealtimeSettings::uniformName).toList();
-    }
-
     public boolean isRealtime(String name) {
         return types.containsKey(name);
     }
@@ -204,10 +197,8 @@ public class RealtimeSettings {
             return false;
         }
 
-        if (values.put(name, parsed) != parsed) {
-            changeCount++;
-        }
-
+        values.put(name, parsed);
+        AdjustingRealtimeSettingUniform.setChanged(true);
         optionValues.addAll(Map.of(name, value));
 
         return true;

@@ -6,6 +6,8 @@ package com.spaceagle17.irisadditions.realtime;
 public interface RealtimeScreen {
     void irisAdditions$setDraggedButton(AbstractElementWidget<?> widget);
 
+    boolean irisAdditions$isDraggingRealtimeSlider();
+
     // The iris buttons only hear about mouse stuff directly above them, this tells them about any release
     void irisAdditions$runOnNextMouseRelease(Runnable action);
 }
