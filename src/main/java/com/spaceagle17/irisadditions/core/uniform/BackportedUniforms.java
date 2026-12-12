@@ -72,4 +72,12 @@ public final class BackportedUniforms {
     public static boolean allInIris() {
         return SINCE.values().stream().allMatch(BackportedUniforms::isInIris);
     }
+
+    // mixin.uniforms.<name> only feeds that uniform. The ones directly in mixin.uniforms are shared, also with fixes
+    public static boolean allowsMixin(String mixinName) {
+        if (mixinName.equals("uniforms.CommonUniformsMixin")) return !allInIris();
+
+        String[] parts = mixinName.split("\\.");
+        return parts.length < 3 || !parts[0].equals("uniforms") || !isInIris(SINCE.get(parts[1]));
+    }
 }

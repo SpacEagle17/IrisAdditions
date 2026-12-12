@@ -2,7 +2,7 @@ package com.spaceagle17.irisadditions.uniforms;
 
 //? if forge {
 /*import com.spaceagle17.irisadditions.core.uniform.UniformBackports;
-import com.spaceagle17.irisadditions.mixin.uniforms.LocalPlayerAccessor;
+import com.spaceagle17.irisadditions.mixin.uniforms.constantMood.LocalPlayerAccessor;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;

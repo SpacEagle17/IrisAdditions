@@ -1,5 +1,8 @@
 package com.spaceagle17.irisadditions.core.uniform;
 
+import com.spaceagle17.irisadditions.core.FakePlatform;
+import com.spaceagle17.irisadditions.core.Mods;
+import com.spaceagle17.irisadditions.mixin.VersionedMixins;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Type;
@@ -18,6 +21,7 @@ import java.util.TreeSet;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 // Reads the compiled uniforms instead of loading them, as that needs the game classes
@@ -43,6 +47,25 @@ class BackportedUniformsTest {
             }
         }
         assertEquals(new TreeSet<>(BackportedUniforms.all().keySet()), added);
+    }
+
+    // A typo in the folder name would silently keep the mixin
+    @Test
+    void uniformMixinFoldersAreDeclaredUniforms() {
+        for (String mixin : VersionedMixins.list()) {
+            String[] parts = mixin.split("\\.");
+            if (!parts[0].equals("uniforms") || parts.length < 3) continue;
+            assertTrue(BackportedUniforms.all().containsKey(parts[1]), mixin);
+        }
+    }
+
+    @Test
+    void uniformMixinsAreSkippedOnceIrisHasTheUniform() {
+        Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, "99.0.0"));
+
+        BackportedUniforms.all().forEach((name, since) ->
+                assertEquals(since == null, BackportedUniforms.allowsMixin("uniforms." + name + ".SomeMixin"), name));
+        assertTrue(BackportedUniforms.allowsMixin("uniforms.SharedMixin"));
     }
 
     // The name is the last string constant before the call, the adder lambda has none

@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.uniforms;
+package com.spaceagle17.irisadditions.mixin.uniforms.textureReloadCount;
 
 //? if <=1.21.11 {
 /*import com.spaceagle17.irisadditions.uniforms.TextureUniforms;

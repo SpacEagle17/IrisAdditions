@@ -3,6 +3,7 @@ package com.spaceagle17.irisadditions.mixin;
 import com.spaceagle17.irisadditions.core.Mods;
 import com.spaceagle17.irisadditions.core.feature.FeatureGroups;
 import com.spaceagle17.irisadditions.core.log.Log;
+import com.spaceagle17.irisadditions.core.uniform.BackportedUniforms;
 import com.spaceagle17.irisadditions.loader.LoaderPlatforms;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -39,7 +40,7 @@ public final class IrisAdditionsMixinPlugin implements IMixinConfigPlugin {
     }
 
     private boolean isAllowed(String mixinName) {
-        return irisPresent && FeatureGroups.allowsMixin(mixinName);
+        return irisPresent && FeatureGroups.allowsMixin(mixinName) && BackportedUniforms.allowsMixin(mixinName);
     }
 
     @Override

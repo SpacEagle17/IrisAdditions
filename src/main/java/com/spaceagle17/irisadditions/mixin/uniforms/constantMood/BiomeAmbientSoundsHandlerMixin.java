@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.uniforms;
+package com.spaceagle17.irisadditions.mixin.uniforms.constantMood;
 
 //? if forge {
 /*import com.llamalad7.mixinextras.sugar.Local;

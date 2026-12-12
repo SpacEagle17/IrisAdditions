@@ -43,8 +43,8 @@ public final class VersionedMixins {
         mixins.add("features.moreStorageBuffers.ShaderPropertiesMixin");
         mixins.add("features.shorterHoverTime.ShaderPackScreenMixin");
         mixins.add("fixes.heldLightLevelFix.BlockItemMixin");
-        mixins.add("uniforms.IrisMixin");
-        mixins.add("uniforms.PBRTextureManagerMixin");
+        mixins.add("uniforms.textureReloadCount.IrisMixin");
+        mixins.add("uniforms.textureReloadCount.PBRTextureManagerMixin");
         mixins.add("uniforms.TextureStateAccessor");
         *///?}
 
@@ -112,8 +112,8 @@ public final class VersionedMixins {
 
         //? if >=26.3 {
         mixins.add("features.entityIdBackports.SubmitNodeCollectionMixin");
-        mixins.add("uniforms.RealtimeSettingsMixin");
-        mixins.add("uniforms.ShaderPackScreenAccessor");
+        mixins.add("uniforms.isAdjustingRealtimeSetting.RealtimeSettingsMixin");
+        mixins.add("uniforms.isAdjustingRealtimeSetting.ShaderPackScreenAccessor");
         //?}
 
         //? if forge {
@@ -121,9 +121,9 @@ public final class VersionedMixins {
         mixins.add("features.blockTagSupport.IdMapMixin");
         mixins.add("features.blockTagSupport.IrisRenderingPipelineMixin");
         mixins.add("features.programBackports.ProgramSetMixin");
-        mixins.add("uniforms.BiomeAmbientSoundsHandlerMixin");
-        mixins.add("uniforms.GameRendererInvoker");
-        mixins.add("uniforms.LocalPlayerAccessor");
+        mixins.add("uniforms.constantMood.BiomeAmbientSoundsHandlerMixin");
+        mixins.add("uniforms.currentSelectedBlockId.GameRendererInvoker");
+        mixins.add("uniforms.constantMood.LocalPlayerAccessor");
         *///?}
 
         return mixins;

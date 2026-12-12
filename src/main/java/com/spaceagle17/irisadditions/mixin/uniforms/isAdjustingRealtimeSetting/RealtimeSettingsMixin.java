@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.uniforms;
+package com.spaceagle17.irisadditions.mixin.uniforms.isAdjustingRealtimeSetting;
 
 //? if >=26.3 {
 import com.spaceagle17.irisadditions.uniforms.AdjustingRealtimeSettingUniform;

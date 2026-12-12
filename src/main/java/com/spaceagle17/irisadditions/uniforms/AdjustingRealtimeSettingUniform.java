@@ -5,7 +5,7 @@ import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.minecraft.client.Minecraft;
 
 //? if >=26.3 {
-import com.spaceagle17.irisadditions.mixin.uniforms.ShaderPackScreenAccessor;
+import com.spaceagle17.irisadditions.mixin.uniforms.isAdjustingRealtimeSetting.ShaderPackScreenAccessor;
 import net.irisshaders.iris.gui.screen.ShaderPackScreen;
 //?} else {
 /*import com.spaceagle17.irisadditions.realtime.RealtimeScreen;

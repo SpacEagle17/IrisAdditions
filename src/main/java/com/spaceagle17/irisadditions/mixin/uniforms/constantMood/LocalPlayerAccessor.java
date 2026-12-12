@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.uniforms;
+package com.spaceagle17.irisadditions.mixin.uniforms.constantMood;
 
 //? if forge {
 /*import net.minecraft.client.player.LocalPlayer;
