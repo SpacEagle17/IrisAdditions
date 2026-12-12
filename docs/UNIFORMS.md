@@ -18,8 +18,8 @@ Uniforms of newer Iris versions which IrisAdditions adds to older ones.
 | `int currentSelectedBlockId` \| **[Iris Docs](https://shaders.properties/current/reference/uniforms/id/#currentselectedblockid-)**        | `IRIS_ADDITIONS_UNIFORM_CURRENT_SELECTED_BLOCK_ID`     | [Iris commit bc4b8c4](https://github.com/IrisShaders/Iris/commit/bc4b8c4634f2aed4e08fce87cae16ab772257938) by IMS |
 | `vec3 currentSelectedBlockPos` \| **[Iris Docs](https://shaders.properties/current/reference/uniforms/id/#currentselectedblockpos-)**     | `IRIS_ADDITIONS_UNIFORM_CURRENT_SELECTED_BLOCK_POS`    | [Iris commit bc4b8c4](https://github.com/IrisShaders/Iris/commit/bc4b8c4634f2aed4e08fce87cae16ab772257938) by IMS |
 | `float constantMood` \| **[Iris Docs](https://shaders.properties/current/reference/uniforms/status/#constantmood-)**                      | `IRIS_ADDITIONS_UNIFORM_CONSTANT_MOOD`                 | [Iris commit e9c0031](https://github.com/IrisShaders/Iris/commit/e9c00310ab644cfc88928502807cbb77632140b3) by IMS |
-| `bool isAdjustingRealtimeSetting`                                                                                                         | `IRIS_ADDITIONS_UNIFORM_IS_ADJUSTING_REALTIME_SETTING` | [Iris PR #3536](https://github.com/IrisShaders/Iris/pull/3536) by SpacEagle17                                     |
+| `bool isChangingRealtimeSetting`                                                                                                          | `IRIS_ADDITIONS_UNIFORM_IS_CHANGING_REALTIME_SETTING`  | [Iris PR #3536](https://github.com/IrisShaders/Iris/pull/3536) by SpacEagle17                                     |
 
-With IrisAdditions all of these work on every supported version, except `seaLevel`, which needs 1.21.2 or newer. `isAdjustingRealtimeSetting` is true while a realtime setting is being changed.
+With IrisAdditions all of these work on every supported version, except `seaLevel`, which needs 1.21.2 or newer. `isChangingRealtimeSetting` is true while a realtime setting is being changed.
 
 The defines are only auto added where iris itself does not add the uniform

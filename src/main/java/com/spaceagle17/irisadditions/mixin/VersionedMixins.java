@@ -112,8 +112,8 @@ public final class VersionedMixins {
 
         //? if >=26.3 {
         mixins.add("features.entityIdBackports.SubmitNodeCollectionMixin");
-        mixins.add("uniforms.isAdjustingRealtimeSetting.RealtimeSettingsMixin");
-        mixins.add("uniforms.isAdjustingRealtimeSetting.ShaderPackScreenAccessor");
+        mixins.add("uniforms.isChangingRealtimeSetting.RealtimeSettingsMixin");
+        mixins.add("uniforms.isChangingRealtimeSetting.ShaderPackScreenAccessor");
         //?}
 
         //? if forge {

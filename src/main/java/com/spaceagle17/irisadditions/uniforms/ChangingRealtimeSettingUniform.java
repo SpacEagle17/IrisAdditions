@@ -5,7 +5,7 @@ import net.irisshaders.iris.gl.uniform.UniformHolder;
 import net.minecraft.client.Minecraft;
 
 //? if >=26.3 {
-import com.spaceagle17.irisadditions.mixin.uniforms.isAdjustingRealtimeSetting.ShaderPackScreenAccessor;
+import com.spaceagle17.irisadditions.mixin.uniforms.isChangingRealtimeSetting.ShaderPackScreenAccessor;
 import net.irisshaders.iris.gui.screen.ShaderPackScreen;
 //?} else {
 /*import com.spaceagle17.irisadditions.realtime.RealtimeScreen;
@@ -14,25 +14,25 @@ import net.irisshaders.iris.gui.screen.ShaderPackScreen;
 import static net.irisshaders.iris.gl.uniform.UniformUpdateFrequency.CUSTOM;
 
 // https://github.com/IrisShaders/Iris/pull/3536
-public final class AdjustingRealtimeSettingUniform {
+public final class ChangingRealtimeSettingUniform {
     private static boolean changed;
 
-    private AdjustingRealtimeSettingUniform() {}
+    private ChangingRealtimeSettingUniform() {}
 
     public static void setChanged(boolean value) {
         changed = value;
     }
 
     static void register(UniformBackports<UniformHolder> backports) {
-        backports.add("isAdjustingRealtimeSetting", (uniforms, name) ->
-                uniforms.uniform1b(CUSTOM, name, AdjustingRealtimeSettingUniform::isAdjusting));
+        backports.add("isChangingRealtimeSetting", (uniforms, name) ->
+                uniforms.uniform1b(CUSTOM, name, ChangingRealtimeSettingUniform::isChanging));
     }
 
-    private static boolean isAdjusting() {
-        boolean adjusting = changed || isDraggingRealtimeSlider();
+    private static boolean isChanging() {
+        boolean changing = changed || isDraggingRealtimeSlider();
         changed = false;
 
-        return adjusting;
+        return changing;
     }
 
     private static boolean isDraggingRealtimeSlider() {

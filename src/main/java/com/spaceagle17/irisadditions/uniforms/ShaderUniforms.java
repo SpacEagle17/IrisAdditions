@@ -14,7 +14,7 @@ public final class ShaderUniforms {
     static {
         // Use the same condition as on the class, and declare each uniform in BackportedUniforms
 
-        AdjustingRealtimeSettingUniform.register(BACKPORTS);
+        ChangingRealtimeSettingUniform.register(BACKPORTS);
 
         //? if <1.21.6 {
         /*HeavyFogUniform.register(BACKPORTS);

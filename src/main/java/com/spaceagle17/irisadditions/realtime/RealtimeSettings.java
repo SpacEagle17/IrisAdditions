@@ -2,7 +2,7 @@ package com.spaceagle17.irisadditions.realtime;
 
 //? if <=26.2 {
 /*import com.spaceagle17.irisadditions.core.log.Log;
-import com.spaceagle17.irisadditions.uniforms.AdjustingRealtimeSettingUniform;
+import com.spaceagle17.irisadditions.uniforms.ChangingRealtimeSettingUniform;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;
 import net.irisshaders.iris.Iris;
@@ -118,7 +118,7 @@ public class RealtimeSettings {
             }
         }
 
-        AdjustingRealtimeSettingUniform.setChanged(false);
+        ChangingRealtimeSettingUniform.setChanged(false);
         settings.logOptions();
         return settings;
     }
@@ -198,7 +198,7 @@ public class RealtimeSettings {
         }
 
         values.put(name, parsed);
-        AdjustingRealtimeSettingUniform.setChanged(true);
+        ChangingRealtimeSettingUniform.setChanged(true);
         optionValues.addAll(Map.of(name, value));
 
         return true;

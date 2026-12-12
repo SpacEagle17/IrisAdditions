@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.uniforms.isAdjustingRealtimeSetting;
+package com.spaceagle17.irisadditions.mixin.uniforms.isChangingRealtimeSetting;
 
 //? if >=26.3 {
 import net.irisshaders.iris.gui.element.widget.AbstractElementWidget;
