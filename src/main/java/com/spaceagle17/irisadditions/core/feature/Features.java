@@ -141,5 +141,14 @@ public final class Features {
             .shaderDefine("IRIS_ADDITIONS_PROGRAM_BACKPORTS");
     *///?}
 
+    // Iris has this itself from Minecraft 1.21.2 on
+    //? if <1.21.2 {
+    /*public static final Feature PARALLEL_SHADER_COMPILE = GROUP.register("parallelShaderCompile",
+            "Much faster first load on AMD, and faster reloads on 1.20.1. Reload shaders to apply.",
+            false)
+            // Emberlens does this itself
+            .includedWhen(() -> Features.class.getClassLoader().getResource("net/irisshaders/iris/pipeline/PipelineWarmer.class") != null);
+    *///?}
+
     private Features() {}
 }

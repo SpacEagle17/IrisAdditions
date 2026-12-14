@@ -28,10 +28,17 @@ public final class VersionedMixins {
         mixins.add("features.skyAndWeatherProperties.LevelRendererMixin");
         mixins.add("features.skyAndWeatherProperties.ShaderPackAccessor");
         mixins.add("fixes.blockAtlasMipmapsFix.CustomTextureManagerMixin");
+        mixins.add("features.parallelShaderCompile.ParametersMixin");
+        mixins.add("features.parallelShaderCompile.TriMixin");
         *///?}
 
         //? if >=1.21 <1.21.2 {
         /*mixins.add("fixes.shadowBlockEntitiesFix.ShadowRendererMixin");
+        *///?}
+
+        //? if <1.21.2 {
+        /*mixins.add("features.parallelShaderCompile.IrisRenderingPipelineMixin");
+        mixins.add("features.parallelShaderCompile.ShaderCreatorMixin");
         *///?}
 
         //? if <=1.21.10 {
