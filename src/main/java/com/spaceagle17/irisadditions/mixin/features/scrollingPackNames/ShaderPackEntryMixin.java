@@ -20,7 +20,10 @@ import org.spongepowered.asm.mixin.injection.At;
 // Iris checks the width of the name in bold but cuts it by its plain width, which can add "..." to a complete name
 @Mixin(value = ShaderPackSelectionList.ShaderPackEntry.class, remap = false)
 public abstract class ShaderPackEntryMixin {
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*private static final String RENDER = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V";
+    private static final String DRAW_NAME = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;centeredText(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)V";
+    *///?} else if >=26.1 {
     private static final String RENDER = "extractContent(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZF)V";
     private static final String DRAW_NAME = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;centeredText(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)V";
     //?} else if >=1.21.9 {
