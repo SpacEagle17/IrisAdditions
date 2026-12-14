@@ -38,7 +38,14 @@ public final class VersionedMixins {
 
         //? if <1.21.2 {
         /*mixins.add("features.parallelShaderCompile.IrisRenderingPipelineMixin");
-        mixins.add("features.parallelShaderCompile.ShaderCreatorMixin");
+        *///?}
+
+        //? if <26.3 {
+        /*mixins.add("features.parallelShaderCompile.ShaderCreatorMixin");
+        *///?}
+
+        //? if >=1.21.2 <26.3 {
+        /*mixins.add("features.parallelShaderCompile.ShaderLoadingMapMixin");
         *///?}
 
         //? if <=1.21.10 {

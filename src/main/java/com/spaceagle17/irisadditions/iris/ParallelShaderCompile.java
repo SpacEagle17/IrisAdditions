@@ -1,9 +1,9 @@
 package com.spaceagle17.irisadditions.iris;
 
 //? if <1.21.2 {
-/*import com.mojang.blaze3d.platform.GlUtil;
-import com.mojang.blaze3d.vertex.VertexFormat;
+/*import com.mojang.blaze3d.vertex.VertexFormat;
 import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.gpu.GpuVendor;
 import net.irisshaders.iris.pipeline.programs.ShaderKey;
 import net.irisshaders.iris.pipeline.transform.PatchShaderType;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -13,15 +13,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+*///?}
 
-// Gives every program to the driver before Iris builds them one by one, so it compiles them side by side and Iris then gets them from its cache
-// Adapted from the PipelineWarmer of Emberlens by shuttheirprayer (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt, https://github.com/shuttheirprayer/Emberlens
-public final class ParallelShaderCompile {
+//? if <26.3 {
+/*public final class ParallelShaderCompile {
+    //? if <1.21.2 {
+    /^// Gives every program to the driver before Iris builds them one by one, so it compiles them side by side and Iris then gets them from its cache
+    // Adapted from the PipelineWarmer of Emberlens by shuttheirprayer (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt, https://github.com/shuttheirprayer/Emberlens
+
     // Iris binds these with a prefix, and the driver only finds a program again if it is linked the same way
     private static final Set<String> IRIS_ATTRIBUTES = Set.of("Position", "Color", "Normal", "UV0", "UV1", "UV2");
     private static boolean warming;
-
-    private ParallelShaderCompile() {}
 
     public static boolean isWarming() {
         return warming;
@@ -30,8 +32,7 @@ public final class ParallelShaderCompile {
     // Runs the shader factory of the pipeline once, in which the shaders are only submitted and not created
     public static void warm(Function<ShaderKey, ShaderInstance> factory, Set<ShaderInstance> loadedShaders) {
         // Only works on AMD, on Nvidia it actually slows down compilation smh
-        String vendor = GlUtil.getVendor();
-        if (!Features.PARALLEL_SHADER_COMPILE.isEnabled() || !(vendor.contains("AMD") || vendor.contains("ATI"))) return;
+        if (!Features.PARALLEL_SHADER_COMPILE.isEnabled() || GpuVendor.current() != GpuVendor.AMD) return;
 
         warming = true;
         try {
@@ -63,5 +64,11 @@ public final class ParallelShaderCompile {
         GL20C.glLinkProgram(program);
         GL20C.glDeleteProgram(program);
     }
+    ^///?} else {
+    // True while Iris builds its shaders and their compile checks and links are put off, only set on the render thread
+    public static boolean deferring;
+    //?}
+
+    private ParallelShaderCompile() {}
 }
 *///?}

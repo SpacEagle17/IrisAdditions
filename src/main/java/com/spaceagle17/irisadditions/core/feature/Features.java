@@ -141,11 +141,15 @@ public final class Features {
             .shaderDefine("IRIS_ADDITIONS_PROGRAM_BACKPORTS");
     *///?}
 
-    // Iris has this itself from Minecraft 1.21.2 on
-    //? if <1.21.2 {
+    // From 26.3 on Iris compiles another way
+    //? if <26.3 {
     /*public static final Feature PARALLEL_SHADER_COMPILE = GROUP.register("parallelShaderCompile",
             "Much faster first load on AMD, and faster reloads on 1.20.1. Reload shaders to apply.",
             false)
+            //? if >=1.21.5 <1.21.6 {
+            /^// Iris 1.8.9 and 1.8.10 still link right after compiling, delaying that there breaks every pack
+            .requiresMod(Mods.IRIS, "1.8.11")
+            ^///?}
             // Emberlens does this itself
             .includedWhen(() -> Features.class.getClassLoader().getResource("net/irisshaders/iris/pipeline/PipelineWarmer.class") != null);
     *///?}

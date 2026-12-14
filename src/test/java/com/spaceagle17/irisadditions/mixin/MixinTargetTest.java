@@ -186,10 +186,10 @@ class MixinTargetTest {
         if (matching(target, selector).isEmpty()) problems.add(where + "method " + selector + " is not in " + target.name);
     }
 
-    // A target may leave out the descriptor
+    // A target may leave out the descriptor, or the owner
     private static boolean calls(MethodInsnNode call, String invoked) {
         String member = "L" + call.owner + ";" + call.name;
-        return invoked.equals(member) || invoked.equals(member + call.desc);
+        return invoked.equals(member) || invoked.equals(member + call.desc) || invoked.equals(call.name + call.desc);
     }
 
     // An @At(INVOKE) target must be called in the method, or the injector silently does nothing
