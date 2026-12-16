@@ -150,5 +150,13 @@ public final class Fixes {
             false);
     *///?}
 
+    // https://github.com/IrisShaders/Iris/issues/3236
+    //? if >=1.21 <1.21.2 {
+    /*public static final Feature VANILLA_CLOUDS = GROUP.register("vanillaCloudsFix",
+            "Fixes vanilla clouds not showing with shaders.",
+            false)
+            .requiresMod(Mods.IRIS, "1.8.14");
+    *///?}
+
     private Fixes() {}
 }

@@ -34,6 +34,7 @@ public final class VersionedMixins {
 
         //? if >=1.21 <1.21.2 {
         /*mixins.add("fixes.shadowBlockEntitiesFix.ShadowRendererMixin");
+        mixins.add("fixes.vanillaCloudsFix.CloudRendererMixin");
         *///?}
 
         //? if <1.21.2 {
