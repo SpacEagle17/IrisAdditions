@@ -45,16 +45,23 @@ import java.util.function.Function;
         }
     }
 
+    // Same order as ShaderInstance.attachToProgram and ExtendedShader.attachExtraShaders, Mesa includes the attach order in its program cache key
+    private static final PatchShaderType[] ATTACH_ORDER = {
+        PatchShaderType.FRAGMENT, PatchShaderType.VERTEX, PatchShaderType.GEOMETRY,
+        PatchShaderType.TESS_CONTROL, PatchShaderType.TESS_EVAL
+    };
+
     public static void submit(Map<PatchShaderType, String> sources, VertexFormat format) {
         int program = GL20C.glCreateProgram();
-        sources.forEach((type, source) -> {
-            if (source == null) return;
+        for (PatchShaderType type : ATTACH_ORDER) {
+            String source = sources.get(type);
+            if (source == null) continue;
             int shader = GL20C.glCreateShader(type.glShaderType.id);
             GL20C.glShaderSource(shader, source);
             GL20C.glCompileShader(shader);
             GL20C.glAttachShader(program, shader);
             GL20C.glDeleteShader(shader);
-        });
+        }
 
         List<String> attributes = format.getElementAttributeNames();
         for (int i = 0; i < attributes.size(); i++) {
