@@ -29,8 +29,8 @@ public final class Fixes {
             "Fixes blocks drawn outside of chunks, such as ones from mods, having a light level of 1 in at_midBlock.w. Changing this needs the game to be restarted.",
             false)
             //? if >=26.1 {
-            /^.includedSince(Mods.IRIS, "1.11.4")
-            ^///?}
+            .includedSince(Mods.IRIS, "1.11.4")
+            //?}
             .needsRestart();
     *///?}
 
@@ -58,8 +58,10 @@ public final class Fixes {
     *///?}
 
     //? if >=1.21.6 {
+    // https://github.com/IrisShaders/Iris/pull/3535
     public static final Feature HIDE_GUI_BACKGROUND = GROUP.register("hideGUIBackgroundFix",
-            "Removes the dark background which stays when hiding the GUI in the shader settings screen.", false);
+            "Removes the dark background which stays when hiding the GUI in the shader settings screen.", false)
+            .includedSince(Mods.IRIS, "1.12.5");
     //?}
 
     // https://github.com/IrisShaders/Iris/commit/c00471baff637f81e3eb0f5f028da19ab2cc3ef3

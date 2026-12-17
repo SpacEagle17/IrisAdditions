@@ -1,5 +1,6 @@
 mod.mc_compat = "~26.4"
+mod.mc_releases = ["26.4", "26.4.1"]
 mod.loader_min = "0.19.0"
-deps.iris = "ZPKMScvh"      # 1.12.4
+deps.iris = "nBF8yX1c"      # 1.12.5
 deps.sodium = "Q5eO2uNw"    # 0.9.4
 deps.glsl_transformer = "3.0.0-pre3"

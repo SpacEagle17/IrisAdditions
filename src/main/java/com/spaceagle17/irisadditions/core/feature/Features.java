@@ -42,8 +42,10 @@ public final class Features {
             true)
             .inEuphoriaPatcherSince("1.10.0");
 
+    // https://github.com/IrisShaders/Iris/pull/3525
     public static final Feature SCROLLING_PACK_NAMES = GROUP.register("scrollingPackNames",
-            "Scrolls shaderpack names which are too long for the list, instead of cutting them off.", false);
+            "Scrolls shaderpack names which are too long for the list, instead of cutting them off.", false)
+            .includedSince(Mods.IRIS, "1.12.5");
 
     // Iris has this itself since Minecraft 1.20.5 and never backported it
     //? if <1.20.5 {

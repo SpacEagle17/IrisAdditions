@@ -1,0 +1,6 @@
+mod.mc_compat = "[26.4.1,26.5)"
+mod.mc_releases = ["26.4.1"]
+deps.neoforge = "26.4.1.0-beta"
+deps.iris = "dTgx1HLS"      # 1.12.5
+deps.sodium = "dlZOrj9H"    # 0.9.4
+deps.glsl_transformer = "3.0.0-pre3"

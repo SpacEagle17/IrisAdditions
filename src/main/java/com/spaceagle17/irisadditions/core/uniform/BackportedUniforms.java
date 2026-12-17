@@ -14,7 +14,7 @@ public final class BackportedUniforms {
     static {
         // Use the same condition as in ShaderUniforms
 
-        add("isChangingRealtimeSetting");
+        add("isChangingRealtimeSetting", "1.12.5");
 
         //? if <1.21.6 {
         /*add("heavyFog");

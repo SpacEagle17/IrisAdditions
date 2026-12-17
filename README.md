@@ -103,7 +103,7 @@ newCall();
 /*oldCall();
 *///?}
 ```
-`src/` is committed as `26.3-fabric`, so run `Reset active project` before committing. Or just install the IntelliJ Stonecutter plugin lol, makes it much simpler
+`src/` is committed as `26.4.1-fabric`, so run `Reset active project` before committing. Or just install the IntelliJ Stonecutter plugin lol, makes it much simpler
 
 ### Adding a feature or fix
 1. Declare it in `Features.java` or `Fixes.java`, the existing entries show the options

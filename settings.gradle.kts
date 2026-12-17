@@ -31,10 +31,10 @@ stonecutter {
         minecraft("26.1.2", "fabric", "neoforge")
         minecraft("26.2", "fabric", "neoforge")
         minecraft("26.3", "fabric", "neoforge")
-        minecraft("26.4", "fabric")
+        minecraft("26.4.1", "fabric", "neoforge")
 
         // Run "Reset active project" before committing
-        vcsVersion = "26.3-fabric"
+        vcsVersion = "26.4.1-fabric"
     }
 }
 

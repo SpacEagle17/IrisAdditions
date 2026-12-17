@@ -2,9 +2,14 @@ package com.spaceagle17.irisadditions.mixin;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.spaceagle17.irisadditions.core.FakePlatform;
+import com.spaceagle17.irisadditions.core.Mods;
+import com.spaceagle17.irisadditions.core.feature.Feature;
+import com.spaceagle17.irisadditions.core.uniform.BackportedUniforms;
 import com.spaceagle17.irisadditions.core.feature.FeatureGroup;
 import com.spaceagle17.irisadditions.core.feature.FeatureGroups;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
@@ -18,14 +23,19 @@ import org.objectweb.asm.tree.MethodNode;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.JarURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.jar.JarFile;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -39,6 +49,8 @@ class MixinTargetTest {
     private static final String OVERWRITE = "Lorg/spongepowered/asm/mixin/Overwrite;";
     private static final String ACCESSOR = "Lorg/spongepowered/asm/mixin/gen/Accessor;";
     private static final String INVOKER = "Lorg/spongepowered/asm/mixin/gen/Invoker;";
+
+    private static final Pattern VERSION = Pattern.compile("\\bversion\"?\\s*[:=]\\s*\"(\\d[^\"]*)\"");
 
     private static URLClassLoader targets;
     private static List<Path> classDirectories;
@@ -58,6 +70,11 @@ class MixinTargetTest {
         classDirectories = paths("irisAdditions.test.classes");
         Path configFile = Path.of(property("irisAdditions.test.resources"), "iris_additions.mixins.json");
         config = JsonParser.parseString(Files.readString(configFile)).getAsJsonObject();
+    }
+
+    @AfterEach
+    void clearPlatform() {
+        Mods.setPlatform(null);
     }
 
     @AfterAll
@@ -124,7 +141,10 @@ class MixinTargetTest {
     void everyMixinTargetExists() throws IOException {
         List<String> problems = new ArrayList<>();
         int checked = 0;
+        String irisVersion = pinnedIrisVersion();
+        if (irisVersion != null) Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, irisVersion));
         for (String name : registeredMixins()) {
+            if (irisVersion != null && isInIris(name)) continue;
             ClassNode mixin = mixinClass(name);
             AnnotationNode annotation = annotation(mixin.invisibleAnnotations, MIXIN);
             List<String> targetNames = new ArrayList<>();
@@ -146,6 +166,31 @@ class MixinTargetTest {
         }
         assertTrue(problems.isEmpty(), "Broken mixins:\n  " + String.join("\n  ", problems));
         assertTrue(checked > 0, "No mixin target was checked");
+    }
+
+    // From the jar this is built against, null if it cannot be read
+    private static String pinnedIrisVersion() throws IOException {
+        URL iris = targets.findResource("net/irisshaders/iris/Iris.class");
+        if (iris == null || !(iris.openConnection() instanceof JarURLConnection connection)) return null;
+        connection.setUseCaches(false);
+        try (JarFile jar = connection.getJarFile()) {
+            for (String file : List.of("fabric.mod.json", "META-INF/neoforge.mods.toml")) {
+                if (jar.getEntry(file) == null) continue;
+                try (InputStream stream = jar.getInputStream(jar.getEntry(file))) {
+                    Matcher matcher = VERSION.matcher(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+                    if (matcher.find()) return matcher.group(1);
+                }
+            }
+        }
+        return null;
+    }
+
+    // Iris has these itself, so their mixins are never applied with it and may not fit it
+    private static boolean isInIris(String name) {
+        String[] parts = name.split("\\.");
+        return !BackportedUniforms.allowsMixin(name) || FeatureGroups.all().stream()
+                .anyMatch(group -> parts[0].equals(group.id())
+                        && group.byId(parts[1]).map(Feature::isAlreadyIncluded).orElse(false));
     }
 
     private static void checkMembers(String name, ClassNode mixin, ClassNode target, List<String> problems) {
