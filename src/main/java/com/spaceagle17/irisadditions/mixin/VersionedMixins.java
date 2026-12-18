@@ -126,6 +126,49 @@ public final class VersionedMixins {
         /*mixins.add("features.clampedEndFlashAngle.EndFlashStateMixin");
         *///?}
 
+        mixins.add("features.particleProperties.BufferBuilderMixin");
+        mixins.add("features.particleProperties.IdMapMixin");
+        mixins.add("features.particleProperties.ParticleEngineMixin");
+        mixins.add("features.particleProperties.ParticleMixin");
+        mixins.add("features.particleProperties.ShaderAttributeInputsMixin");
+        mixins.add("features.particleProperties.ShaderKeyMixin");
+        mixins.add("features.particleProperties.SparkParticleMixin");
+        mixins.add("features.particleProperties.TerrainParticleMixin");
+        mixins.add("features.particleProperties.VanillaTransformerMixin");
+
+        //? if <1.21.2 {
+        /*mixins.add("features.particleProperties.LevelRendererMixin");
+        *///?}
+
+        //? if >=1.21.3 {
+        mixins.add("features.particleProperties.WeatherEffectRendererMixin");
+        //?}
+
+        //? if >=26.2 {
+        mixins.add("features.particleProperties.StagedVertexBufferMixin");
+        //?}
+
+        //? if >=1.21.9 {
+        mixins.add("features.particleProperties.QuadParticleGroupMixin");
+        mixins.add("features.particleProperties.QuadParticleStorageMixin");
+        //?}
+
+        //? if >=1.21.9 <26.2 {
+        /*mixins.add("features.particleProperties.QuadParticleRenderStateMixin");
+        *///?}
+
+        //? if >=1.21.5 <26.2 {
+        /*mixins.add("features.particleProperties.RenderPipelineFormatMixin");
+        *///?}
+
+        //? if >=26.2 <26.3 {
+        /*mixins.add("features.particleProperties.RenderPipelineMixin");
+        *///?}
+
+        //? if >=26.3 {
+        mixins.add("features.particleProperties.IrisVertexFormatsMixin");
+        //?}
+
         //? if >=26.3 {
         mixins.add("features.entityIdBackports.SubmitNodeCollectionMixin");
         mixins.add("features.dhCloudRenderStage.DHCompatInternalMixin");

@@ -86,6 +86,15 @@ public final class Features {
             .includedSince(Mods.IRIS, "1.12.5")
             .shaderDefine("IRIS_ADDITIONS_DH_CLOUD_RENDER_STAGE");
 
+    // https://github.com/IrisShaders/Iris/pull/3487
+    // https://github.com/IrisShaders/Iris/pull/3555
+    public static final Feature PARTICLE_PROPERTIES = GROUP.register("particleProperties",
+            "Lets shaders recognise particles and weather by the IDs in their particle.properties, like in newer Iris. Changing this needs the game to be restarted.",
+            false)
+            .includedSince(Mods.IRIS, "1.12.5")
+            .needsRestart()
+            .shaderDefine("IRIS_PARTICLE_PROPERTIES_SUPPORT");
+
     // Every Iris release for 26.1 and newer has both limits
     //? if <=1.21.11 {
     /*// https://github.com/IrisShaders/Iris/commit/b7c084d24c542a1f2c9982ed75fd6225ef471af3

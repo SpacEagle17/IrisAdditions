@@ -13,6 +13,20 @@ stonecutter parameters {
         load(rootProject.file("versions/${current.project}/stonecutter.properties.toml"))
     }
     constants { match(loader, "fabric", "forge", "neoforge") }
+
+    // Sources use the 26.4 names. 26.3 moved the blaze3d classes to renderpearl, 26.2 only GpuFormat and PrimitiveTopology
+    val renderpearl = current.parsed >= "26.3" && current.parsed < "26.4"
+    val pre263 = current.parsed < "26.3"
+    for (sep in listOf(".", "/")) {
+        replacements.string(renderpearl) {
+            replace("com${sep}mojang${sep}blaze3d${sep}vertex${sep}VertexFormat", "com${sep}mojang${sep}renderpearl${sep}api${sep}vertex${sep}VertexFormat")
+            replace("com${sep}mojang${sep}blaze3d${sep}pipeline${sep}RenderPipeline", "com${sep}mojang${sep}renderpearl${sep}api${sep}pipeline${sep}RenderPipeline")
+        }
+        replacements.string(pre263) {
+            replace("com${sep}mojang${sep}renderpearl${sep}api${sep}GpuFormat", "com${sep}mojang${sep}blaze3d${sep}GpuFormat")
+            replace("com${sep}mojang${sep}renderpearl${sep}api${sep}pipeline${sep}PrimitiveTopology", "com${sep}mojang${sep}blaze3d${sep}PrimitiveTopology")
+        }
+    }
 }
 
 val libsDir = layout.buildDirectory.dir("libs")
