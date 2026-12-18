@@ -78,6 +78,14 @@ public final class Features {
             .includedSince(Mods.IRIS, "1.11.2");
     *///?}
 
+    // https://github.com/IrisShaders/Iris/pull/3555
+    public static final Feature DH_CLOUD_RENDER_STAGE = GROUP.register("dhCloudRenderStage",
+            "Lets shaders recognise Distant Horizons clouds by the cloud renderStage, like in newer Iris. Changing this needs the shaders to be reloaded.",
+            false)
+            .requiresMod(Mods.DISTANT_HORIZONS, "2.3.0")
+            .includedSince(Mods.IRIS, "1.12.5")
+            .shaderDefine("IRIS_ADDITIONS_DH_CLOUD_RENDER_STAGE");
+
     // Every Iris release for 26.1 and newer has both limits
     //? if <=1.21.11 {
     /*// https://github.com/IrisShaders/Iris/commit/b7c084d24c542a1f2c9982ed75fd6225ef471af3
