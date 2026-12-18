@@ -5,7 +5,6 @@ package com.spaceagle17.irisadditions.mixin.uniforms;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 // The class is not public, Minecraft 1.21.5 moved it
-@SuppressWarnings({"unused", "UnusedMixin"})
 //? if <1.21.5 {
 /^@Mixin(targets = "com.mojang.blaze3d.platform.GlStateManager$TextureState")
 ^///?} else {

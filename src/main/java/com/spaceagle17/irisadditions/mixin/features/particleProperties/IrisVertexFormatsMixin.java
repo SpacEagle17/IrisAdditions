@@ -11,7 +11,6 @@ import net.irisshaders.iris.vertices.IrisVertexFormats;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisVertexFormats.class, remap = false)
 public abstract class IrisVertexFormatsMixin {
     @ModifyReturnValue(method = "extend", at = @At("RETURN"))

@@ -20,7 +20,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackScreen.class, remap = false)
 public abstract class ShaderPackScreenMixin extends Screen implements RealtimeScreen {
     @Unique

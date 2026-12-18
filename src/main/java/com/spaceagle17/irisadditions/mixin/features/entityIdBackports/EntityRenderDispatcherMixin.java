@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/b38c5c1fce48bc94aa2a9f34587ed6f8df0fc6b6
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(EntityRenderDispatcher.class)
 public abstract class EntityRenderDispatcherMixin {
     // After Iris set the ID of the entity type

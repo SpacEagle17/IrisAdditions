@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(StagedVertexBuffer.class)
 public abstract class StagedVertexBufferMixin {
     // The draw has to use the same format as the builder, which BufferBuilderMixin extends for particles.

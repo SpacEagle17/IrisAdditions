@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 // Iris wraps the weather method up to 26.2, so this has to be applied first to reach the original code
 @Mixin(value = WeatherEffectRenderer.class, priority = 900)
 public abstract class WeatherEffectRendererMixin {

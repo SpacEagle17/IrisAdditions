@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 // Patching changes the type after the cache key was made, so the warm up and every reload would patch all shaders again
 // https://github.com/IrisShaders/Iris/commit/b4e0e105627c01ec32f8bf607630f9e92c20addf
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = Parameters.class, remap = false)
 public abstract class ParametersMixin {
     @ModifyExpressionValue(method = {"hashCode", "equals"}, at = @At(value = "FIELD",

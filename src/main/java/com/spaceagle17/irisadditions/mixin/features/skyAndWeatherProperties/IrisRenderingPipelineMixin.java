@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/81f2c3c15a778da48a7a5f72d38142d71bae6deb
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisRenderingPipeline.class, remap = false)
 public abstract class IrisRenderingPipelineMixin implements ShaderPropertiesToggles.Holder {
     @Shadow

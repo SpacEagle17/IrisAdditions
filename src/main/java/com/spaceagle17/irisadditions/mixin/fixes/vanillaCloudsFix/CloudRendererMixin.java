@@ -28,7 +28,6 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // Iris 1.8.14 removed its Sodium cloud patch: https://github.com/IrisShaders/Iris/commit/45fad2f3e
 // The normals are added with shaders off too, Sodium's shader ignores them. So a toggle needs no rebuild
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(CloudRenderer.class)
 public abstract class CloudRendererMixin {
     @ModifyArg(method = "rebuildGeometry", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/Tesselator;begin(Lcom/mojang/blaze3d/vertex/VertexFormat$Mode;Lcom/mojang/blaze3d/vertex/VertexFormat;)Lcom/mojang/blaze3d/vertex/BufferBuilder;"), index = 1)

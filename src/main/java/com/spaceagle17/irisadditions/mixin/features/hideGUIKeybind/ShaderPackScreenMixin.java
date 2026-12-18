@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackScreen.class, remap = false)
 public abstract class ShaderPackScreenMixin extends Screen {
     @Shadow

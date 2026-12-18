@@ -20,7 +20,6 @@ import java.util.function.Function;
 
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderMap.class, remap = false)
 public abstract class ShaderMapMixin {
     @Unique

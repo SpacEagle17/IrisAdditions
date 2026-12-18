@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/e2e55d6c004afa29d3504b47102dd7a3d361dc72
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisLodRenderProgram.class, remap = false)
 public abstract class IrisLodRenderProgramMixin implements DHModelProgram {
     @Shadow

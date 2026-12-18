@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Arrays;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(targets = ParticleTargets.QUAD_STATE_CLASS + "$Storage")
 public abstract class QuadParticleStorageMixin {
     @Shadow

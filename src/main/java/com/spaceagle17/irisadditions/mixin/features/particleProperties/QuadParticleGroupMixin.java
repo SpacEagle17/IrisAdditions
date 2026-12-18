@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(QuadParticleGroup.class)
 public abstract class QuadParticleGroupMixin {
     @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/SingleQuadParticle;extract(L" + ParticleTargets.QUAD_STATE + ";Lnet/minecraft/client/Camera;F)V"))

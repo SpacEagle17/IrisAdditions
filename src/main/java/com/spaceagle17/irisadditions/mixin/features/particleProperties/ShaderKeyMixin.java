@@ -9,11 +9,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderKey.class, remap = false)
 public abstract class ShaderKeyMixin {
     @ModifyVariable(method = "<init>", at = @At("HEAD"), argsOnly = true)
-    private static VertexFormat irisAdditions$extendParticleKeys(VertexFormat format) {
-        return DefaultVertexFormat.PARTICLE.equals(format) && Features.PARTICLE_PROPERTIES.isEnabled() ? ParticleFormat.PARTICLE : format;
+    private static VertexFormat irisAdditions$extendParticleKeys(VertexFormat vertexFormat) {
+        return DefaultVertexFormat.PARTICLE.equals(vertexFormat) && Features.PARTICLE_PROPERTIES.isEnabled() ? ParticleFormat.PARTICLE : vertexFormat;
     }
 }

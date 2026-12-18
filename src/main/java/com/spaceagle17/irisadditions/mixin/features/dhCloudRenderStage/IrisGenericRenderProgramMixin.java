@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // https://github.com/IrisShaders/Iris/pull/3555
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisGenericRenderProgram.class, remap = false)
 public abstract class IrisGenericRenderProgramMixin {
     @Inject(method = "fillIndirectUniformData", at = @At("HEAD"))

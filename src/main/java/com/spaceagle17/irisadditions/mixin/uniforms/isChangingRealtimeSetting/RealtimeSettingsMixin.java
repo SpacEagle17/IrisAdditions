@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // https://github.com/IrisShaders/Iris/pull/3536
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = RealtimeSettings.class, remap = false)
 public abstract class RealtimeSettingsMixin {
     @Inject(method = "set", at = @At("RETURN"))

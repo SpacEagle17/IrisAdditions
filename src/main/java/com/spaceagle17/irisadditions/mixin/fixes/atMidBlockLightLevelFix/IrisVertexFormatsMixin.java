@@ -16,7 +16,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 // Adapted from Iris by fayer3 (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/pull/3329
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisVertexFormats.class, remap = false)
 public abstract class IrisVertexFormatsMixin {
     // at_midBlock gets 4 bytes instead of 3, so its w component is read from the vertex

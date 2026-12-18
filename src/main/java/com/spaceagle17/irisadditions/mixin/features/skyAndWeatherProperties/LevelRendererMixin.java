@@ -19,7 +19,6 @@ import org.spongepowered.asm.mixin.injection.Slice;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/b3d90097e2d78dfd0bd9c2094063bbf3881085c7
 // https://github.com/IrisShaders/Iris/commit/6a7223b03cac0f9c3d65d9f0650cb02df99bf505
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererMixin {
     @WrapWithCondition(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;renderSnowAndRain(Lnet/minecraft/client/renderer/LightTexture;FDDD)V"))

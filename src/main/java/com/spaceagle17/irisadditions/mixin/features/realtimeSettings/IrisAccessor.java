@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 import java.nio.file.Path;
 import java.util.Properties;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = Iris.class, remap = false)
 public interface IrisAccessor {
     @Invoker("tryUpdateConfigPropertiesFile")

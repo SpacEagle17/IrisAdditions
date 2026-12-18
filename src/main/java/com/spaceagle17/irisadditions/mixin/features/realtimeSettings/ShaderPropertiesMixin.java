@@ -20,7 +20,6 @@ import java.io.StringReader;
 import java.util.Properties;
 import java.util.function.BiConsumer;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderProperties.class, remap = false)
 public abstract class ShaderPropertiesMixin {
     // https://github.com/IrisShaders/Iris/commit/b125ed3a12ee55f32b8669a2e1561725c6c7bbea

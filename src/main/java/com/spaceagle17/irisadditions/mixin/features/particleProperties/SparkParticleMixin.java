@@ -8,7 +8,6 @@ import net.minecraft.client.particle.ParticleEngine;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(targets = "net.minecraft.client.particle.FireworkParticles$SparkParticle")
 public abstract class SparkParticleMixin {
     // Trail sparks skip ParticleEngine#makeParticle, so they take the ID of the spark that spawned them.

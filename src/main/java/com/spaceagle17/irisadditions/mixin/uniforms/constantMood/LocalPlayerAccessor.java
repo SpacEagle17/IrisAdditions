@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import java.util.List;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(LocalPlayer.class)
 public interface LocalPlayerAccessor {
     @Accessor("ambientSoundHandlers")

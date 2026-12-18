@@ -27,7 +27,6 @@ import java.util.List;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/01bce9566cf7a4a10b4828a0998b67f58c1f3598
 // Moves the block IDs from the constructor to the first frame, as the tags of a server arrive after the pipeline is made
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisRenderingPipeline.class, remap = false)
 public abstract class IrisRenderingPipelineMixin {
     @Shadow @Final private ShaderPack pack;

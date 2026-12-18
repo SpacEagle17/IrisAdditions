@@ -32,7 +32,6 @@ import java.util.Optional;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/01bce9566cf7a4a10b4828a0998b67f58c1f3598
 // https://github.com/IrisShaders/Iris/commit/c56c41e7df8d9a52f2cfed7e534af999fb03ba4d
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = BlockMaterialMapping.class, remap = false)
 public abstract class BlockMaterialMappingMixin {
     @Shadow

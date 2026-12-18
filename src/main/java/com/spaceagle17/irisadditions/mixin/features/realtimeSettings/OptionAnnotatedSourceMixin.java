@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.Optional;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = OptionAnnotatedSource.class, remap = false)
 public abstract class OptionAnnotatedSourceMixin {
     // Realtime options read their value from a uniform, so the source does not depend on the chosen value

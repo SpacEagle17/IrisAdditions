@@ -27,7 +27,6 @@ import java.util.Optional;
 import java.util.Properties;
 import java.util.function.Function;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPack.class, remap = false)
 public abstract class ShaderPackMixin {
     @Shadow

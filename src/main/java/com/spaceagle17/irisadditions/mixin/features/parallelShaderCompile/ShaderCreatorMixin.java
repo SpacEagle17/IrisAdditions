@@ -21,7 +21,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.lwjgl.opengl.GL20C;
 //?}
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderCreator.class, remap = false)
 public abstract class ShaderCreatorMixin {
     //? if <1.21.2 {

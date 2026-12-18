@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.SubmitNodeCollection;
 *///?}
 
 // The whole method is wrapped, as Sodium cancels it at its start and writes the shadow vertices itself
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(ShadowFeatureRenderer.class)
 public abstract class ShadowFeatureRendererMixin {
     //? if >=26.2 {

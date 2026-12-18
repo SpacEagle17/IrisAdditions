@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.At;
 // DH uses its old vertex format with shaders. We need to force the new one on as DH assumes that no iris supports it.
 // Up to 1.21.11 the DH jar has a second copy of this class for Forge and NeoForge
 @Pseudo
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(targets = {
         "com.seibel.distanthorizons.common.render.openGl.GlDhRenderApiDefinition",
         //? if forge {

@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackOptionList.class, remap = false)
 public abstract class ShaderPackOptionListMixin {
     // Draw the button now and everything that is queued to not get affected by the fade

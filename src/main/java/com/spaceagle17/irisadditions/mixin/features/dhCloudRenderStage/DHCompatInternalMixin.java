@@ -11,7 +11,6 @@ import net.irisshaders.iris.pipeline.WorldRenderingPhase;
 import org.spongepowered.asm.mixin.Mixin;
 
 // https://github.com/IrisShaders/Iris/pull/3555
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = DHCompatInternal.class, remap = false)
 public abstract class DHCompatInternalMixin {
     @WrapMethod(method = "renderGeneric")

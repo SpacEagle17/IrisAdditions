@@ -8,7 +8,6 @@ import net.irisshaders.iris.shaderpack.preprocessor.JcppProcessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = JcppProcessor.class, remap = false)
 public abstract class JcppProcessorMixin {
     @ModifyExpressionValue(

@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = {VanillaTransformer.class, VanillaCoreTransformer.class}, remap = false)
 public abstract class VanillaTransformerMixin {
     @Inject(method = "transform", at = @At("TAIL"))

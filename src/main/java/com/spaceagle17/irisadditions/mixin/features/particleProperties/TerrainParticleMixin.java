@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(TerrainParticle.class)
 public abstract class TerrainParticleMixin {
     // Block break and crack particles skip ParticleEngine#makeParticle and the state is not stored, so take it here.

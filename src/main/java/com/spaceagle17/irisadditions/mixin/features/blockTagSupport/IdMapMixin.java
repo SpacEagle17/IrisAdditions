@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import java.util.List;
 
 // https://github.com/IrisShaders/Iris/commit/01bce9566cf7a4a10b4828a0998b67f58c1f3598
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IdMap.class, remap = false)
 public abstract class IdMapMixin {
     // The order of the file decides which ID a block in two tags gets

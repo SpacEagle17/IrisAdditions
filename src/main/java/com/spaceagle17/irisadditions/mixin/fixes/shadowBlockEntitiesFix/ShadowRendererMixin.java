@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // Adapted from Iris by Jackrin (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/pull/3403
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShadowRenderer.class, remap = false)
 public abstract class ShadowRendererMixin {
     // Ask Sodium for the block entities of the shadow render lists the same way

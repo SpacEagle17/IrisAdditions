@@ -21,7 +21,6 @@ import java.nio.file.Path;
 import java.util.Optional;
 import java.util.Properties;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IdMap.class, remap = false)
 public abstract class IdMapMixin {
     @Shadow

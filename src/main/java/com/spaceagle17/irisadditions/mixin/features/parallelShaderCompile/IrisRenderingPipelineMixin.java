@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.Set;
 import java.util.function.Function;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = IrisRenderingPipeline.class, remap = false)
 public abstract class IrisRenderingPipelineMixin {
     @Shadow

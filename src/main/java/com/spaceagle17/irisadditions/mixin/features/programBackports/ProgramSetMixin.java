@@ -33,7 +33,6 @@ import java.util.function.Function;
 // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
 // https://github.com/IrisShaders/Iris/commit/74aba8ae151b76ec2a5b7de7e9307f13e04d5667
 // Oculus reads a fixed list of programs, so these are read next to it
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ProgramSet.class, remap = false)
 public abstract class ProgramSetMixin {
     @Unique

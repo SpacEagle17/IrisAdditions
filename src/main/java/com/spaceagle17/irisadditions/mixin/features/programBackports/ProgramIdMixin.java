@@ -17,7 +17,6 @@ import java.util.List;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/a595c7c4d666ed9793a3e8d257e17132ce0f24b6
 // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ProgramId.class, remap = false)
 public abstract class ProgramIdMixin {
     @Invoker("<init>")

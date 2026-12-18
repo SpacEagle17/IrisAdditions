@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // This was messy :D
 // The constructor creates every shader of the pipeline, ShaderCreatorMixin only hands their compiles to the driver meanwhile
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderLoadingMap.class, remap = false)
 public abstract class ShaderLoadingMapMixin {
     @Inject(method = "<init>", at = @At(value = "INVOKE",

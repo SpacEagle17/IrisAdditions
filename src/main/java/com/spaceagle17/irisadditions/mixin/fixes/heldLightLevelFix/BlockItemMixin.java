@@ -20,7 +20,6 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 
 // Adapted from Iris by GeForceLegend (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/pull/3059
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(BlockItem.class)
 public abstract class BlockItemMixin implements IrisItemLightProvider {
     // Iris changes the interface's method, which Mixin on Forge can't inject into

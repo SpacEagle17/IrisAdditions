@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackScreen.class, remap = false)
 public abstract class ShaderPackScreenMixin extends Screen {
     @Shadow

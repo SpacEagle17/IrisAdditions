@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(WeatherEffectRenderer.class)
 public abstract class WeatherEffectRendererMixin {
     // The rain is only buffered here and drawn after Iris switches to the world border stage, so draw it right away

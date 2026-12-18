@@ -21,7 +21,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.function.Function;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = ShaderPackOptions.class, remap = false)
 public abstract class ShaderPackOptionsMixin implements RealtimeHolder {
     @Shadow

@@ -11,7 +11,6 @@ import java.util.Objects;
 
 // Iris compares the parts by identity, so the texture names of a reloaded pack never match the cached ones.
 // https://github.com/IrisShaders/Iris/commit/b4e0e105627c01ec32f8bf607630f9e92c20addf
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = Tri.class, remap = false)
 public abstract class TriMixin {
     @WrapMethod(method = "equals")

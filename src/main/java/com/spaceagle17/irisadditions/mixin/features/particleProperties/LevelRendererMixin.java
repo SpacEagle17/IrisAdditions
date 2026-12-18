@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererMixin {
     // The texture is set right before each buffer is started, so it tells which weather the next vertices are

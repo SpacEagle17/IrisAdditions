@@ -20,7 +20,6 @@ import java.util.Set;
 
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/b7c084d24c542a1f2c9982ed75fd6225ef471af3
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = PackRenderTargetDirectives.class, remap = false)
 public abstract class PackRenderTargetDirectivesMixin {
     @Mutable

@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.At;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/9899fb9ba454c6141f96b919cdd6ecd770fff713
 // https://github.com/IrisShaders/Iris/commit/7a8175eca4ff67a963a16bcef2ba0996a3846aad
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = CustomTextureManager.class, remap = false)
 public abstract class CustomTextureManagerMixin {
     @ModifyExpressionValue(

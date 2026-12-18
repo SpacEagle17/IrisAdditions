@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // Iris moved this class in 1.8.0, so 1.21.1 needs both places
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Pseudo
 @Mixin(targets = {
         //? if <1.21.2 {

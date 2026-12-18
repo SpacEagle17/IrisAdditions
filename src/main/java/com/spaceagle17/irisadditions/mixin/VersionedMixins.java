@@ -9,7 +9,7 @@ public final class VersionedMixins {
 
     public static List<String> list() {
         List<String> mixins = new ArrayList<>();
-        // Use the same condition as on the mixin class, and give it @SuppressWarnings({"unused", "UnusedMixin"})
+        // Use the same condition as on the mixin class
         // One block per condition, ordered by version and then by loader
 
         //? if <1.20.5 {

@@ -12,7 +12,6 @@ import java.nio.file.Path;
 
 // Adapted from Iris by Luna (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/pull/2857
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = Iris.class, remap = false)
 public abstract class IrisMixin {
     @Inject(

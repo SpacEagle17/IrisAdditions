@@ -17,7 +17,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 // https://github.com/IrisShaders/Iris/pull/2941
 // Iris builds the horizon out of quads, but since Minecraft 1.21.5 the sky pipeline draws a triangle fan.
 // That draws many more and much bigger triangles than meant, so build a shape made for a triangle fan
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = HorizonRenderer.class, remap = false)
 public abstract class HorizonRendererMixin {
     // Only changed when the shape is built, so that it is always drawn the way it was built

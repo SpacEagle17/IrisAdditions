@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 // https://github.com/IrisShaders/Iris/commit/d98ef643d650b2ba8bed6a4a21299225158cb423
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = FeatureFlags.class, remap = false)
 public abstract class FeatureFlagsMixin {
     @ModifyReturnValue(method = "isInvalid", at = @At("RETURN"))

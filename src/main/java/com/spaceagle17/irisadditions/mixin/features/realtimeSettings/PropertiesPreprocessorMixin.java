@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.Map;
 import java.util.Objects;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = PropertiesPreprocessor.class, remap = false)
 public abstract class PropertiesPreprocessorMixin {
     @ModifyReturnValue(method = "getStringValues", at = @At("RETURN"))

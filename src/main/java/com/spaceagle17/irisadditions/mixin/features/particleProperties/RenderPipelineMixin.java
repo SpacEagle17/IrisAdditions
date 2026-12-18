@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // Iris 26.2 only swaps the formats of its own programs here
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(RenderPipeline.class)
 public abstract class RenderPipelineMixin {
     @Inject(method = "getVertexFormatBinding", at = @At("RETURN"), cancellable = true)

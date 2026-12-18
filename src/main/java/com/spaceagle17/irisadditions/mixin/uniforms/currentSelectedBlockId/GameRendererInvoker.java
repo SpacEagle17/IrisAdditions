@@ -5,7 +5,6 @@ package com.spaceagle17.irisadditions.mixin.uniforms.currentSelectedBlockId;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(GameRenderer.class)
 public interface GameRendererInvoker {
     @Invoker("shouldRenderBlockOutline")

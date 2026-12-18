@@ -19,7 +19,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@SuppressWarnings({"unused", "UnusedMixin"})
 @Mixin(value = SliderElementWidget.class, remap = false)
 public abstract class SliderElementWidgetMixin extends StringElementWidget {
     @Shadow
