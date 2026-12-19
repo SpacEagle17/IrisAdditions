@@ -22,10 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BufferBuilder.class)
 public abstract class BufferBuilderMixin {
-    //? if >=26.2 {
-    @Shadow
-    private long vertexPointer;
-    //?}
     //? if >=1.21.1 {
     @Shadow
     @Final
@@ -48,9 +44,6 @@ public abstract class BufferBuilderMixin {
 
     //? if >=1.21.1 <26.2 {
     /*@Shadow
-    private int elementsToFill;
-
-    @Shadow
     protected abstract long beginElement(VertexFormatElement element);
 
     *///?} else if <1.21.1 {
@@ -63,30 +56,50 @@ public abstract class BufferBuilderMixin {
     @Shadow
     public abstract void nextElement();
 
+    @Shadow
+    private int renderedBufferPointer;
+
+    @Shadow
+    private int nextElementByte;
+
+    @Shadow
+    private int vertices;
+
     *///?}
     //? if >=1.21.1 {
-    @Inject(method = "addVertex(FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;", at = @At("RETURN"))
-    private void irisAdditions$writeParticleId(float x, float y, float z, CallbackInfoReturnable<VertexConsumer> cir) {
-        //? if >=26.2 {
-        if (this.format == ParticleFormat.PARTICLE && this.vertexPointer != -1L) {
-            MemoryUtil.memPutInt(this.vertexPointer + ParticleFormat.OFFSET, ParticleIds.getCurrent());
+    // Every vertex starts here, also those of mods which write the rest of it straight into the buffer
+    @Inject(method = "beginVertex", at = @At("RETURN"))
+    private void irisAdditions$writeParticleId(CallbackInfoReturnable<Long> cir) {
+        if (this.format == ParticleFormat.PARTICLE) {
+            MemoryUtil.memPutInt(cir.getReturnValueJ() + ParticleFormat.OFFSET, ParticleIds.getCurrent());
         }
-        //?} else {
-        /*// Vanilla refuses to end a vertex while an element of the format is unfilled
-        if ((this.elementsToFill & ParticleFormat.ELEMENT.mask()) != 0) {
-            MemoryUtil.memPutInt(this.beginElement(ParticleFormat.ELEMENT), ParticleIds.getCurrent());
-        }
-        *///?}
     }
-    //?} else {
+    //?}
+    //? if >=1.21.1 <26.2 {
+    /*// Vanilla refuses to end a vertex while an element of the format is unfilled
+    @Inject(method = "addVertex(FFF)Lcom/mojang/blaze3d/vertex/VertexConsumer;", at = @At("RETURN"))
+    private void irisAdditions$markParticleIdFilled(float x, float y, float z, CallbackInfoReturnable<VertexConsumer> cir) {
+        this.beginElement(ParticleFormat.ELEMENT);
+    }
+    *///?} else if <1.21.1 {
     /*// The ID is the last element, so it is next when the vertex ends
     @Inject(method = "endVertex", at = @At("HEAD"))
     private void irisAdditions$writeParticleId(CallbackInfo ci) {
-        if (this.format == ParticleFormat.PARTICLE && this.currentElement == ParticleFormat.ELEMENT) {
+        if (this.format != ParticleFormat.PARTICLE) {
+            return;
+        }
+        // Mods can write the vanilla size straight into the buffer which would break things...
+        boolean raw = this.currentElement != ParticleFormat.ELEMENT
+                && this.nextElementByte - this.renderedBufferPointer - this.vertices * this.format.getVertexSize() == ParticleFormat.OFFSET;
+        if (raw || this.currentElement == ParticleFormat.ELEMENT) {
             int id = ParticleIds.getCurrent();
             this.putShort(0, (short) id);
             this.putShort(2, (short) (id >>> 16));
-            this.nextElement();
+            if (raw) {
+                this.nextElementByte += ParticleFormat.ELEMENT.getByteSize();
+            } else {
+                this.nextElement();
+            }
         }
     }
     *///?}
