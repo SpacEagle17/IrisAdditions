@@ -160,5 +160,20 @@ public final class Fixes {
             .requiresMod(Mods.IRIS, "1.8.14");
     *///?}
 
+    // https://github.com/IrisShaders/Iris/commit/08a344bc0fc48722b4b13a3d5a3ae45b9f88ea0b
+    // Only the 26.2 releases lack this and the next one, Iris never updates 26.2 again
+    //? if >=26.2 <26.3 {
+    /*public static final Feature CENTER_DEPTH_SMOOTH = GROUP.register("centerDepthSmoothFix",
+            "Fixes centerDepthSmooth being reversed, which breaks effects such as depth of field. Changing this needs the shaders to be reloaded.",
+            false)
+            .shaderDefine("IRIS_ADDITIONS_CENTER_DEPTH_SMOOTH_FIX");
+
+    // https://github.com/IrisShaders/Iris/commit/f9854483542fa2c002b0f8016a227345c8674494
+    public static final Feature CUSTOM_DEPTH_TEXTURE = GROUP.register("customDepthTextureFix",
+            "Fixes shader pack textures which replace a depth texture being changed when read. Changing this needs the game to be restarted.",
+            false)
+            .needsRestart();
+    *///?}
+
     private Fixes() {}
 }

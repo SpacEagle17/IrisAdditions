@@ -163,6 +163,9 @@ public final class VersionedMixins {
 
         //? if >=26.2 <26.3 {
         /*mixins.add("features.particleProperties.RenderPipelineMixin");
+        mixins.add("fixes.centerDepthSmoothFix.CenterDepthSamplerMixin");
+        mixins.add("fixes.customDepthTextureFix.CommonTransformerMixin");
+        mixins.add("fixes.customDepthTextureFix.ParametersMixin");
         *///?}
 
         //? if >=26.3 {
