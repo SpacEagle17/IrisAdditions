@@ -21,25 +21,37 @@ public abstract class QuadParticleStorageMixin {
     private int currentParticleIndex;
     @Unique
     private int[] irisAdditions$particleIds;
+    @Unique
+    private int irisAdditions$particleIdCount;
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void irisAdditions$allocate(CallbackInfo ci) {
         irisAdditions$particleIds = new int[capacity];
     }
 
-    @Inject(method = "grow", at = @At("TAIL"))
-    private void irisAdditions$grow(CallbackInfo ci) {
-        irisAdditions$particleIds = Arrays.copyOf(irisAdditions$particleIds, capacity);
+    @Inject(method = "clear", at = @At("TAIL"))
+    private void irisAdditions$clearParticleIds(CallbackInfo ci) {
+        irisAdditions$particleIdCount = 0;
     }
 
     @Inject(method = "add", at = @At("TAIL"))
     private void irisAdditions$storeParticleId(CallbackInfo ci) {
-        irisAdditions$particleIds[currentParticleIndex - 1] = ParticleIds.getCurrent();
+        // Thanks emilkallioniemi for this crash array out of bounds fix
+        // Batch writers can append to vanilla storage without calling grow() or add()
+        int index = currentParticleIndex - 1;
+        if (index >= irisAdditions$particleIds.length) {
+            irisAdditions$particleIds = Arrays.copyOf(irisAdditions$particleIds, capacity);
+        }
+        if (index > irisAdditions$particleIdCount) {
+            Arrays.fill(irisAdditions$particleIds, irisAdditions$particleIdCount, index, 0);
+        }
+        irisAdditions$particleIds[index] = ParticleIds.getCurrent();
+        irisAdditions$particleIdCount = currentParticleIndex;
     }
 
     @Inject(method = "forEachParticle", at = @At(value = "INVOKE", target = "L" + ParticleTargets.QUAD_STATE + "$ParticleConsumer;consume(FFFFFFFFFFFFII)V"))
     private void irisAdditions$restoreParticleId(CallbackInfo ci, @Local(ordinal = 0) int index) {
-        ParticleIds.setCurrent(irisAdditions$particleIds[index]);
+        ParticleIds.setCurrent(index < irisAdditions$particleIdCount ? irisAdditions$particleIds[index] : 0);
     }
 
     @Inject(method = "forEachParticle", at = @At("RETURN"))
