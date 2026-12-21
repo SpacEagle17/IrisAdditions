@@ -65,6 +65,16 @@ internal fun Project.configurePublishing(node: ModNode, modVersion: String, modJ
         }
     }
 
+    val report = tasks.register("reportPublishFailures") {
+        doLast {
+            tasks.withType<PublishModTask>().forEach { publishTask ->
+                publishTask.state.failure?.let {
+                    logger.error("\nPUBLISHING FAILED: ${publishTask.path}\n${it.describe()}\n")
+                }
+            }
+        }
+    }
+
     val session = PublishSession.of(this)
     tasks.withType<PublishModTask>().configureEach {
         usesService(session)
@@ -73,15 +83,6 @@ internal fun Project.configurePublishing(node: ModNode, modVersion: String, modJ
         val toModrinth = name == "publishModrinth"
         onlyIf("platform was selected in confirmPublish") {
             !(toCurseforge && session.get().skipCurseforge) && !(toModrinth && session.get().skipModrinth)
-        }
-
-        val publishTask = this
-        val report = project.tasks.register("report${name.replaceFirstChar { it.uppercase() }}Failure") {
-            doLast {
-                publishTask.state.failure?.let {
-                    logger.error("\nPUBLISHING FAILED: ${publishTask.path}\n${it.describe()}\n")
-                }
-            }
         }
         finalizedBy(report)
         if (live) doFirst { Thread.sleep(SECONDS_BETWEEN_UPLOADS * 1000) }
