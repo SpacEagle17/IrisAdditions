@@ -1,5 +1,9 @@
 package com.spaceagle17.irisadditions.mixin.features.particleProperties;
 
+//? if >=1.21.6 {
+import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+//?}
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -14,6 +18,9 @@ import org.lwjgl.system.MemoryUtil;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+//? if >=1.21.6 {
+import org.spongepowered.asm.mixin.Unique;
+//?}
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -38,9 +45,22 @@ public abstract class BufferBuilderMixin {
     *///?} else {
     /*@ModifyVariable(method = "begin", at = @At("HEAD"), argsOnly = true)
     *///?}
-    private VertexFormat irisAdditions$extendParticleFormat(VertexFormat format) {
+    //? if >=1.21.6 {
+    private VertexFormat irisAdditions$extendParticleFormat(VertexFormat format, @Local(argsOnly = true) ByteBufferBuilder buffer) {
+        return DefaultVertexFormat.PARTICLE.equals(format) && ParticleFormat.shouldExtend() && !irisAdditions$isExactlySized(buffer) ? ParticleFormat.PARTICLE : format;
+    }
+
+    // A buffer which cannot grow was sized for the vanilla format, so the extra element would overflow it
+    @Unique
+    private static boolean irisAdditions$isExactlySized(ByteBufferBuilder buffer) {
+        ByteBufferBuilderAccessor accessor = (ByteBufferBuilderAccessor) buffer;
+        return accessor.irisAdditions$getCapacity() == accessor.irisAdditions$getMaxCapacity();
+    }
+    //?} else {
+    /*private VertexFormat irisAdditions$extendParticleFormat(VertexFormat format) {
         return DefaultVertexFormat.PARTICLE.equals(format) && ParticleFormat.shouldExtend() ? ParticleFormat.PARTICLE : format;
     }
+    *///?}
 
     //? if >=1.21.1 <26.2 {
     /*@Shadow

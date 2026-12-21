@@ -136,6 +136,10 @@ public final class VersionedMixins {
         mixins.add("features.particleProperties.TerrainParticleMixin");
         mixins.add("features.particleProperties.VanillaTransformerMixin");
 
+        //? if >=1.21.6 {
+        mixins.add("features.particleProperties.ByteBufferBuilderAccessor");
+        //?}
+
         //? if <1.21.2 {
         /*mixins.add("features.particleProperties.LevelRendererMixin");
         *///?}
