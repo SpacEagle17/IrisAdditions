@@ -22,6 +22,12 @@ abstract class PublishSession : BuildService<BuildServiceParameters.None> {
 val Project.isLivePublishing: Boolean
     get() = providers.gradleProperty("do_live_publishing").orNull.toBoolean()
 
+private fun Throwable.describe(indent: String = ""): String = buildString {
+    append(indent).append(javaClass.name).append(": ").append(message)
+    cause?.takeIf { it !== this@describe }?.let { append("\n").append(it.describe("$indent  caused by ")) }
+    suppressed.forEach { append("\n").append(it.describe("$indent  suppressed ")) }
+}
+
 // Without a pause the platforms can list the files in the wrong order
 private const val SECONDS_BETWEEN_UPLOADS = 6L
 
@@ -68,9 +74,16 @@ internal fun Project.configurePublishing(node: ModNode, modVersion: String, modJ
         onlyIf("platform was selected in confirmPublish") {
             !(toCurseforge && session.get().skipCurseforge) && !(toModrinth && session.get().skipModrinth)
         }
-        // test only for 1.20-1.21 range
-        // val inTestRange = node.minecraft in listOf("1.20.1", "1.21.1")
-        // onlyIf("version is part of the publish test") { inTestRange }
+
+        val publishTask = this
+        val report = project.tasks.register("report${name.replaceFirstChar { it.uppercase() }}Failure") {
+            doLast {
+                publishTask.state.failure?.let {
+                    logger.error("\nPUBLISHING FAILED: ${publishTask.path}\n${it.describe()}\n")
+                }
+            }
+        }
+        finalizedBy(report)
         if (live) doFirst { Thread.sleep(SECONDS_BETWEEN_UPLOADS * 1000) }
     }
 }

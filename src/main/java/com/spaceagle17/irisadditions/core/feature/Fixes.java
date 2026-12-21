@@ -118,7 +118,7 @@ public final class Fixes {
     *///?}
 
     public static final Feature CUSTOM_UNIFORM_LOG = GROUP.register("customUniformLogFix",
-            "Shows one short line in the log for a custom uniform the shader pack can't use, instead of a long stack trace, such as for biomes of newer Minecraft versions.",
+            "Shows one short warning line in the log for a custom uniform the shader pack can't use, instead of a long stack trace. For example for biomes of newer Minecraft versions.",
             false);
 
     // https://github.com/IrisShaders/Iris/pull/3382
