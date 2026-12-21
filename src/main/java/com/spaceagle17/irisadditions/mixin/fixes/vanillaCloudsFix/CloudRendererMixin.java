@@ -35,8 +35,10 @@ public abstract class CloudRendererMixin {
         return IrisVertexFormats.CLOUDS;
     }
 
+    // Sodium 0.8.14 renamed push to sodium$push
     @WrapOperation(method = {"emitCellGeometryFlat", "emitCellGeometryExterior", "emitCellGeometryInterior"},
-            at = @At(value = "INVOKE", target = "Lnet/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter;push(Lorg/lwjgl/system/MemoryStack;JILcom/mojang/blaze3d/vertex/VertexFormat;)V"))
+            at = {@At(value = "INVOKE", target = "Lnet/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter;push(Lorg/lwjgl/system/MemoryStack;JILcom/mojang/blaze3d/vertex/VertexFormat;)V"),
+                    @At(value = "INVOKE", target = "Lnet/caffeinemc/mods/sodium/api/vertex/buffer/VertexBufferWriter;sodium$push(Lorg/lwjgl/system/MemoryStack;JILcom/mojang/blaze3d/vertex/VertexFormat;)V")})
     private static void irisAdditions$addNormals(VertexBufferWriter writer, MemoryStack stack, long vertices, int count,
                                                  VertexFormat format, Operation<Void> original) {
         VertexConsumer buffer = (VertexConsumer) writer;

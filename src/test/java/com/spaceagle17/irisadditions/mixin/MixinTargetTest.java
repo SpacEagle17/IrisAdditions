@@ -241,17 +241,22 @@ class MixinTargetTest {
     private static void requireInvocations(ClassNode target, String selector, AnnotationNode injector, String where,
                                            List<String> problems) {
         if (selector.startsWith("/")) return;
+        List<String> missing = new ArrayList<>();
+        int invokes = 0;
         for (Object value : values(injector, "at")) {
             AnnotationNode at = (AnnotationNode) value;
             if (!values(at, "value").contains("INVOKE")) continue;
             for (Object invoked : values(at, "target")) {
+                invokes++;
                 boolean called = matching(target, selector).stream()
                         .flatMap(method -> Arrays.stream(method.instructions.toArray()))
                         .anyMatch(i -> i instanceof MethodInsnNode call
                                 && calls(call, invoked.toString()));
-                if (!called) problems.add(where + selector + " no longer calls " + invoked);
+                if (!called) missing.add(invoked.toString());
             }
         }
+        if (invokes > 1 && missing.size() < invokes) return;
+        for (String invoked : missing) problems.add(where + selector + " no longer calls " + invoked);
     }
 
     private static List<MethodNode> matching(ClassNode target, String selector) {
