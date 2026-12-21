@@ -14,6 +14,7 @@
     "features.shaderSettingsInScreenshots.ShaderPackScreenMixin",
     "fixes.amdVramCheckFix.IrisRenderSystemMixin",
     "fixes.atMidBlockHighCoordinatesFix.ExtendedDataHelperMixin",
+    "fixes.customUniformLogFix.CustomUniformsMixin",
     "fixes.hideGUIMenuJumpFix.ShaderPackScreenMixin",
     "fixes.idMapEmptyEntryFix.IdMapMixin",
     "fixes.selectedPackCenteredFix.ShaderPackSelectionListMixin",

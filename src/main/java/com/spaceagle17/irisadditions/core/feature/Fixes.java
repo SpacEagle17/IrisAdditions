@@ -117,6 +117,10 @@ public final class Fixes {
             ;
     *///?}
 
+    public static final Feature CUSTOM_UNIFORM_LOG = GROUP.register("customUniformLogFix",
+            "Shows one short line in the log for a custom uniform the shader pack can't use, instead of a long stack trace, such as for biomes of newer Minecraft versions.",
+            false);
+
     // https://github.com/IrisShaders/Iris/pull/3382
     public static final Feature AMD_VRAM_CHECK = GROUP.register("amdVramCheckFix",
             "Fixes some shader packs not loading on AMD integrated graphics on Linux, because too little VRAM was detected. Changing this needs the shaders to be reloaded.",
