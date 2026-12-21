@@ -23,6 +23,7 @@ public abstract class CustomUniformsMixin {
         }
         // Iris appends the whole expression tree after the reason
         int expression = message.indexOf(" ( = ");
-        Log.irisLogger.error(expression == -1 ? message : message.substring(0, expression));
+        Log.irisLogger.warn(expression == -1 ? message : message.substring(0, expression));
+        Log.irisLogger.debug(message, cause);
     }
 }
