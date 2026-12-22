@@ -39,6 +39,7 @@ public final class VersionedMixins {
 
         //? if <1.21.2 {
         /*mixins.add("features.parallelShaderCompile.IrisRenderingPipelineMixin");
+        mixins.add("fixes.staleItemIdFix.ItemRendererMixin");
         *///?}
 
         //? if <26.3 {

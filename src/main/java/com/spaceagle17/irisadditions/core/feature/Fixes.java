@@ -156,6 +156,13 @@ public final class Fixes {
             false);
     *///?}
 
+    // Indium cancels ItemRenderer.render for modded item models, which skips the reset of the item id by Iris
+    //? if <1.21.2 {
+    /*public static final Feature STALE_ITEM_ID = GROUP.register("staleItemIdFix",
+            "Fixes entities getting a stale item ID, which happens with mods that render items through the Fabric Rendering API, from Indium or Sodium.",
+            false);
+    *///?}
+
     // https://github.com/IrisShaders/Iris/issues/3236
     //? if >=1.21 <1.21.2 {
     /*public static final Feature VANILLA_CLOUDS = GROUP.register("vanillaCloudsFix",
