@@ -27,7 +27,8 @@ public final class Features {
             "Lets Distant Horizons show the real shapes of blocks such as plants and fences, with shaders which use its block textures. Needs Distant Horizons 3.4.0 or newer.",
             false)
             .includedSince(Mods.IRIS, "1.12.1")
-            .requiresMod(Mods.DISTANT_HORIZONS, "3.4.0");
+            .requiresMod(Mods.DISTANT_HORIZONS, "3.4.0")
+            .brokenSince(Mods.DISTANT_HORIZONS, "3.4.2");
     *///?}
 
     // borrowed from EP mod lol

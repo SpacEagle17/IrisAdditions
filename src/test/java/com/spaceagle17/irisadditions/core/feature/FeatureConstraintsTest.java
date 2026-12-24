@@ -120,6 +120,21 @@ class FeatureConstraintsTest {
     }
 
     @Test
+    void stopsFromTheModVersionWhichBreaksIt() {
+        Feature broken = new Feature("testBroken", "Breaks", false)
+                .requiresMod(Mods.DISTANT_HORIZONS, "3.4.0")
+                .brokenSince(Mods.DISTANT_HORIZONS, "3.4.2");
+
+        Mods.setPlatform(new FakePlatform().withMod(Mods.DISTANT_HORIZONS, "3.4.1"));
+        assertTrue(broken.isEnabled());
+
+        for (String version : List.of("3.4.2-b-dev", "3.5.0")) {
+            Mods.setPlatform(new FakePlatform().withMod(Mods.DISTANT_HORIZONS, version));
+            assertFalse(broken.isEnabled(), version);
+        }
+    }
+
+    @Test
     void configToggleDisablesAFeatureButKeepsItsMixins() {
         Mods.setPlatform(new FakePlatform("iris"));
         OWN.setEnabledInConfig(false);

@@ -50,7 +50,7 @@ public final class IrisAdditions {
                 } else if (feature.isAlreadyIncluded()) {
                     debugLog("'" + group.id() + "." + feature.id() + "' is already part of the installed Iris");
                 } else if (feature.isMissingRequirement()) {
-                    debugLog("'" + group.id() + "." + feature.id() + "' needs a mod which is missing or too old");
+                    debugLog("'" + group.id() + "." + feature.id() + "' needs a mod which is missing, too old or too new");
                 } else if (!feature.isEnabled()) {
                     debugLog("'" + group.id() + "." + feature.id() + "' is turned off in the config");
                 }

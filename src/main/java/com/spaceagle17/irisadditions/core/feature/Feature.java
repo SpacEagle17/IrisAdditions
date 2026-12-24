@@ -23,6 +23,8 @@ public final class Feature {
     private BooleanSupplier includedWhen = () -> false;
     // Mod id to the first version this works with, the mod also has to be installed
     private final Map<String, String> requiredMods = new HashMap<>();
+    // Mod id to the first version this no longer works with
+    private final Map<String, String> brokenSince = new HashMap<>();
     // Null if every Euphoria Patcher version has it
     private String euphoriaPatcherSince;
     private final List<String> shaderDefines = new ArrayList<>();
@@ -54,6 +56,11 @@ public final class Feature {
 
     Feature requiresMod(String modId, String minimumVersion) {
         requiredMods.put(modId, requireVersion(minimumVersion));
+        return this;
+    }
+
+    Feature brokenSince(String modId, String version) {
+        brokenSince.put(modId, requireVersion(version));
         return this;
     }
 
@@ -126,7 +133,8 @@ public final class Feature {
     }
 
     public boolean isMissingRequirement() {
-        return requiredMods.entrySet().stream().anyMatch(entry -> !Mods.isModAtLeast(entry.getKey(), entry.getValue()));
+        return requiredMods.entrySet().stream().anyMatch(entry -> !Mods.isModAtLeast(entry.getKey(), entry.getValue()))
+                || brokenSince.entrySet().stream().anyMatch(entry -> Mods.isModAtLeast(entry.getKey(), entry.getValue()));
     }
 
     // Another installed mod already does this, or one this needs is missing or too old
