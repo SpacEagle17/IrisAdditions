@@ -192,6 +192,7 @@ public final class VersionedMixins {
         mixins.add("uniforms.constantMood.BiomeAmbientSoundsHandlerMixin");
         mixins.add("uniforms.currentSelectedBlockId.GameRendererInvoker");
         mixins.add("uniforms.constantMood.LocalPlayerAccessor");
+        mixins.add("fixes.shaderPackCrashFix.SodiumCoreTransformerMixin");
         *///?}
 
         return mixins;

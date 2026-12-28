@@ -186,5 +186,12 @@ public final class Fixes {
             .needsRestart();
     *///?}
 
+    // One setting for all fixes of crashes with shader packs, add new ones to it
+    //? if forge {
+    /*public static final Feature SHADER_PACK_CRASH = GROUP.register("shaderPackCrashFix",
+            "Fixes some shader packs crashing the game while loading. Changing this needs the shaders to be reloaded.",
+            false);
+    *///?}
+
     private Fixes() {}
 }
