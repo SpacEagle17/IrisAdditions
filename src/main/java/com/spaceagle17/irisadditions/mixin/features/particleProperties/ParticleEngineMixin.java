@@ -38,8 +38,11 @@ public abstract class ParticleEngineMixin {
 
         NamespacedId type = TYPE_IDS.computeIfAbsent(options.getType(), (ParticleType<?> t) -> {
             var key = BuiltInRegistries.PARTICLE_TYPE.getKey(t);
-            return new NamespacedId(key.getNamespace(), key.getPath());
+            return key == null ? null : new NamespacedId(key.getNamespace(), key.getPath());
         });
+        if (type == null) {
+            return;
+        }
         particle.irisAdditions$setParticleId(ParticleIds.packed(type, options instanceof BlockParticleOption block ? block.getState() : null));
     }
 
