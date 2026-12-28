@@ -1,6 +1,6 @@
 package com.spaceagle17.irisadditions.mixin.fixes.shaderPackCrashFix;
 
-//? if forge {
+//? if <1.20.5 {
 /*import com.spaceagle17.irisadditions.core.feature.Fixes;
 import io.github.douira.glsl_transformer.ast.node.Identifier;
 import io.github.douira.glsl_transformer.ast.node.TranslationUnit;

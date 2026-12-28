@@ -16,6 +16,8 @@ public final class VersionedMixins {
         /*mixins.add("features.entityIdBackports.EntityRenderDispatcherMixin");
         mixins.add("features.entityIdBackports.EntityRendererMixin");
         mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
+        mixins.add("fixes.midTexCoordFix.SodiumCoreTransformerMixin");
+        mixins.add("fixes.shaderPackCrashFix.SodiumCoreTransformerMixin");
         mixins.add("features.programBackports.IrisChunkProgramOverridesMixin");
         mixins.add("features.programBackports.IrisRenderingPipelineAccessor");
         mixins.add("features.programBackports.ProgramIdMixin");
@@ -192,7 +194,6 @@ public final class VersionedMixins {
         mixins.add("uniforms.constantMood.BiomeAmbientSoundsHandlerMixin");
         mixins.add("uniforms.currentSelectedBlockId.GameRendererInvoker");
         mixins.add("uniforms.constantMood.LocalPlayerAccessor");
-        mixins.add("fixes.shaderPackCrashFix.SodiumCoreTransformerMixin");
         *///?}
 
         return mixins;

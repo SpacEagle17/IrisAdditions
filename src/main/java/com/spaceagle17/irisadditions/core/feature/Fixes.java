@@ -187,10 +187,18 @@ public final class Fixes {
     *///?}
 
     // One setting for all fixes of crashes with shader packs, add new ones to it
-    //? if forge {
+    //? if <1.20.5 {
     /*public static final Feature SHADER_PACK_CRASH = GROUP.register("shaderPackCrashFix",
             "Fixes some shader packs crashing the game while loading. Changing this needs the shaders to be reloaded.",
             false);
+    *///?}
+
+    // https://github.com/IrisShaders/Iris/commit/25e3bc179
+    //? if <1.20.5 {
+    /*public static final Feature MID_TEX_COORD = GROUP.register("midTexCoordFix",
+            "Fixes blocks turning invisible or showing wrong textures with some shader packs. Changing this needs the shaders to be reloaded.",
+            false)
+            .shaderDefine("IRIS_ADDITIONS_MID_TEX_COORD_FIX");
     *///?}
 
     private Fixes() {}
