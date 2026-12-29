@@ -2,6 +2,8 @@ package com.spaceagle17.irisadditions.mixin.features.distantHorizonsModelsSuppor
 
 //? if <=26.2 {
 /*import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.distanthorizons.DHNewVertexFormat;
+import com.spaceagle17.irisadditions.distanthorizons.DHUtils;
 import io.github.douira.glsl_transformer.ast.node.TranslationUnit;
 import io.github.douira.glsl_transformer.ast.query.Root;
 import io.github.douira.glsl_transformer.ast.transform.ASTInjectionPoint;
@@ -24,24 +26,24 @@ public abstract class DHTerrainTransformerMixin {
     @Inject(method = "transform", at = @At("TAIL"))
     private static void irisAdditions$addBlockModels(ASTParser t, TranslationUnit tree, Root root,
                                                      Parameters parameters, CallbackInfo ci) {
-        // Not behind the models setting, as Iris reuses patched shaders after a reload. Without the new format all of this reads zeros
+        // Not behind the models setting, without the new format all of this reads zeros
         if (!Features.DISTANT_HORIZONS_TEXTURES.isEnabled() && !Features.DISTANT_HORIZONS_TEXTURES.isAlreadyIncluded()) return;
+
+        // Newer versions of Distant Horizons only have models in the new format. Nothing is added without it,
+        // as Iris fails to compile outputs which nothing writes
+        if (DHNewVertexFormat.isSupportedByDH() && !DHNewVertexFormat.isUsed()) return;
 
         if (parameters.type.glShaderType == ShaderType.VERTEX) {
             tree.parseAndInjectNodes(t, ASTInjectionPoint.BEFORE_DECLARATIONS,
+                    "out vec2 iris_ModelUv;",
+                    "flat out uint iris_UsesModelUv;");
+            // The new format is read by distantHorizonsBlockIdsSupport, which fills the outputs
+            if (DHNewVertexFormat.isUsed()) return;
+
+            tree.parseAndInjectNodes(t, ASTInjectionPoint.BEFORE_DECLARATIONS,
                     "in uvec4 irisOffsetData;",
                     "in uvec4 irisUvNormal;",
-                    "out vec2 iris_ModelUv;",
-                    "flat out uint iris_UsesModelUv;",
-                    """
-                    vec3 iris_decodeDhNormal(uvec2 packedNormal) {
-                        vec2 oct = vec2(packedNormal) * (2.0 / 255.0) - 1.0;
-                        vec3 normal = vec3(oct, 1.0 - abs(oct.x) - abs(oct.y));
-                        if (normal.z < 0.0) {
-                            normal.xy = (1.0 - abs(oct.yx)) * (2.0 * step(vec2(0.0), oct) - 1.0);
-                        }
-                        return normalize(normal);
-                    }""");
+                    DHUtils.DECODE_NORMAL);
             tree.appendFunctionBody("_vert_init", t.parseStatements(root,
                     "vec3 irisAdditions_offset = vec3(irisOffsetData.xyz) / 256.0;",
                     "if ((irisOffsetData.w & 1u) != 0u) { irisAdditions_offset -= vec3(greaterThan(vPosition.xyz, uvec3(32767u))) * 65536.0; }",

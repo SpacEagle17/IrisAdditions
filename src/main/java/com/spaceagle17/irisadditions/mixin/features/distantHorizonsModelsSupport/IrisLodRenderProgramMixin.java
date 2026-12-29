@@ -41,16 +41,18 @@ public abstract class IrisLodRenderProgramMixin implements DHModelProgram {
     @Inject(method = "<init>", at = @At("TAIL"))
     private void irisAdditions$findModelData(CallbackInfo ci) {
         irisAdditions$readsModelData = GL20C.glGetAttribLocation(id, "irisOffsetData") != -1;
-        irisAdditions$drawsModels = irisAdditions$readsModelData && GL20C.glGetUniformLocation(id, "dhBlockAtlas") != -1;
+        // Newer versions of Distant Horizons have the models in their new format instead
+        boolean newFormat = GL20C.glGetUniformLocation(id, "uQuadRecords") != -1;
+        irisAdditions$drawsModels = (irisAdditions$readsModelData || newFormat) && GL20C.glGetUniformLocation(id, "dhBlockAtlas") != -1;
     }
 
     @Inject(method = "fillUniformData", at = @At("TAIL"))
     private void irisAdditions$prepareModelData(CallbackInfo ci) {
-        if (!irisAdditions$readsModelData) return;
-
-        // The old vertex format has no model data, which the shader then has to read as zeros
-        GL30C.glVertexAttribI4ui(3, 0, 0, 0, 0);
-        GL30C.glVertexAttribI4ui(4, 0, 0, 0, 0);
+        if (irisAdditions$readsModelData) {
+            // The old vertex format has no model data, which the shader then has to read as zeros
+            GL30C.glVertexAttribI4ui(3, 0, 0, 0, 0);
+            GL30C.glVertexAttribI4ui(4, 0, 0, 0, 0);
+        }
 
         if (irisAdditions$drawsModels) GL11C.glEnable(GL11C.GL_CULL_FACE);
     }

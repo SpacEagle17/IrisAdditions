@@ -71,8 +71,16 @@ public final class VersionedMixins {
         *///?}
 
         //? if <=26.2 {
-        /*mixins.add("features.distantHorizonsModelsSupport.DHTerrainTransformerMixin");
-        mixins.add("features.distantHorizonsModelsSupport.GlDhRenderApiDefinitionMixin");
+        /*mixins.add("features.distantHorizonsBlockIdsSupport.BlockRenderRegistryMixin");
+        mixins.add("features.distantHorizonsBlockIdsSupport.CommonUniformsMixin");
+        mixins.add("features.distantHorizonsBlockIdsSupport.DHGenericTransformerMixin");
+        mixins.add("features.distantHorizonsBlockIdsSupport.DHTerrainTransformerMixin");
+        mixins.add("features.distantHorizonsBlockIdsSupport.IrisLodRenderProgramMixin");
+        mixins.add("features.distantHorizonsBlockIdsSupport.SpriteContentsAccessor");
+        mixins.add("features.distantHorizonsBlockIdsSupport.TransformPatcherMixin");
+        mixins.add("features.distantHorizonsBlockIdsSupport.WorldRenderingPipelineMixin");
+        mixins.add("features.distantHorizonsModelsSupport.DHTerrainTransformerMixin");
+        mixins.add("features.distantHorizonsModelsSupport.WorldRenderingPipelineMixin");
         mixins.add("features.distantHorizonsModelsSupport.IrisLodRenderProgramMixin");
         mixins.add("features.distantHorizonsTexturesSupport.DHGenericTransformerMixin");
         mixins.add("features.distantHorizonsTexturesSupport.DHTerrainTransformerMixin");

@@ -2,6 +2,7 @@ package com.spaceagle17.irisadditions.mixin.features.distantHorizonsTexturesSupp
 
 //? if <=26.2 {
 /*import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.distanthorizons.DHNewVertexFormat;
 import io.github.douira.glsl_transformer.ast.node.TranslationUnit;
 import io.github.douira.glsl_transformer.ast.query.Root;
 import io.github.douira.glsl_transformer.ast.transform.ASTInjectionPoint;
@@ -28,6 +29,9 @@ public abstract class DHTerrainTransformerMixin {
             tree.parseAndInjectNodes(t, ASTInjectionPoint.BEFORE_DECLARATIONS,
                     "out vec3 iris_vBlockPos;",
                     "flat out uvec2 iris_TexId;");
+            // The new format has no such attributes, distantHorizonsBlockIdsSupport fills these then
+            if (DHNewVertexFormat.isUsed()) return;
+
             // Tile id and face direction, which Iris leaves unused in the third and fourth byte
             tree.prependMainFunctionBody(t,
                     "iris_vBlockPos = vec3(vPosition.xyz);",

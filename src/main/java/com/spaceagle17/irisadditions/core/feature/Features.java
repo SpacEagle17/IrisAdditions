@@ -27,8 +27,18 @@ public final class Features {
             "Lets Distant Horizons show the real shapes of blocks such as plants and fences, with shaders which use its block textures. Needs Distant Horizons 3.4.0 or newer.",
             false)
             .includedSince(Mods.IRIS, "1.12.1")
-            .requiresMod(Mods.DISTANT_HORIZONS, "3.4.0")
-            .brokenSince(Mods.DISTANT_HORIZONS, "3.4.2");
+            .requiresMod(Mods.DISTANT_HORIZONS, "3.4.0");
+
+    // https://github.com/IrisShaders/Iris/pull/3577
+    public static final Feature DISTANT_HORIZONS_BLOCK_IDS = GROUP.register("distantHorizonsBlockIdsSupport",
+            "Lets shaders tell which block Distant Horizons terrain is made of, and which render pass it is in. Needs Distant Horizons 3.5.0 or newer. Changing this needs the shaders to be reloaded.",
+            false)
+            .requiresMod(Mods.DISTANT_HORIZONS, "3.4.2")
+            .definesOnlyWith("DISTANT_HORIZONS")
+            .shaderDefine("DISTANT_HORIZONS_EXTENDED_DATA")
+            .shaderDefine("DH_RENDER_PASS_OPAQUE", "0")
+            .shaderDefine("DH_RENDER_PASS_OPAQUE_WITHOUT_SSAO", "1")
+            .shaderDefine("DH_RENDER_PASS_TRANSPARENT", "2");
     *///?}
 
     // borrowed from EP mod lol
