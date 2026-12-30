@@ -9,6 +9,7 @@ import net.irisshaders.iris.compat.dh.DHCompatInternal;
 public final class DHNewVertexFormat {
     //? if <=26.2 {
     /*public static volatile int renderPass;
+    public static volatile int detailLevel;
     *///?}
 
     private DHNewVertexFormat() {}

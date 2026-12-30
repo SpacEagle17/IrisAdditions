@@ -31,4 +31,5 @@ Part of [Distant Horizons Block IDs](FEATURES.md#dh-block-ids), only in the `dh_
 | Uniform                                                                           | Define                           | Credit                                                                           |
 |-----------------------------------------------------------------------------------|----------------------------------|----------------------------------------------------------------------------------|
 | `int dhRenderPass`, `-1` for clouds and other generic objects                     | `DISTANT_HORIZONS_EXTENDED_DATA` | [Iris PR #3577](https://github.com/IrisShaders/Iris/pull/3577) by LarveyOfficial |
+| `int dhDetailLevel`, `0` is most detailed, higher levels less                     | `DISTANT_HORIZONS_EXTENDED_DATA` |                                                                                  |
 | `vec3 dhWaterAverageColor`, the water texture's average color, without biome tint | `DISTANT_HORIZONS_EXTENDED_DATA` | [Iris PR #3577](https://github.com/IrisShaders/Iris/pull/3577) by LarveyOfficial |

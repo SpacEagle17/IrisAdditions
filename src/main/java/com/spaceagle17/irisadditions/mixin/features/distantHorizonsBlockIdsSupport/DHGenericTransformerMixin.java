@@ -23,6 +23,7 @@ public abstract class DHGenericTransformerMixin {
     private static void irisAdditions$addBlockFallbacks(ASTParser t, TranslationUnit tree, Root root,
                                                         Parameters parameters, CallbackInfo ci) {
         root.replaceReferenceExpressions(t, "dhRenderPass", "-1");
+        root.replaceReferenceExpressions(t, "dhDetailLevel", "-1");
         if (!DHNewVertexFormat.isUsed()) return;
         if (parameters.type.glShaderType != ShaderType.VERTEX) return;
 

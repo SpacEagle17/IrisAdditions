@@ -35,6 +35,9 @@ public abstract class IrisLodRenderProgramMixin implements DHNewVertexFormatProg
     @Unique
     private int irisAdditions$renderPassSlot;
 
+    @Unique
+    private int irisAdditions$detailLevelSlot;
+
     // The units Distant Horizons binds them to, which the samplers of the shader pack must not take
     @ModifyArg(method = "<init>", at = @At(value = "INVOKE",
             target = "Lnet/irisshaders/iris/gl/program/ProgramSamplers;builder(ILjava/util/Set;)Lnet/irisshaders/iris/gl/program/ProgramSamplers$Builder;"))
@@ -47,6 +50,7 @@ public abstract class IrisLodRenderProgramMixin implements DHNewVertexFormatProg
         irisAdditions$quadsSlot = GL20C.glGetUniformLocation(id, "uQuadRecords") + 1;
         irisAdditions$modelTableSlot = GL20C.glGetUniformLocation(id, "uModelQuadTable") + 1;
         irisAdditions$renderPassSlot = GL20C.glGetUniformLocation(id, "dhRenderPass") + 1;
+        irisAdditions$detailLevelSlot = GL20C.glGetUniformLocation(id, "dhDetailLevel") + 1;
     }
 
     @Inject(method = "bind", at = @At("TAIL"))
@@ -54,6 +58,7 @@ public abstract class IrisLodRenderProgramMixin implements DHNewVertexFormatProg
         if (irisAdditions$quadsSlot != 0) GL20C.glUniform1i(irisAdditions$quadsSlot - 1, 4);
         if (irisAdditions$modelTableSlot != 0) GL20C.glUniform1i(irisAdditions$modelTableSlot - 1, 5);
         if (irisAdditions$renderPassSlot != 0) GL20C.glUniform1i(irisAdditions$renderPassSlot - 1, DHNewVertexFormat.renderPass);
+        if (irisAdditions$detailLevelSlot != 0) GL20C.glUniform1i(irisAdditions$detailLevelSlot - 1, DHNewVertexFormat.detailLevel);
     }
 
     @Override

@@ -10,8 +10,10 @@ import com.seibel.distanthorizons.api.interfaces.block.IDhApiBlockStateWrapper;
 import com.seibel.distanthorizons.api.interfaces.render.IDhApiBlazeTextureWrapper;
 import com.seibel.distanthorizons.api.interfaces.render.renderDef.*;
 import com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiGenericObjectVertexBufferContainer;
+import com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainBufferContainer;
 import com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainContainerUniformBufferWrapper;
 import com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiVertexBufferWrapper;
+import com.seibel.distanthorizons.api.objects.util.IDhApiReadOnlyList;
 import com.seibel.distanthorizons.coreapi.interfaces.dependencyInjection.IOverrideInjector;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.irisshaders.iris.shaderpack.materialmap.WorldRenderingSettings;
@@ -90,8 +92,23 @@ public final class DHRenderDefinition extends AbstractDhApiRenderDefinition {
         IDhApiTerrainRenderer renderer = wrapped().getTerrainRenderer();
         return (params, pass, buffers) -> {
             DHNewVertexFormat.renderPass = pass.ordinal();
-            renderer.render(params, pass, buffers);
+            renderer.render(params, pass, buffers == null ? null : new DetailLevelTracker(buffers));
         };
+    }
+
+    private record DetailLevelTracker(IDhApiReadOnlyList<? extends IDhApiTerrainBufferContainer> buffers)
+            implements IDhApiReadOnlyList<IDhApiTerrainBufferContainer> {
+        @Override
+        public IDhApiTerrainBufferContainer get(int index) {
+            IDhApiTerrainBufferContainer buffer = buffers.get(index);
+            DHNewVertexFormat.detailLevel = buffer.getDetailLevel();
+            return buffer;
+        }
+
+        @Override
+        public int size() {
+            return buffers.size();
+        }
     }
 
     @Override
