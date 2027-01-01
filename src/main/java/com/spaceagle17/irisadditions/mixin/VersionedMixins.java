@@ -20,15 +20,12 @@ public final class VersionedMixins {
         mixins.add("fixes.shaderPackCrashFix.SodiumCoreTransformerMixin");
         mixins.add("features.programBackports.IrisChunkProgramOverridesMixin");
         mixins.add("features.programBackports.IrisRenderingPipelineAccessor");
-        mixins.add("features.programBackports.ProgramIdMixin");
-        mixins.add("features.programBackports.ShaderKeyMixin");
         mixins.add("features.programBackports.ShaderMapMixin");
         mixins.add("features.programBackports.SodiumTerrainPipelineAccessor");
         mixins.add("features.programBackports.SodiumTerrainPipelineMixin");
         mixins.add("features.skyAndWeatherProperties.FeatureFlagsMixin");
         mixins.add("features.skyAndWeatherProperties.IrisRenderingPipelineMixin");
         mixins.add("features.skyAndWeatherProperties.LevelRendererMixin");
-        mixins.add("features.skyAndWeatherProperties.ShaderPackAccessor");
         mixins.add("fixes.blockAtlasMipmapsFix.CustomTextureManagerMixin");
         mixins.add("features.parallelShaderCompile.ParametersMixin");
         mixins.add("features.parallelShaderCompile.TriMixin");
@@ -40,7 +37,8 @@ public final class VersionedMixins {
         *///?}
 
         //? if <1.21.2 {
-        /*mixins.add("features.parallelShaderCompile.IrisRenderingPipelineMixin");
+        /*mixins.add("features.programBackports.GameRendererMixin");
+        mixins.add("features.parallelShaderCompile.IrisRenderingPipelineMixin");
         mixins.add("fixes.staleItemIdFix.ItemRendererMixin");
         *///?}
 
@@ -104,6 +102,14 @@ public final class VersionedMixins {
         //? if >=1.21.2 <=1.21.11 {
         /*mixins.add("features.programBackports.BlockTranslucentMixin");
         *///?}
+
+        //? if >=1.21.2 <1.21.5 {
+        /*mixins.add("features.programBackports.ShaderManagerMixin");
+        *///?}
+
+        //? if >=1.21.5 {
+        mixins.add("features.programBackports.IrisPipelinesMixin");
+        //?}
 
         //? if >=1.21.2 <1.21.6 {
         /*mixins.add("fixes.hideGUIButtonFadeFix.ShaderPackOptionListMixin");

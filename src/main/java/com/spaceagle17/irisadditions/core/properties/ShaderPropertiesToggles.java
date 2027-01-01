@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/b3d90097e2d78dfd0bd9c2094063bbf3881085c7
 // https://github.com/IrisShaders/Iris/commit/6a7223b03cac0f9c3d65d9f0650cb02df99bf505
+// https://github.com/IrisShaders/Iris/pull/3475
 public final class ShaderPropertiesToggles {
     public static final ShaderPropertiesToggles ALL = new ShaderPropertiesToggles();
 
@@ -15,8 +16,11 @@ public final class ShaderPropertiesToggles {
     public boolean stars = true;
     public boolean weather = true;
     public boolean weatherParticles = true;
+    public boolean beaconBeamShadow = false;
 
     public void read(String key, String value) {
+        readBoolean(key, value, "beacon.beam.shadow", bool -> beaconBeamShadow = bool);
+
         //? if <1.20.5 {
         /*readBoolean(key, value, "stars", bool -> stars = bool);
         readBoolean(key, value, "sky", bool -> sky = bool);
@@ -33,7 +37,6 @@ public final class ShaderPropertiesToggles {
         *///?}
     }
 
-    @SuppressWarnings("unused")
     private static void readBoolean(String key, String value, String expectedKey, Consumer<Boolean> handler) {
         if (!expectedKey.equals(key)) return;
 

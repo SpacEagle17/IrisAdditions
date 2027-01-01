@@ -32,6 +32,7 @@ import java.util.function.Function;
 // https://github.com/IrisShaders/Iris/commit/a595c7c4d666ed9793a3e8d257e17132ce0f24b6
 // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
 // https://github.com/IrisShaders/Iris/commit/74aba8ae151b76ec2a5b7de7e9307f13e04d5667
+// https://github.com/IrisShaders/Iris/pull/3475
 // Oculus reads a fixed list of programs, so these are read next to it
 @Mixin(value = ProgramSet.class, remap = false)
 public abstract class ProgramSetMixin {
@@ -51,7 +52,7 @@ public abstract class ProgramSetMixin {
                                             @Local(argsOnly = true) ShaderProperties properties, @Local(argsOnly = true) ShaderPack pack) {
         if (Features.PROGRAM_BACKPORTS.isEnabled()) {
             boolean readTesselation = pack.hasFeature(FeatureFlags.TESSELLATION_SHADERS);
-            for (String name : new String[]{"ShadowSolid", "ShadowCutout", "ShadowWater", "ShadowEntities", "ShadowBlock", "Lightning", "DhGeneric"}) {
+            for (String name : new String[]{"ShadowSolid", "ShadowCutout", "ShadowWater", "ShadowEntities", "ShadowBlock", "Lightning", "DhGeneric", "ShadowBeaconBeam", "ShadowEnergySwirl", "EnergySwirl"}) {
                 ProgramId id = ProgramId.valueOf(name);
                 BlendModeOverride blend = id.getGroup() == ProgramGroup.Shadow ? BlendModeOverride.OFF : null;
                 irisAdditions$programs.put(id, readProgramSource(directory, sourceProvider, id.getSourceName(), programSet, properties, blend, readTesselation));

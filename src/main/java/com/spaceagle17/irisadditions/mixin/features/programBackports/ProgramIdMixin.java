@@ -1,7 +1,6 @@
 package com.spaceagle17.irisadditions.mixin.features.programBackports;
 
-//? if <1.20.5 {
-/*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.irisshaders.iris.gl.blending.BlendModeOverride;
 import net.irisshaders.iris.shaderpack.loading.ProgramGroup;
 import net.irisshaders.iris.shaderpack.loading.ProgramId;
@@ -17,6 +16,7 @@ import java.util.List;
 // Adapted from Iris by IMS (LGPL-3.0), changed for IrisAdditions in 2026. See 3rd_party_licenses/Iris-LGPL-3.0.txt
 // https://github.com/IrisShaders/Iris/commit/a595c7c4d666ed9793a3e8d257e17132ce0f24b6
 // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
+// https://github.com/IrisShaders/Iris/pull/3475
 @Mixin(value = ProgramId.class, remap = false)
 public abstract class ProgramIdMixin {
     @Invoker("<init>")
@@ -28,20 +28,23 @@ public abstract class ProgramIdMixin {
     @ModifyReturnValue(method = "$values", at = @At("RETURN"))
     private static ProgramId[] irisAdditions$addPrograms(ProgramId[] original) {
         List<ProgramId> programs = new ArrayList<>(Arrays.asList(original));
-        irisAdditions$add(programs, "ShadowWater", ProgramGroup.Shadow, "water", ProgramId.Shadow, BlendModeOverride.OFF);
-        irisAdditions$add(programs, "ShadowEntities", ProgramGroup.Shadow, "entities", ProgramId.Shadow, BlendModeOverride.OFF);
-        irisAdditions$add(programs, "ShadowBlock", ProgramGroup.Shadow, "block", ProgramId.Shadow, BlendModeOverride.OFF);
-        irisAdditions$add(programs, "Lightning", ProgramGroup.Gbuffers, "lightning", ProgramId.Entities, null);
+        irisAdditions$add(programs, "ShadowWater", ProgramGroup.Shadow, "water", "Shadow", BlendModeOverride.OFF);
+        irisAdditions$add(programs, "ShadowEntities", ProgramGroup.Shadow, "entities", "Shadow", BlendModeOverride.OFF);
+        irisAdditions$add(programs, "ShadowBlock", ProgramGroup.Shadow, "block", "Shadow", BlendModeOverride.OFF);
+        irisAdditions$add(programs, "Lightning", ProgramGroup.Gbuffers, "lightning", "Entities", null);
+        irisAdditions$add(programs, "ShadowBeaconBeam", ProgramGroup.Shadow, "beaconbeam", "ShadowEntities", BlendModeOverride.OFF);
+        irisAdditions$add(programs, "ShadowEnergySwirl", ProgramGroup.Shadow, "energy_swirl", "ShadowEntities", BlendModeOverride.OFF);
+        irisAdditions$add(programs, "EnergySwirl", ProgramGroup.Gbuffers, "energy_swirl", "Entities", null);
         return programs.toArray(new ProgramId[0]);
     }
 
     // Some versions have some of them already
     @Unique
     private static void irisAdditions$add(List<ProgramId> programs, String enumName, ProgramGroup group, String name,
-                                          ProgramId fallback, BlendModeOverride blend) {
-        if (programs.stream().noneMatch(program -> program.name().equals(enumName))) {
-            programs.add(irisAdditions$create(enumName, programs.size(), group, name, fallback, blend));
-        }
+                                          String fallbackName, BlendModeOverride blend) {
+        if (programs.stream().anyMatch(program -> program.name().equals(enumName))) return;
+
+        ProgramId fallback = programs.stream().filter(program -> program.name().equals(fallbackName)).findFirst().orElseThrow();
+        programs.add(irisAdditions$create(enumName, programs.size(), group, name, fallback, blend));
     }
 }
-*///?}

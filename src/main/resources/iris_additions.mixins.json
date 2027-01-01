@@ -8,6 +8,10 @@
     "defineInjection.StandardMacrosMixin",
     "features.dropSettingsInSelectionScreen.ShaderPackScreenMixin",
     "features.entityIdBackports.EnderDragonRendererMixin",
+    "features.programBackports.BeaconRendererMixin",
+    "features.programBackports.ProgramIdMixin",
+    "features.programBackports.ShaderKeyMixin",
+    "features.programBackports.ShadowRenderingStateMixin",
     "features.scrollingPackNames.ShaderPackEntryMixin",
     "features.shaderSettingsInScreenshots.NativeImageMixin",
     "features.shaderSettingsInScreenshots.ScreenshotMixin",
@@ -18,6 +22,7 @@
     "fixes.hideGUIMenuJumpFix.ShaderPackScreenMixin",
     "fixes.idMapEmptyEntryFix.IdMapMixin",
     "fixes.selectedPackCenteredFix.ShaderPackSelectionListMixin",
+    "shaderProperties.ShaderPackAccessor",
     "shaderProperties.ShaderPropertiesMixin",
     "startup.MainMixin",
     "uniforms.CommonUniformsMixin"

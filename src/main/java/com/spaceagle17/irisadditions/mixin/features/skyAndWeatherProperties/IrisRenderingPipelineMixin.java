@@ -4,6 +4,7 @@ package com.spaceagle17.irisadditions.mixin.features.skyAndWeatherProperties;
 /*import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.spaceagle17.irisadditions.core.feature.Features;
 import com.spaceagle17.irisadditions.core.properties.ShaderPropertiesToggles;
+import com.spaceagle17.irisadditions.mixin.shaderProperties.ShaderPackAccessor;
 import net.irisshaders.iris.pathways.HorizonRenderer;
 import net.irisshaders.iris.pipeline.IrisRenderingPipeline;
 import net.irisshaders.iris.shaderpack.ShaderPack;
