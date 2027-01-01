@@ -96,6 +96,7 @@ public final class VersionedMixins {
         mixins.add("features.realtimeSettings.SliderElementWidgetMixin");
         mixins.add("features.realtimeSettings.StringElementWidgetMixin");
         mixins.add("fixes.dhWaterCullingFix.LodRendererEventsMixin");
+        mixins.add("fixes.dhLodDepthFix.DHCompatInternalMixin");
         mixins.add("features.dhCloudRenderStage.IrisGenericRenderProgramMixin");
         *///?}
 
@@ -199,6 +200,7 @@ public final class VersionedMixins {
         //? if >=26.3 {
         mixins.add("features.entityIdBackports.SubmitNodeCollectionMixin");
         mixins.add("features.dhCloudRenderStage.DHCompatInternalMixin");
+        mixins.add("fixes.dhLodDepthFix.RenderTargetsMixin");
         mixins.add("uniforms.isChangingRealtimeSetting.RealtimeSettingsMixin");
         mixins.add("uniforms.isChangingRealtimeSetting.ShaderPackScreenAccessor");
         //?}

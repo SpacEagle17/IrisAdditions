@@ -12,6 +12,13 @@ public final class Fixes {
             false)
             .includedSince(Mods.IRIS, "1.12.1");
 
+    // https://github.com/IrisShaders/Iris/pull/3600
+    public static final Feature DH_LOD_DEPTH = GROUP.register("dhLodDepthFix",
+            "Fixes Distant Horizons terrain drawing over nearby blocks",
+            false)
+            .requiresMod(Mods.DISTANT_HORIZONS, "2.0.0")
+            .includedSince(Mods.IRIS, "1.12.6");
+
     // Thanks to GeForceLegend for finding this bug fix! https://github.com/IrisShaders/Iris/pull/3246
     public static final Feature AT_MID_BLOCK_HIGH_COORDINATES = GROUP.register("atMidBlockHighCoordinatesFix",
             "Fixes the shader attribute at_midBlock breaking at high coordinates. Changing this needs the shaders and chunks to be reloaded.",
