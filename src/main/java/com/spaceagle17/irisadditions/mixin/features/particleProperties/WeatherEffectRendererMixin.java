@@ -22,6 +22,18 @@ public abstract class WeatherEffectRendererMixin {
     }
     //?}
 
+    //? if >=1.21.5 {
+    @Inject(method = "render*", at = @At("HEAD"))
+    private void irisAdditions$enterVanillaRender(CallbackInfo ci) {
+        ParticleFormat.enterVanillaRender();
+    }
+
+    @Inject(method = "render*", at = @At("RETURN"))
+    private void irisAdditions$exitVanillaRender(CallbackInfo ci) {
+        ParticleFormat.exitVanillaRender();
+    }
+    //?}
+
     // Rain is always prepared first and snow second
     @Inject(method = ParticleTargets.WEATHER_METHOD, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/WeatherEffectRenderer;" + ParticleTargets.WEATHER_INSTANCES, ordinal = 0))
     private void irisAdditions$setRainId(CallbackInfo ci) {

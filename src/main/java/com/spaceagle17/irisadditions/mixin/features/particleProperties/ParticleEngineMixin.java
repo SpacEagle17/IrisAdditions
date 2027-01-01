@@ -22,6 +22,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+//? if >=1.21.5 <1.21.9 {
+/*import com.spaceagle17.irisadditions.particles.ParticleFormat;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+*///?}
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ParticleEngine.class)
@@ -45,6 +49,18 @@ public abstract class ParticleEngineMixin {
         }
         particle.irisAdditions$setParticleId(ParticleIds.packed(type, options instanceof BlockParticleOption block ? block.getState() : null));
     }
+
+    //? if >=1.21.5 <1.21.9 {
+    /*@Inject(method = ParticleTargets.PARTICLE_RENDER, at = @At("HEAD"))
+    private static void irisAdditions$enterVanillaRender(CallbackInfo ci) {
+        ParticleFormat.enterVanillaRender();
+    }
+
+    @Inject(method = ParticleTargets.PARTICLE_RENDER, at = @At("RETURN"))
+    private static void irisAdditions$exitVanillaRender(CallbackInfo ci) {
+        ParticleFormat.exitVanillaRender();
+    }
+    *///?}
 
     //? if <1.21.9 {
     /*@WrapOperation(method = ParticleTargets.PARTICLE_RENDER, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/Particle;render(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/client/Camera;F)V"))

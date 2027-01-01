@@ -147,10 +147,6 @@ public final class VersionedMixins {
         mixins.add("features.particleProperties.TerrainParticleMixin");
         mixins.add("features.particleProperties.VanillaTransformerMixin");
 
-        //? if >=1.21.6 {
-        mixins.add("features.particleProperties.ByteBufferBuilderAccessor");
-        //?}
-
         //? if <1.21.2 {
         /*mixins.add("features.particleProperties.LevelRendererMixin");
         *///?}
@@ -161,6 +157,7 @@ public final class VersionedMixins {
 
         //? if >=26.2 {
         mixins.add("features.particleProperties.StagedVertexBufferMixin");
+        mixins.add("features.particleProperties.QuadParticleFeatureRendererMixin");
         //?}
 
         //? if >=1.21.9 {
@@ -172,8 +169,13 @@ public final class VersionedMixins {
         /*mixins.add("features.particleProperties.QuadParticleRenderStateMixin");
         *///?}
 
+        //? if >=1.21.5 <1.21.9 {
+        /*mixins.add("features.particleProperties.BufferSegmentRendererMixin");
+        *///?}
+
         //? if >=1.21.5 <26.2 {
         /*mixins.add("features.particleProperties.RenderPipelineFormatMixin");
+        mixins.add("features.particleProperties.RenderTypeMixin");
         *///?}
 
         //? if >=26.2 <26.3 {
@@ -185,6 +187,7 @@ public final class VersionedMixins {
 
         //? if >=26.3 {
         mixins.add("features.particleProperties.IrisVertexFormatsMixin");
+        mixins.add("features.particleProperties.IrisPipelinesMixin");
         //?}
 
         //? if >=26.3 {

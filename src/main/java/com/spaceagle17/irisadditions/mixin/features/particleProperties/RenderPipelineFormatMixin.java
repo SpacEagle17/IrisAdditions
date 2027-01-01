@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class RenderPipelineFormatMixin {
     @Inject(method = "getVertexFormat", at = @At("RETURN"), cancellable = true)
     private void irisAdditions$extendParticle(CallbackInfoReturnable<VertexFormat> cir) {
-        if (Features.PARTICLE_PROPERTIES.isEnabled() && Iris.isPackInUseQuick() && ImmediateState.renderWithExtendedVertexFormat
+        if (ParticleFormat.isVanillaRender() && Features.PARTICLE_PROPERTIES.isEnabled() && Iris.isPackInUseQuick() && ImmediateState.renderWithExtendedVertexFormat
             && ImmediateState.isRenderingLevel && DefaultVertexFormat.PARTICLE.equals(cir.getReturnValue())) {
             cir.setReturnValue(ParticleFormat.PARTICLE);
         }

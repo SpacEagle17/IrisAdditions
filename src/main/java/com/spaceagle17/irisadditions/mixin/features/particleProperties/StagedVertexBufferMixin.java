@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(StagedVertexBuffer.class)
 public abstract class StagedVertexBufferMixin {
-    // The draw has to use the same format as the builder, which BufferBuilderMixin extends for particles.
+    // The draw has to use the same format as the builder, so both are extended here.
     @ModifyVariable(method = "appendDraw(" + ParticleTargets.VERTEX_FORMAT + ParticleTargets.TOPOLOGY + "Lcom/mojang/blaze3d/vertex/VertexSorting;)Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;", at = @At("HEAD"), argsOnly = true)
     private VertexFormat irisAdditions$extendParticleFormat(VertexFormat format) {
-        return DefaultVertexFormat.PARTICLE.equals(format) && ParticleFormat.shouldExtend() ? ParticleFormat.PARTICLE : format;
+        return ParticleFormat.isVanillaRender() && DefaultVertexFormat.PARTICLE.equals(format) && ParticleFormat.shouldExtend() ? ParticleFormat.PARTICLE : format;
     }
 }
 //?}

@@ -36,7 +36,7 @@ public abstract class RenderPipelineMixin {
 
     @Unique
     private static boolean irisAdditions$shouldExtend() {
-        return Features.PARTICLE_PROPERTIES.isEnabled() && Iris.isPackInUseQuick() && ImmediateState.isRenderingLevel;
+        return ParticleFormat.isVanillaRender() && Features.PARTICLE_PROPERTIES.isEnabled() && Iris.isPackInUseQuick() && ImmediateState.isRenderingLevel;
     }
 }
 *///?}

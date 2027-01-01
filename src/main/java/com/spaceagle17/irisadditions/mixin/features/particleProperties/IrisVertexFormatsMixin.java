@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class IrisVertexFormatsMixin {
     @ModifyReturnValue(method = "extend", at = @At("RETURN"))
     private static VertexFormat irisAdditions$extendParticle(VertexFormat extended, RenderPipeline pipeline, VertexFormat format) {
-        return DefaultVertexFormat.PARTICLE.equals(format) && Features.PARTICLE_PROPERTIES.isEnabled() ? ParticleFormat.PARTICLE : extended;
+        return ParticleFormat.isVanillaRender() && DefaultVertexFormat.PARTICLE.equals(format) && Features.PARTICLE_PROPERTIES.isEnabled() ? ParticleFormat.PARTICLE : extended;
     }
 }
 //?}

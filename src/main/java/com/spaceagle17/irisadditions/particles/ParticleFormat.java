@@ -22,6 +22,8 @@ public final class ParticleFormat {
     //? if <26.2 {
     /*public static final VertexFormatElement ELEMENT;
     *///?}
+    // Above 0 while Minecraft renders its own particles or weather, so the buffers of other mods stay vanilla
+    private static int vanillaRender;
 
     static {
         //? if >=26.2 {
@@ -56,6 +58,29 @@ public final class ParticleFormat {
     }
 
     private ParticleFormat() {}
+
+    public static boolean isVanillaRender() {
+        return vanillaRender > 0;
+    }
+
+    public static void enterVanillaRender() {
+        vanillaRender++;
+    }
+
+    public static void exitVanillaRender() {
+        vanillaRender--;
+    }
+
+    // A mesh which is already built has to be drawn in the format it was built with
+    public static void drawAsBuilt(VertexFormat format, Runnable draw) {
+        int old = vanillaRender;
+        vanillaRender = isParticle(format) ? 1 : 0;
+        try {
+            draw.run();
+        } finally {
+            vanillaRender = old;
+        }
+    }
 
     //? if >=26.1 <26.2 {
     /*// Taken from the top so it never meets the IDs other mods take from the bottom

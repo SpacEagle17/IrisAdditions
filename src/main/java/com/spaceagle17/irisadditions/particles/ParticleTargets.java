@@ -33,5 +33,11 @@ public final class ParticleTargets {
     public static final String QUAD_STATE_CLASS = "net.minecraft.client.renderer.state.QuadParticleRenderState";
     *///?}
 
+    //? if >=1.21.11 {
+    public static final String RENDER_TYPE_CLASS = "net.minecraft.client.renderer.rendertype.RenderType";
+    //?} else {
+    /*public static final String RENDER_TYPE_CLASS = "net.minecraft.client.renderer.RenderType$CompositeRenderType";
+    *///?}
+
     private ParticleTargets() {}
 }
