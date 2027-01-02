@@ -162,6 +162,10 @@ public final class VersionedMixins {
         mixins.add("features.particleProperties.WeatherEffectRendererMixin");
         //?}
 
+        //? if >=26.1 {
+        mixins.add("fixes.dhTextureOutlineFix.DHTerrainTransformerMixin");
+        //?}
+
         //? if >=26.2 {
         mixins.add("features.particleProperties.StagedVertexBufferMixin");
         mixins.add("features.particleProperties.QuadParticleFeatureRendererMixin");

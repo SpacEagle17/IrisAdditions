@@ -53,15 +53,15 @@ public abstract class DHTerrainTransformerMixin {
                             default: return vec2(1.0 - pos.z, 1.0 - pos.y); // east
                         }
                     }""",
-                    "vec2 dh_blockFaceUv() { return irisAdditions_faceUv(fract(iris_vBlockPos)); }",
+                    "vec2 dh_blockFaceUv() { return irisAdditions_faceUv(iris_vBlockPos); }",
                     // The mip level comes from the position without fract(), which jumps at every block edge
                     // and would draw lines there. Distant Horizons itself does the same
                     """
                     vec4 dh_sampleTexture() {
                         vec2 atlasSize = vec2(textureSize(dhBlockAtlas, 0));
                         vec2 tileOrigin = vec2(float(iris_TexId.x % 256u), float(iris_TexId.x / 256u)) * 16.0;
-                        vec2 uv = (tileOrigin + dh_blockFaceUv() * 16.0) / atlasSize;
-                        vec2 smoothUv = irisAdditions_faceUv(iris_vBlockPos) * 16.0 / atlasSize;
+                        vec2 uv = (tileOrigin + fract(dh_blockFaceUv()) * 16.0) / atlasSize;
+                        vec2 smoothUv = dh_blockFaceUv() * 16.0 / atlasSize;
                         return textureGrad(dhBlockAtlas, uv, dFdx(smoothUv), dFdy(smoothUv));
                     }""");
         }
