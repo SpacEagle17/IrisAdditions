@@ -31,13 +31,13 @@ public final class ShaderDefines {
     }
 
     public static void addDefines(Consumer<String> defineKey, BiConsumer<String, String> defineKeyValue,
-                                  Predicate<String> isDefinedByIris, List<String> uniformDefines) {
-        addDefines(defineKey, defineKeyValue, isDefinedByIris, uniformDefines, FeatureGroups.all());
+                                  Predicate<String> isDefinedByIris, List<String> backportDefines) {
+        addDefines(defineKey, defineKeyValue, isDefinedByIris, backportDefines, FeatureGroups.all());
     }
 
     // Tests pass their own features
     static void addDefines(Consumer<String> defineKey, BiConsumer<String, String> defineKeyValue,
-                           Predicate<String> isDefinedByIris, List<String> uniformDefines, List<FeatureGroup> groups) {
+                           Predicate<String> isDefinedByIris, List<String> backportDefines, List<FeatureGroup> groups) {
         try {
             defineKey.accept("IS_IRIS_ADDITIONS");
             debugLog("Adding IS_IRIS_ADDITIONS define");
@@ -64,7 +64,7 @@ public final class ShaderDefines {
                     });
                 }
             }
-            add(defineKey, uniformDefines);
+            add(defineKey, backportDefines);
 
             if (!injectionLogged) {
                 injectionLogged = true;

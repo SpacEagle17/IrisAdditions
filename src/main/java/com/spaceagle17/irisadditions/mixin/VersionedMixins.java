@@ -13,14 +13,14 @@ public final class VersionedMixins {
         // One block per condition, ordered by version and then by loader
 
         //? if <1.20.5 {
-        /*mixins.add("features.entityIdBackports.EntityRenderDispatcherMixin");
-        mixins.add("features.entityIdBackports.EntityRendererMixin");
+        /*mixins.add("features.entityIdBackports.current_player.EntityRenderDispatcherMixin");
+        mixins.add("features.entityIdBackports.name_tag.EntityRendererMixin");
         mixins.add("features.hideGUIKeybind.ShaderPackScreenMixin");
         mixins.add("fixes.midTexCoordFix.SodiumCoreTransformerMixin");
         mixins.add("fixes.shaderPackCrashFix.SodiumCoreTransformerMixin");
         mixins.add("features.programBackports.IrisChunkProgramOverridesMixin");
         mixins.add("features.programBackports.IrisRenderingPipelineAccessor");
-        mixins.add("features.programBackports.ShaderMapMixin");
+        mixins.add("features.programBackports.shadow_block.ShaderMapMixin");
         mixins.add("features.programBackports.SodiumTerrainPipelineAccessor");
         mixins.add("features.programBackports.SodiumTerrainPipelineMixin");
         mixins.add("features.skyAndWeatherProperties.FeatureFlagsMixin");
@@ -101,7 +101,7 @@ public final class VersionedMixins {
         *///?}
 
         //? if >=1.21.2 <=1.21.11 {
-        /*mixins.add("features.programBackports.BlockTranslucentMixin");
+        /*mixins.add("features.programBackports.gbuffers_block_translucent.BlockTranslucentMixin");
         *///?}
 
         //? if >=1.21.2 <1.21.5 {
@@ -133,11 +133,11 @@ public final class VersionedMixins {
         //?}
 
         //? if >=1.21.9 {
-        mixins.add("features.entityIdBackports.ShadowFeatureRendererMixin");
+        mixins.add("features.entityIdBackports.entity_shadow.ShadowFeatureRendererMixin");
         //?}
 
         //? if >=1.21.9 <=1.21.11 {
-        /*mixins.add("features.entityIdBackports.NameTagFeatureRendererMixin");
+        /*mixins.add("features.entityIdBackports.name_tag.NameTagFeatureRendererMixin");
         *///?}
 
         //? if >=1.21.9 <=26.2 {
@@ -202,7 +202,7 @@ public final class VersionedMixins {
         //?}
 
         //? if >=26.3 {
-        mixins.add("features.entityIdBackports.SubmitNodeCollectionMixin");
+        mixins.add("features.entityIdBackports.name_tag.SubmitNodeCollectionMixin");
         mixins.add("features.dhCloudRenderStage.DHCompatInternalMixin");
         mixins.add("fixes.dhLodDepthFix.RenderTargetsMixin");
         mixins.add("uniforms.isChangingRealtimeSetting.RealtimeSettingsMixin");

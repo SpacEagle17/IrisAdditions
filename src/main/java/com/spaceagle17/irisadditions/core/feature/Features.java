@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.core.feature;
 
 import com.spaceagle17.irisadditions.core.Mods;
+import com.spaceagle17.irisadditions.core.program.BackportedPrograms;
 import com.spaceagle17.irisadditions.core.uniform.BackportedUniforms;
 
 // New and backported features
@@ -146,14 +147,15 @@ public final class Features {
     // Which versions get a uniform is decided per uniform, see BackportedUniforms
     public static final Feature UNIFORM_BACKPORTS = GROUP.register("uniformBackports",
             "Adds shader uniforms of newer Iris versions. Changing this needs the shaders to be reloaded.", false)
-            .includedWhen(BackportedUniforms::allInIris);
+            .includedWhen(BackportedUniforms.INSTANCE::allIncluded);
 
-    // Which versions get an entity ID is decided per ID, see ShaderEntityIds
+    // Which versions get an entity ID is decided per ID, see BackportedEntityIds
     public static final Feature ENTITY_ID_BACKPORTS = GROUP.register("entityIdBackports",
             "Lets shaders recognise more things, such as name tags or the death rays of the Ender Dragon. Changing this needs the shaders to be reloaded.",
             false)
             .shaderDefine("IRIS_ADDITIONS_ENTITY_ID_BACKPORTS");
 
+    // Which versions get a program is decided per program, see BackportedPrograms
     // https://github.com/IrisShaders/Iris/commit/a595c7c4d666ed9793a3e8d257e17132ce0f24b6
     // https://github.com/IrisShaders/Iris/commit/e67ca5a310d936406d234289cd791a0be762f5c2
     // https://github.com/IrisShaders/Iris/commit/db37a125d14cc53b666e33421e5885415e839770
@@ -168,7 +170,7 @@ public final class Features {
             *///?} else {
             .requiresMod(Mods.IRIS, "1.7.2")
             //?}
-            .includedSince(Mods.IRIS, "1.12.6")
+            .includedWhen(BackportedPrograms.INSTANCE::allIncluded)
             .shaderDefine("IRIS_ADDITIONS_PROGRAM_BACKPORTS");
 
     // From 26.3 on Iris compiles another way

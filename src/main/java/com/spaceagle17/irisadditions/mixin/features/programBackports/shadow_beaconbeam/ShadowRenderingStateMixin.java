@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.features.programBackports;
+package com.spaceagle17.irisadditions.mixin.features.programBackports.shadow_beaconbeam;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.spaceagle17.irisadditions.programs.BeaconBeamShadow;

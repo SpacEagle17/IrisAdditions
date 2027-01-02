@@ -110,12 +110,6 @@ newCall();
 2. Put its mixins in `mixin/features/<id>/` or `mixin/fixes/<id>/` and list them in `iris_additions.mixins.json` (version specific ones in `VersionedMixins.java`)
 3. Document it in `docs/FEATURES.md` or `docs/FIXES.md`, and shader defines in `docs/DEFINES.md`
 
-### Adding a uniform
-Add it to a class in `uniforms/`, register that in `ShaderUniforms.java` and document it in `docs/UNIFORMS.md`. The define comes by itself
-
-### Adding an entity ID
-Add it to `entityids/ShaderEntityIds.java` with the versions which need it, hook where it is drawn in `mixin/features/entityIdBackports/` and document it in `docs/ENTITY_IDS.md`
-
 ### Adding a Minecraft version
 Add it to `settings.gradle.kts` and `stonecutter.properties.toml`, copy a close folder in `versions/`, then run `./gradlew buildAll` to see what breaks
 

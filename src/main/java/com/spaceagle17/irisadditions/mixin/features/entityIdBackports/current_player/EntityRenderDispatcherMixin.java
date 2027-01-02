@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.features.entityIdBackports;
+package com.spaceagle17.irisadditions.mixin.features.entityIdBackports.current_player;
 
 //? if <1.20.5 {
 /*import com.spaceagle17.irisadditions.entityids.ShaderEntityIds;

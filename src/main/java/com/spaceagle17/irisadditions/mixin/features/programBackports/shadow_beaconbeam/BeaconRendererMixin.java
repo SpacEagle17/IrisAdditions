@@ -1,6 +1,6 @@
-package com.spaceagle17.irisadditions.mixin.features.programBackports;
+package com.spaceagle17.irisadditions.mixin.features.programBackports.shadow_beaconbeam;
 
-import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.core.program.BackportedPrograms;
 import com.spaceagle17.irisadditions.core.properties.ShaderPropertiesToggles;
 import com.spaceagle17.irisadditions.mixin.shaderProperties.ShaderPackAccessor;
 import com.spaceagle17.irisadditions.programs.BeaconBeamShadow;
@@ -31,7 +31,7 @@ public abstract class BeaconRendererMixin {
             at = @At("HEAD"))
     //?}
     private static void irisAdditions$keepShadowBeam(CallbackInfo ci) {
-        BeaconBeamShadow.keepBeam = Features.PROGRAM_BACKPORTS.isEnabled()
+        BeaconBeamShadow.keepBeam = BackportedPrograms.INSTANCE.isNeeded("shadow_beaconbeam")
                 && ShadowRenderingState.areShadowsCurrentlyBeingRendered()
                 && Iris.getCurrentPack().map(pack -> {
                     Object properties = ((ShaderPackAccessor) pack).irisAdditions$getShaderProperties();

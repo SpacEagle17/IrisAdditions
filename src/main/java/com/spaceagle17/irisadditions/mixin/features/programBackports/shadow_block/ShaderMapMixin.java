@@ -1,8 +1,8 @@
-package com.spaceagle17.irisadditions.mixin.features.programBackports;
+package com.spaceagle17.irisadditions.mixin.features.programBackports.shadow_block;
 
 //? if <1.20.5 {
 /*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.core.program.BackportedPrograms;
 import com.spaceagle17.irisadditions.programs.ShadowVariants;
 import net.irisshaders.iris.Iris;
 import net.irisshaders.iris.pipeline.WorldRenderingPhase;
@@ -28,7 +28,7 @@ public abstract class ShaderMapMixin {
     // The entity shadow shader is built again with shadow_block, getShader uses that copy while block entities are drawn
     @Inject(method = "<init>", at = @At("TAIL"))
     private void irisAdditions$createShadowBlock(Function<ShaderKey, ShaderInstance> factory, CallbackInfo ci) {
-        if (!Features.PROGRAM_BACKPORTS.isEnabled()) return;
+        if (!BackportedPrograms.INSTANCE.isNeeded("shadow_block")) return;
 
         ShadowVariants.buildingBlock = true;
         try {

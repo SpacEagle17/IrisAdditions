@@ -4,9 +4,6 @@ import com.spaceagle17.irisadditions.core.uniform.UniformBackports;
 import net.irisshaders.iris.gl.uniform.DynamicUniformHolder;
 import net.irisshaders.iris.gl.uniform.UniformHolder;
 
-import java.util.List;
-import java.util.stream.Stream;
-
 public final class ShaderUniforms {
     private static final UniformBackports<UniformHolder> BACKPORTS = new UniformBackports<>();
     private static final UniformBackports<DynamicUniformHolder> DYNAMIC_BACKPORTS = new UniformBackports<>();
@@ -47,9 +44,5 @@ public final class ShaderUniforms {
 
     public static void addDynamicUniforms(DynamicUniformHolder uniforms) {
         DYNAMIC_BACKPORTS.addTo(uniforms);
-    }
-
-    public static List<String> defines() {
-        return Stream.concat(BACKPORTS.defines().stream(), DYNAMIC_BACKPORTS.defines().stream()).toList();
     }
 }

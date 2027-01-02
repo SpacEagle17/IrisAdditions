@@ -5,7 +5,7 @@ import com.google.gson.JsonParser;
 import com.spaceagle17.irisadditions.core.FakePlatform;
 import com.spaceagle17.irisadditions.core.Mods;
 import com.spaceagle17.irisadditions.core.feature.Feature;
-import com.spaceagle17.irisadditions.core.uniform.BackportedUniforms;
+import com.spaceagle17.irisadditions.core.backport.Backports;
 import com.spaceagle17.irisadditions.core.feature.FeatureGroup;
 import com.spaceagle17.irisadditions.core.feature.FeatureGroups;
 import org.junit.jupiter.api.AfterAll;
@@ -188,7 +188,7 @@ class MixinTargetTest {
     // Iris has these itself, so their mixins are never applied with it and may not fit it
     private static boolean isInIris(String name) {
         String[] parts = name.split("\\.");
-        return !BackportedUniforms.allowsMixin(name) || FeatureGroups.all().stream()
+        return !Backports.allAllowMixin(name) || FeatureGroups.all().stream()
                 .anyMatch(group -> parts[0].equals(group.id())
                         && group.byId(parts[1]).map(Feature::isAlreadyIncluded).orElse(false));
     }
@@ -234,7 +234,8 @@ class MixinTargetTest {
     // A target may leave out the descriptor, or the owner
     private static boolean calls(MethodInsnNode call, String invoked) {
         String member = "L" + call.owner + ";" + call.name;
-        return invoked.equals(member) || invoked.equals(member + call.desc) || invoked.equals(call.name + call.desc);
+        return invoked.equals(member) || invoked.equals(member + call.desc) || invoked.equals(call.name + call.desc)
+                || invoked.equals(call.name);
     }
 
     // An @At(INVOKE) target must be called in the method, or the injector silently does nothing

@@ -46,7 +46,7 @@ class BackportedUniformsTest {
                 }
             }
         }
-        assertEquals(new TreeSet<>(BackportedUniforms.all().keySet()), added);
+        assertEquals(new TreeSet<>(BackportedUniforms.INSTANCE.names()), added);
     }
 
     // A typo in the folder name would silently keep the mixin
@@ -55,7 +55,7 @@ class BackportedUniformsTest {
         for (String mixin : VersionedMixins.list()) {
             String[] parts = mixin.split("\\.");
             if (!parts[0].equals("uniforms") || parts.length < 3) continue;
-            assertTrue(BackportedUniforms.all().containsKey(parts[1]), mixin);
+            assertTrue(BackportedUniforms.INSTANCE.names().contains(parts[1]), mixin);
         }
     }
 
@@ -63,9 +63,10 @@ class BackportedUniformsTest {
     void uniformMixinsAreSkippedOnceIrisHasTheUniform() {
         Mods.setPlatform(new FakePlatform().withMod(Mods.IRIS, "99.0.0"));
 
-        BackportedUniforms.all().forEach((name, since) ->
-                assertEquals(since == null, BackportedUniforms.allowsMixin("uniforms." + name + ".SomeMixin"), name));
-        assertTrue(BackportedUniforms.allowsMixin("uniforms.SharedMixin"));
+        BackportedUniforms uniforms = BackportedUniforms.INSTANCE;
+        uniforms.names().forEach(name ->
+                assertEquals(!uniforms.isIncluded(name), uniforms.allowsMixin("uniforms." + name + ".SomeMixin"), name));
+        assertTrue(uniforms.allowsMixin("uniforms.SharedMixin"));
     }
 
     // The name is the last string constant before the call, the adder lambda has none

@@ -1,4 +1,4 @@
-package com.spaceagle17.irisadditions.mixin.features.entityIdBackports;
+package com.spaceagle17.irisadditions.mixin.features.entityIdBackports.entity_shadow;
 
 //? if >=1.21.9 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;

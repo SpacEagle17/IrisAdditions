@@ -19,6 +19,15 @@ public final class Fixes {
             .requiresMod(Mods.DISTANT_HORIZONS, "2.0.0")
             .includedSince(Mods.IRIS, "1.12.6");
 
+    // https://github.com/IrisShaders/Iris/pull/3607
+    //? if >=26.1 {
+    public static final Feature DH_TEXTURE_OUTLINE = GROUP.register("dhTextureOutlineFix",
+            "Fixes broken outlines on some blocks with Distant Horizons.",
+            false)
+            .requiresMod(Mods.DISTANT_HORIZONS, "3.3.0")
+            .needsRestart();
+    //?}
+
     // Thanks to GeForceLegend for finding this bug fix! https://github.com/IrisShaders/Iris/pull/3246
     public static final Feature AT_MID_BLOCK_HIGH_COORDINATES = GROUP.register("atMidBlockHighCoordinatesFix",
             "Fixes the shader attribute at_midBlock breaking at high coordinates. Changing this needs the shaders and chunks to be reloaded.",

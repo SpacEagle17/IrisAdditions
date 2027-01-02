@@ -1,8 +1,8 @@
-package com.spaceagle17.irisadditions.mixin.features.programBackports;
+package com.spaceagle17.irisadditions.mixin.features.programBackports.gbuffers_block_translucent;
 
 //? if >=1.21.2 <=1.21.11 {
 /*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.spaceagle17.irisadditions.core.feature.Features;
+import com.spaceagle17.irisadditions.core.program.BackportedPrograms;
 //? if >=1.21.5 {
 import net.irisshaders.iris.pipeline.IrisPipelines;
 //?}
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class BlockTranslucentMixin {
     @ModifyReturnValue(method = "getTranslucent", at = @At("RETURN"), remap = false)
     private static ShaderKey irisAdditions$useBlockTranslucent(ShaderKey original) {
-        return Features.PROGRAM_BACKPORTS.isEnabled() && original == ShaderKey.BLOCK_ENTITY ? ShaderKey.BE_TRANSLUCENT : original;
+        return BackportedPrograms.INSTANCE.isNeeded("gbuffers_block_translucent") && original == ShaderKey.BLOCK_ENTITY ? ShaderKey.BE_TRANSLUCENT : original;
     }
 }
 *///?}

@@ -1,6 +1,7 @@
 package com.spaceagle17.irisadditions.mixin.fixes.dhTextureOutlineFix;
 
 //? if >=26.1 {
+import com.spaceagle17.irisadditions.core.feature.Fixes;
 import net.irisshaders.iris.pipeline.transform.transformer.DHTerrainTransformer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public abstract class DHTerrainTransformerMixin {
     @ModifyArg(method = "transform", at = @At(value = "INVOKE", target = "parseAndInjectNodes"))
     private static String[] irisAdditions$fixTextureOutlines(String[] sources) {
+        if (!Fixes.DH_TEXTURE_OUTLINE.isEnabled()) return sources;
+
         for (int i = 0; i < sources.length; i++) {
             sources[i] = sources[i]
                     // wrapping here breaks mip maps at block edges
